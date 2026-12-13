@@ -72,17 +72,7 @@ Also included: sign-in with Google or email, password reset, a home page total o
 
 ## How it works
 
-```mermaid
-flowchart LR
-    U[Browser] -->|HTTPS| N[Nginx]
-    N --> F[React app<br>built files]
-    N --> L[Laravel API<br>PHP 8.4]
-    L --> D[(MySQL 8)]
-    L --> C[ClamAV scan]
-    C --> S[File storage]
-    L --> Q[Queue worker]
-    Q --> D
-```
+![How the browser, Nginx, React, Laravel, MySQL, ClamAV and the queue worker connect](docs/screenshots/architecture.svg)
 
 React and Laravel share one address, so sign-in uses normal secure cookies. The queue worker sends scam alert notifications in the background.
 
@@ -194,13 +184,7 @@ Found a security problem? Please tell the team privately instead of opening a pu
 
 ## Deployment
 
-```mermaid
-flowchart LR
-    A[Test and build<br>away from the server] --> B[Pack the release]
-    B -->|SSH| C[Azure VM]
-    C --> D[Update database<br>and caches]
-    D --> E[Check /api/health]
-```
+![Release steps: test and build, pack, send, install, check](docs/screenshots/deployment.svg)
 
 The server has only 1 GB of memory, so nothing is built on it.
 
