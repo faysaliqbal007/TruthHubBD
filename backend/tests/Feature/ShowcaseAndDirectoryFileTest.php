@@ -45,4 +45,19 @@ class ShowcaseAndDirectoryFileTest extends TestCase
         $this->assertDatabaseCount('businesses', 1);
         $this->assertDatabaseHas('businesses', ['slug' => 'a-osm', 'verified' => false, 'user_id' => null, 'rating' => 0]);
     }
+
+    public function test_removing_the_showcase_deletes_it_all_and_keeps_real_records(): void
+    {
+        $member = \App\Models\User::factory()->create();
+        $this->artisan('sample:showcase', ['--apply' => true])->assertSuccessful();
+        $demo = \App\Models\Business::where('slug', 'like', 'demo-showcase-%')->firstOrFail();
+        $real = \App\Models\Review::create(['business_id' => $demo->id, 'user_id' => $member->id, 'author' => $member->name, 'initials' => 'RM', 'rating' => 4, 'title' => 'Real', 'body' => 'Written by a real member', 'date' => now()->toDateString(), 'status' => 'published']);
+        $this->artisan('sample:showcase', ['--remove' => true])->assertFailed();
+        $this->assertDatabaseHas('businesses', ['id' => $demo->id]);
+
+        $real->delete();
+        $this->artisan('sample:showcase', ['--remove' => true])->assertSuccessful();
+        foreach (['businesses', 'reviews', 'review_comments', 'review_reactions', 'scam_cases', 'scam_case_events', 'notifications'] as $table) $this->assertDatabaseCount($table, 0);
+        $this->assertDatabaseCount('users', 1);
+    }
 }

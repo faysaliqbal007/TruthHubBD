@@ -8,7 +8,7 @@ use PragmaRX\Google2FA\Google2FA;
 class SecurityController extends Controller {
  public function status(Request $r){return response()->json(['enabled'=>(bool)$r->user()->two_factor_confirmed_at,'verified'=>(int)$r->session()->get('staff_mfa_user')===$r->user()->id && (int)$r->session()->get('staff_mfa_until')>time()]);}
  public function enroll(Request $r){
-  $data=$r->validate(['password'=>'required|string']);abort_unless($r->user()->password && Hash::check($data['password'],$r->user()->password),422,'Password confirmation failed.');abort_if($r->user()->two_factor_confirmed_at,409,'Authenticator is already enabled.');
+  $data=$r->validate(['password'=>'required|string']);abort_unless($r->user()->password,422,'This account signs in with Google and has no password yet. Use “Forgot password” to set one, then come back here.');abort_unless( Hash::check($data['password'],$r->user()->password),422,'Password confirmation failed.');abort_if($r->user()->two_factor_confirmed_at,409,'Authenticator is already enabled.');
   $secret=(new Google2FA)->generateSecretKey();$r->user()->forceFill(['two_factor_secret'=>$secret])->save();
   return response()->json(['secret'=>$secret]);
  }

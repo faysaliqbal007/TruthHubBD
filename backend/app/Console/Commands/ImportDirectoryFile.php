@@ -34,6 +34,8 @@ class ImportDirectoryFile extends Command
             }
             if ($this->option('apply')) {
                 $facts = array_filter(array_intersect_key($row, array_flip(self::FIELDS)), fn ($value) => $value !== null);
+                // Only the licensed photos shipped with the site, never a remote or uploaded path.
+                if (preg_match('~\A/directory-media/[a-z0-9-]+\.jpg\z~', $row['image'] ?? '')) $facts['image'] = $row['image'];
                 Business::create($facts + ['category' => 'Businesses & Services', 'color' => '#0f766e', 'status' => 'approved', 'verified' => false, 'rating' => 0, 'review_count' => 0]);
             }
             $known[$ref] = $slugs[$row['slug']] = true;

@@ -20,4 +20,9 @@ class StaffSecurityTest extends TestCase {
   $this->postJson('/api/security/verify',['code'=>$otp])->assertUnprocessable();
   $this->getJson('/api/user')->assertJsonMissingPath('user.two_factor_secret')->assertJsonMissingPath('user.two_factor_recovery_hashes');
  }
+ public function test_google_admin_without_a_password_is_told_how_to_set_one():void{
+  $admin=User::factory()->create(['password'=>null,'google_id'=>'g-1']);$admin->forceFill(['role'=>'admin'])->save();
+  $this->actingAs($admin)->postJson('/api/security/enroll',['password'=>'anything'])->assertStatus(422)->assertJsonPath('message',fn($m)=>str_contains($m,'Forgot password'));
+  $this->assertNull($admin->fresh()->two_factor_secret);
+ }
 }

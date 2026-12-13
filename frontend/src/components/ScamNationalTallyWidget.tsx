@@ -79,6 +79,17 @@ export function ScamNationalTallyWidget({ lang = 'en' }: { lang?: 'en' | 'bn' })
     );
   }
 
+  if (!(data.live_sum_bdt > 0)) {
+    // A national total of zero says nothing useful, so show people where to get help instead.
+    return (
+      <aside className="scam-national-tally-widget tally-help" aria-label={bn ? 'ভোক্তা সহায়তা' : 'Consumer help'}>
+        <strong>{bn ? 'প্রতারিত হয়েছেন? আপনি একা নন।' : 'Cheated by a seller? You have options.'}</strong>
+        <p>{bn ? 'জাতীয় ভোক্তা অধিকার সংরক্ষণ অধিদপ্তরের হটলাইনে অভিযোগ করুন, আর এখানে লিখে অন্যদের সতর্ক করুন।' : 'Complain to the national consumer rights hotline, and report it here so others can be careful.'}</p>
+        <div><a href="tel:16121">{bn ? '১৬১২১ নম্বরে কল করুন' : 'Call 16121'}</a><a href="/report">{bn ? 'কী ঘটেছে জানান' : 'Report what happened'}</a></div>
+      </aside>
+    );
+  }
+
   const totalCrore = data.total_money_crore;
   const disputedPct = data.disputed_percentage;
   const divisions = data.divisions;

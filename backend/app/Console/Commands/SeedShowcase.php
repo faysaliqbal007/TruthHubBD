@@ -16,7 +16,7 @@ use Illuminate\Support\Str;
  */
 class SeedShowcase extends Command
 {
-    protected $signature = 'sample:showcase {--apply : Create the demo accounts and content}';
+    protected $signature = 'sample:showcase {--apply : Create the demo accounts and content} {--remove : Delete the demo accounts and content again}';
     protected $description = 'Create labelled demo members, conversations, cases and alerts on fictional organizations';
 
     private const MEMBERS = ['nusrat' => 'Nusrat Jahan', 'tanvir' => 'Tanvir Ahmed', 'sadia' => 'Sadia Rahman', 'imran' => 'Imran Hossain', 'farhana' => 'Farhana Akter', 'owner' => 'Rakib Hasan'];
@@ -56,6 +56,7 @@ class SeedShowcase extends Command
 
     public function handle(): int
     {
+        if ($this->option('remove')) return $this->remove();
         $this->line(count(self::MEMBERS).' demo members, '.count(self::ORGANIZATIONS).' fictional organizations, '.count(self::REVIEWS).' reviews, '.count(self::CASES).' cases. All flagged as demo.');
         if (!$this->option('apply')) {
             $this->info('Dry run: nothing written. Use --apply to create them.');
@@ -131,6 +132,35 @@ class SeedShowcase extends Command
         $this->info('Showcase created.');
         $this->table(['Member', 'Email'], collect(self::MEMBERS)->map(fn ($name, $key) => [$name, $key.'.demo@example.test'])->values()->all());
         $this->warn('Password for all demo members (shown once): '.$password);
+        return self::SUCCESS;
+    }
+
+    /** Deletes only what this command created. Stops if a real member has added something to it. */
+    private function remove(): int
+    {
+        $members = User::where('email', 'like', '%.demo@example.test')->pluck('id');
+        $organizations = Business::where('slug', 'like', 'demo-showcase-%')->where('is_demo', true)->pluck('id');
+        $real = Review::whereIn('business_id', $organizations)->whereNotIn('user_id', $members)->count()
+            + ScamCase::whereIn('business_id', $organizations)->whereNotIn('reporter_user_id', $members)->count()
+            + Review::whereIn('user_id', $members)->whereNotIn('business_id', $organizations)->count();
+        if ($real) {
+            $this->error($real.' records mix demo and real content. Nothing was deleted; review them first.');
+            return self::FAILURE;
+        }
+        DB::transaction(function () use ($members, $organizations): void {
+            $reviews = Review::whereIn('business_id', $organizations)->pluck('id');
+            $cases = ScamCase::whereIn('business_id', $organizations)->pluck('id');
+            DB::table('review_comments')->whereIn('review_id', $reviews)->whereNotNull('parent_id')->delete();
+            DB::table('review_comments')->whereIn('review_id', $reviews)->delete();
+            DB::table('review_reactions')->whereIn('review_id', $reviews)->delete();
+            DB::table('scam_case_events')->whereIn('scam_case_id', $cases)->delete();
+            DB::table('notifications')->whereIn('user_id', $members)->delete();
+            ScamCase::whereIn('id', $cases)->delete();
+            Review::whereIn('id', $reviews)->delete();
+            Business::whereIn('id', $organizations)->delete();
+            User::whereIn('id', $members)->delete();
+        });
+        $this->info('Removed '.$members->count().' demo members and '.$organizations->count().' fictional organizations with their reviews and cases.');
         return self::SUCCESS;
     }
 

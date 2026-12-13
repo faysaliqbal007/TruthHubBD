@@ -137,6 +137,7 @@ class BusinessController extends Controller
         }
 
         $request->validate(['limit'=>'nullable|integer|min:1|max:50','page'=>'nullable|integer|min:1','q'=>'nullable|string|max:255']);
+        if ($request->boolean('with_photo')) $query->whereNotNull('image');
         $limit=(int)$request->input('limit',50);$page=(int)$request->input('page',1);
         $total=(clone $query)->count();
         $query->orderBy('id')->offset(($page-1)*$limit)->limit($limit);
