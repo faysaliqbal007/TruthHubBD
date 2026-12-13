@@ -13,7 +13,7 @@ use Illuminate\Support\Str;
 
 /**
  * Demonstration content for screenshots and videos. Every organization, review and case is
- * fictional, flagged is_demo (so it stays out of national totals) and shown with a picture stamped SAMPLE, NOT REAL.
+ * fictional, flagged is_demo and shown with a picture stamped SAMPLE, NOT REAL.
  */
 class SeedShowcase extends Command
 {

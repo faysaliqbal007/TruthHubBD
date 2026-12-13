@@ -49,9 +49,10 @@ class CommunityOverviewController extends Controller
         // Real calculated scam financial loss tally across all published citizen reports
         $cases = ScamCase::publiclyVisible()
             ->whereNotNull('scam_cases.published_at')
-            ->where('scam_cases.created_at', '>=', now()->subDays(30))
-            ->where('scam_cases.is_demo', false)
-            ->whereHas('business', fn ($query) => $query->where('is_demo', false));
+            ->where('scam_cases.created_at', '>=', now()->subDays(30));
+        // Sample reports count too. The card's caption says so for as long as any of them is in the total.
+        $isSample = (clone $cases)->where(fn ($query) => $query->where('scam_cases.is_demo', true)
+            ->orWhereHas('business', fn ($business) => $business->where('is_demo', true)))->exists();
         $totalBdt = (float) (clone $cases)->whereNotNull('scam_cases.amount')->sum('scam_cases.amount');
 
         // Dynamic unit formatting based on actual BDT amount
@@ -162,6 +163,7 @@ class CommunityOverviewController extends Controller
                 'total_money_formatted' => $totalMoneyFormatted,
                 'total_money_formatted_bn' => $totalMoneyFormattedBn,
                 'live_sum_bdt' => $totalBdt,
+                'is_sample' => $isSample,
                 'disputed_percentage' => $disputedPct,
                 'days' => 30,
                 'divisions' => $top4Divisions,

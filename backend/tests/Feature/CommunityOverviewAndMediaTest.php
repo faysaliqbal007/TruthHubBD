@@ -33,6 +33,19 @@ class CommunityOverviewAndMediaTest extends TestCase
         }
     }
 
+    public function test_national_tally_counts_samples_and_says_when_they_are_included(): void
+    {
+        $user = User::factory()->create();
+        $this->caseFor($this->entity('sample-shop', 'Barishal', ['is_demo' => true]), $user, 'S-1', ['amount' => 1500, 'is_demo' => true]);
+        $this->getJson('/api/scam-national-tally')->assertOk()->assertJsonPath('data.is_sample', true)
+            ->assertJsonPath('data.live_sum_bdt', 1500)->assertJsonPath('data.divisions.0.key', 'barishal');
+        $this->caseFor($this->entity('real-shop', 'Khulna'), $user, 'R-1', ['amount' => 700]);
+        $this->getJson('/api/scam-national-tally')->assertOk()->assertJsonPath('data.is_sample', true)->assertJsonPath('data.live_sum_bdt', 2200);
+        ScamCase::where('is_demo', true)->delete();
+        $this->getJson('/api/scam-national-tally')->assertOk()->assertJsonPath('data.is_sample', false)
+            ->assertJsonPath('data.live_sum_bdt', 700)->assertJsonPath('data.divisions.0.key', 'khulna');
+    }
+
     public function test_national_tally_orders_divisions_by_money_not_report_count(): void
     {
         $user = User::factory()->create();
@@ -45,13 +58,12 @@ class CommunityOverviewAndMediaTest extends TestCase
         $this->assertEquals([100, 20], array_slice(array_column($divisions, 'bar_percentage'), 0, 2));
     }
 
-    public function test_national_tally_excludes_private_demo_and_old_cases(): void
+    public function test_national_tally_excludes_private_restricted_and_old_cases(): void
     {
         $business = $this->entity('tally-shop', 'Dhaka Division');
         $user = User::factory()->create();
         $this->caseFor($business, $user, 'TALLY-PUBLIC', ['amount' => 200]);
         $this->caseFor($business, $user, 'TALLY-PRIVATE', ['amount' => 999, 'published_at' => null]);
-        $this->caseFor($business, $user, 'TALLY-DEMO', ['amount' => 999, 'is_demo' => true]);
         $this->caseFor($business, $user, 'TALLY-RESTRICTED', ['amount' => 999, 'status' => 'restricted']);
         $old = $this->caseFor($business, $user, 'TALLY-OLD', ['amount' => 999]);
         $old->created_at = now()->subDays(40);

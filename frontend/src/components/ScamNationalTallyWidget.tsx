@@ -19,6 +19,7 @@ type TallyData = {
   total_money_formatted: string;
   total_money_formatted_bn: string;
   live_sum_bdt: number;
+  is_sample?: boolean;
   disputed_percentage: number;
   days: number;
   divisions: DivisionTally[];
@@ -197,9 +198,9 @@ export function ScamNationalTallyWidget({ lang = 'en' }: { lang?: 'en' | 'bn' })
 
         {/* Footer Subtitle */}
         <p style={{ margin: '4px 0 0', fontSize: '11px', color: '#64748B', lineHeight: 1.35, maxWidth: 320 }}>
-          {bn
-            ? 'যাচাইকৃত কমিউনিটি স্ক্যাম অ্যালার্ট থেকে প্রাপ্ত মোট আর্থিক ক্ষতির পরিমাণ।'
-            : 'Total scam losses reported from verified community scam alerts.'}
+          {data.is_sample
+            ? (bn ? 'প্রকাশ্য রিপোর্টের মোট অর্থ, নমুনা রিপোর্টসহ।' : 'Total from public reports, including sample reports.')
+            : (bn ? 'প্রকাশ্য রিপোর্টে উল্লেখ করা মোট অর্থের পরিমাণ।' : 'The total of the amounts given in public reports.')}
         </p>
       </div>
 
@@ -235,7 +236,7 @@ export function ScamNationalTallyWidget({ lang = 'en' }: { lang?: 'en' | 'bn' })
 
           {/* Division Bars */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: 7 }}>
-            {(data?.divisions ?? divisions).slice(0, 4).map((div, idx) => {
+            {divisions.filter((div) => ((div as any).bdt ?? div.money_crore) > 0).slice(0, 4).map((div, idx) => {
               // Warm gradient color from intense terracotta to lighter peach based on rank
               const barColors = ['#C2410C', '#EA580C', '#D97706', '#F59E0B'];
               const barColor = barColors[idx % barColors.length];

@@ -29,7 +29,7 @@ export function DivisionLedger({lang = 'en'}: {lang?: 'en' | 'bn'}) {
     <div className="division-ledger-heading"><span className="division-ledger-mark" aria-hidden="true"><MapPin size={21}/></span><span className="civic-kicker">{bn ? 'বাংলাদেশ, এক নজরে' : 'ACROSS BANGLADESH'}</span><span className="division-ledger-edition">BD / 08</span></div>
     <h2>{bn ? 'আট বিভাগ।' : 'Eight divisions.'}<br/><em>{bn ? 'এক কমিউনিটি।' : 'One community.'}</em></h2>
     <p className="division-ledger-intro">{bn ? 'আপনার এলাকার প্রতিষ্ঠান ও প্রকাশ্য কেস আপডেট খুঁজুন।' : 'A local starting point for everyday decisions.'}</p>
-    <div className="division-ledger-totals" aria-busy={loading}><div><strong>{totals ? number(listingCount(totals)) : '—'}</strong><span>{bn ? 'প্রতিষ্ঠানের তালিকা' : 'directory listings'}</span></div><div><strong>{totals ? number(totals.public_cases) : '—'}</strong><span>{bn ? 'প্রকাশ্য কেস' : 'public case updates'}</span></div></div>
+    <div className="division-ledger-totals" aria-busy={loading}><div><strong>{totals ? number(listingCount(totals)) : '—'}</strong><span>{bn ? 'প্রতিষ্ঠানের তালিকা' : 'directory listings'}</span></div><div><strong>{totals ? number(totals.public_cases + totals.demo_cases) : '—'}</strong><span>{bn ? 'প্রকাশ্য কেস' : 'public case updates'}</span></div></div>
     <details className="division-ledger-details" ref={divisionDetails}>
       <summary><span>{bn ? '৮ বিভাগের তথ্য দেখুন' : 'Explore all 8 divisions'}</span><ChevronDown size={18} aria-hidden="true"/></summary>
       <div className="division-ledger-table">
@@ -41,7 +41,7 @@ export function DivisionLedger({lang = 'en'}: {lang?: 'en' | 'bn'}) {
           return <div className="division-ledger-row" key={key}>
             <Link className="division-ledger-name" to={`/search?${new URLSearchParams({view:'businesses',location: filter})}`}><span className="division-ledger-index">{bn ? number(position+1) : String(position + 1).padStart(2, '0')}</span><span>{bn ? (row?.name_bn || nameBn) : (row?.name || name)}</span><ArrowUpRight size={13} aria-hidden="true"/></Link>
             <span className="division-ledger-count">{listings === undefined ? '—' : number(listings)}<span className="division-ledger-bar" aria-hidden="true"><span style={{width: `${listings === undefined ? 0 : listings / maxListings * 100}%`}}/></span></span>
-            <Link className="division-ledger-cases" aria-label={`${bn ? nameBn : name}: ${bn ? 'প্রকাশ্য কেস দেখুন' : 'read public case updates'}`} to={`/scam-alerts?${new URLSearchParams({location: filter})}`}><span>{row ? number(row.public_cases) : '—'}</span></Link>
+            <Link className="division-ledger-cases" aria-label={`${bn ? nameBn : name}: ${bn ? 'প্রকাশ্য কেস দেখুন' : 'read public case updates'}`} to={`/scam-alerts?${new URLSearchParams({location: filter})}`}><span>{row ? number(row.public_cases + row.demo_cases) : '—'}</span></Link>
           </div>;
         })}
       </div>
