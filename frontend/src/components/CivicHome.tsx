@@ -13,6 +13,7 @@ import {AdsStrip} from './AdsHub';
 import {ScamNationalTallyWidget} from './ScamNationalTallyWidget';
 import type {Business, Review} from '../types';
 import {KnownPlaces} from './KnownPlaces';
+import {ExamplePlaces} from './ExamplePlaces';
 import './civic-community.css';
 import {publicText,originalTextLabel} from '../i18n/content';
 import {formatNumber,translateStatus,translateArea} from '../i18n/dictionary';
@@ -42,9 +43,9 @@ export function CivicHome({lang,openArea,selectedArea='All Bangladesh',openRevie
  const search=()=>{const params=new URLSearchParams({view:'businesses'});if(query.trim())params.set('q',query.trim());if(!selectedArea.includes('All Bangladesh'))params.set('location',selectedArea);navigate('/search?'+params);};
  const date=(value:string)=>{const parsed=new Date(value);return Number.isNaN(parsed.getTime())?(bn?'তারিখ দেওয়া নেই':'Date not available'):parsed.toLocaleDateString(bn?'bn-BD':'en-GB',{day:'numeric',month:'short'});};
  const paths=[
-  {n:'01',title:bn?'জানুন, তারপর সিদ্ধান্ত নিন':'Make your next choice a better one.',text:bn?'রিভিউ, ঠিকানা ও প্রতিষ্ঠানের তথ্য এক জায়গায়।':'Find the facts, the location, and the experiences that matter.',to:'/search?view=businesses',label:bn?'প্রতিষ্ঠান খুঁজুন':'Explore organizations',Icon:Search},
-  {n:'02',title:bn?'আপনার অভিজ্ঞতা জানান':'Your experience belongs here.',text:bn?'সৎ অভিজ্ঞতা অন্য কাউকে ভালো সিদ্ধান্ত নিতে সাহায্য করে।':'A helpful service. A disappointing purchase. Tell the next person.',label:bn?'রিভিউ লিখুন':'Write a review',Icon:Star},
-  {n:'03',title:bn?'সমস্যা? নিরাপদে জানান':'A concern deserves a closer look.',text:bn?'কী ঘটেছে জানান অথবা ভুল তথ্য চিহ্নিত করুন। জমা দেওয়া রিপোর্ট প্রকাশ্য হয়।':'Report what happened or flag content that needs a review. Submitted reports are public.',to:'/report',label:bn?'সমস্যা জানান':'Report a concern',Icon:ShieldCheck}
+  {title:bn?'জানুন, তারপর সিদ্ধান্ত নিন':'Make your next choice a better one.',text:bn?'রিভিউ, ঠিকানা ও প্রতিষ্ঠানের তথ্য এক জায়গায়।':'Find the facts, the location, and the experiences that matter.',to:'/search?view=businesses',label:bn?'প্রতিষ্ঠান খুঁজুন':'Explore organizations',Icon:Search},
+  {title:bn?'আপনার অভিজ্ঞতা জানান':'Your experience belongs here.',text:bn?'সৎ অভিজ্ঞতা অন্য কাউকে ভালো সিদ্ধান্ত নিতে সাহায্য করে।':'A helpful service. A disappointing purchase. Tell the next person.',label:bn?'রিভিউ লিখুন':'Write a review',Icon:Star},
+  {title:bn?'সমস্যা? নিরাপদে জানান':'A concern deserves a closer look.',text:bn?'কী ঘটেছে জানান অথবা ভুল তথ্য চিহ্নিত করুন। জমা দেওয়া রিপোর্ট প্রকাশ্য হয়।':'Report what happened or flag content that needs a review. Submitted reports are public.',to:'/report',label:bn?'সমস্যা জানান':'Report a concern',Icon:ShieldCheck}
  ];
  const questions=[
   {q:bn?'রিপোর্টের অর্থ কী? কোন প্রমাণ প্রকাশিত হয়?':'What does a report mean, and what evidence is public?',a:bn?'রিপোর্ট একটি নাগরিক অভিযোগ, অপরাধের রায় নয়। নাগরিকের দাখিলকৃত তথ্যপ্রমাণ, ঘটনার বিস্তারিত বিবরণ ও প্রতিষ্ঠানের জবাব জনস্বার্থে স্বচ্ছভাবে প্রদর্শিত হয়।':'A report is an allegation, not a finding of guilt. Citizen-submitted evidence, detailed descriptions, and official organization responses are displayed transparently to inform the community.'},
@@ -71,7 +72,7 @@ export function CivicHome({lang,openArea,selectedArea='All Bangladesh',openRevie
    </div>
    <DivisionLedger lang={lang}/>
   </section>
-  <section className="civic-paths" aria-label={bn?'কীভাবে সাহায্য পেতে পারেন':'Ways to use TruthHubBD'}>{paths.map(item=><article key={item.n}><div className="civic-path-top"><span>{item.n}</span><item.Icon size={22} aria-hidden="true"/></div><h2>{item.title}</h2><p>{item.text}</p>{item.to?<Link to={item.to}>{item.label}<ArrowRight size={17} aria-hidden="true"/></Link>:<button type="button" onClick={()=>openReview()}>{item.label}<ArrowRight size={17} aria-hidden="true"/></button>}</article>)}</section>
+  <section className="civic-paths" aria-label={bn?'কীভাবে সাহায্য পেতে পারেন':'Ways to use TruthHubBD'}>{paths.map(item=><article key={item.title}><div className="civic-path-top"><item.Icon size={22} aria-hidden="true"/></div><h2>{item.title}</h2><p>{item.text}</p>{item.to?<Link to={item.to}>{item.label}<ArrowRight size={17} aria-hidden="true"/></Link>:<button type="button" onClick={()=>openReview()}>{item.label}<ArrowRight size={17} aria-hidden="true"/></button>}</article>)}</section>
   <KnownPlaces lang={lang}/>
   <div className="civic-community-grid community-desks">
    <section className="civic-feed community-feed"><header><div><span className="civic-kicker">{bn?'মানুষের অভিজ্ঞতা':'THE COMMUNITY DESK'}</span><h2>{bn?'ছোট অভিজ্ঞতা। বড় সাহায্য।':'Small stories. Real perspective.'}</h2></div><Link to="/search?view=reviews" aria-label={bn?'সব রিভিউ দেখুন':'Read all reviews'}><ArrowRight size={20} aria-hidden="true"/></Link></header>
@@ -87,9 +88,9 @@ export function CivicHome({lang,openArea,selectedArea='All Bangladesh',openRevie
       return <article className={'community-story'+(review.public_media?.length?' community-story-with-media':'')} key={review.id}>
         <div className="community-story-copy">
           <div className="community-story-meta">
-            {review.is_demo&&<span className="community-demo-label">{bn?'ডেমো':'Demo'}</span>}
+            {review.is_demo&&<span className="community-demo-label">{bn?'উদাহরণ':'Example'}</span>}
             <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-              <span className="civic-review-thumb-wrap" aria-hidden="true" style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: 18, height: 18, minWidth: 18, borderRadius: 4, overflow: 'hidden', verticalAlign: 'middle', background: '#f1f5f9', border: '1px solid #cbd5e1' }}>
+              <span className="civic-review-thumb-wrap" aria-hidden="true" style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: 18, height: 18, minWidth: 18, borderRadius: 4, overflow: 'hidden', verticalAlign: 'middle', background: '#f5efe0', border: '1px solid #d8cdb7' }}>
                 {bImgUrl ? (
                   <img
                     src={bImgUrl}
@@ -102,7 +103,7 @@ export function CivicHome({lang,openArea,selectedArea='All Bangladesh',openRevie
                     }}
                   />
                 ) : null}
-                <span className="civic-review-thumb-fb" style={{ display: bImgUrl ? 'none' : 'inline-flex', alignItems: 'center', justifyContent: 'center', width: '100%', height: '100%', color: '#0f766e' }}>
+                <span className="civic-review-thumb-fb" style={{ display: bImgUrl ? 'none' : 'inline-flex', alignItems: 'center', justifyContent: 'center', width: '100%', height: '100%', color: '#18243e' }}>
                   <Building2 size={11} />
                 </span>
               </span>
@@ -130,7 +131,7 @@ export function CivicHome({lang,openArea,selectedArea='All Bangladesh',openRevie
     </section>
     <section className="civic-feed community-feed civic-case-feed"><header><div><span className="civic-kicker">{bn?'সচেতন থাকুন':'THE PUBLIC CASEBOOK'}</span><h2>{bn?'জানুন। প্রশ্ন করুন। সতর্ক থাকুন।':'Stay informed. Stay aware.'}</h2></div><Link to="/scam-alerts" aria-label={bn?'সব প্রকাশ্য কেস আপডেট দেখুন':'Read all public case updates'}><ArrowRight size={20} aria-hidden="true"/></Link></header>
      {loadingCases?<p className="community-feed-status" role="status">{bn?'কেস আপডেট লোড হচ্ছে…':'Loading public case updates…'}</p>:caseError?<div className="community-feed-status" role="alert"><p>{caseError}</p><button onClick={retry} type="button">{bn?'আবার চেষ্টা করুন':'Try again'}</button></div>:cases.slice(0,3).map(caseItem=><article className={'community-story'+(caseItem.public_media?.length?' community-story-with-media':'')} key={caseItem.id}>
-      <div className="community-story-copy"><div className="community-story-meta">{caseItem.is_demo&&<span className="community-demo-label">{bn?'ডেমো':'Demo'}</span>}{caseItem.status && caseItem.status.toLowerCase().trim() !== 'published' && <span>{translateStatus(caseItem.status,lang)}</span>}</div><Link className="community-story-main" to={'/scam-alerts/'+caseItem.caseCode}><h3 style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><span className="civic-entity-thumb-wrap" aria-hidden="true" style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: 18, height: 18, minWidth: 18, borderRadius: 4, overflow: 'hidden', verticalAlign: 'middle', background: '#f1f5f9', border: '1px solid #cbd5e1' }}>{caseItem.businessImage ? <img src={caseItem.businessImage.startsWith('http') ? caseItem.businessImage : (caseItem.businessImage.startsWith('/') ? caseItem.businessImage : '/' + caseItem.businessImage)} alt={caseItem.entity} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} onError={e => { (e.currentTarget as HTMLElement).style.display = 'none'; }} /> : null}<span style={{ display: caseItem.businessImage ? 'none' : 'inline-flex', alignItems: 'center', justifyContent: 'center', width: '100%', height: '100%', color: '#0f766e' }}><Building2 size={11} /></span></span><span>{caseItem.entity}</span><ArrowRight size={16} aria-hidden="true"/></h3><p>{publicText(caseItem,'summary',lang).slice(0,160)}{publicText(caseItem,'summary',lang).length>160?'…':''}</p></Link>{originalTextLabel(caseItem,lang,['summary'])&&<small className="content-language-note">{originalTextLabel(caseItem,lang,['summary'])}</small>}<span className="community-case-code">{caseItem.caseCode}</span></div>
+      <div className="community-story-copy"><div className="community-story-meta">{caseItem.is_demo&&<span className="community-demo-label">{bn?'উদাহরণ':'Example'}</span>}{caseItem.status && caseItem.status.toLowerCase().trim() !== 'published' && <span>{translateStatus(caseItem.status,lang)}</span>}</div><Link className="community-story-main" to={'/scam-alerts/'+caseItem.caseCode}><h3 style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><span className="civic-entity-thumb-wrap" aria-hidden="true" style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: 18, height: 18, minWidth: 18, borderRadius: 4, overflow: 'hidden', verticalAlign: 'middle', background: '#f5efe0', border: '1px solid #d8cdb7' }}>{caseItem.businessImage ? <img src={caseItem.businessImage.startsWith('http') ? caseItem.businessImage : (caseItem.businessImage.startsWith('/') ? caseItem.businessImage : '/' + caseItem.businessImage)} alt={caseItem.entity} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} onError={e => { (e.currentTarget as HTMLElement).style.display = 'none'; }} /> : null}<span style={{ display: caseItem.businessImage ? 'none' : 'inline-flex', alignItems: 'center', justifyContent: 'center', width: '100%', height: '100%', color: '#18243e' }}><Building2 size={11} /></span></span><span>{caseItem.entity}</span><ArrowRight size={16} aria-hidden="true"/></h3><p>{publicText(caseItem,'summary',lang).slice(0,160)}{publicText(caseItem,'summary',lang).length>160?'…':''}</p></Link>{originalTextLabel(caseItem,lang,['summary'])&&<small className="content-language-note">{originalTextLabel(caseItem,lang,['summary'])}</small>}<span className="community-case-code">{caseItem.caseCode}</span></div>
       <PublicMediaGallery media={caseItem.public_media} lang={lang} label={publicText(caseItem,'title',lang)||caseItem.entity}/>
       <PublicVideoLinks urls={caseItem.public_video_urls} lang={lang}/>
       <div className="community-story-footer"><span><MapPin size={13} aria-hidden="true"/>{translateArea(caseItem.location,lang)||(bn?'ঠিকানা দেওয়া নেই':'Location not supplied')}<span className="community-story-date">· {date(caseItem.date)}</span></span><ReportContentLink type="scam_case" id={caseItem.id} lang={lang}/></div>
@@ -139,6 +140,7 @@ export function CivicHome({lang,openArea,selectedArea='All Bangladesh',openRevie
      <Link className="civic-text-link" to="/scam-alerts">{bn?'সব কেস আপডেট দেখুন':'Browse the casebook'}<ArrowRight size={16} aria-hidden="true"/></Link>
     </section>
   </div>
+  <ExamplePlaces lang={lang}/>
   <section className="community-faq" aria-labelledby="community-faq-heading"><div><span className="civic-kicker">{bn?'পরিষ্কার তথ্য। ন্যায্য প্রক্রিয়া।':'CLEAR INFORMATION. A FAIR PROCESS.'}</span><h2 id="community-faq-heading">{bn?'জেনে রাখা ভালো।':'A few things worth knowing.'}</h2><p>{bn?'আপনার সিদ্ধান্তে স্বচ্ছ তথ্য সাহায্য করে।':'Good decisions start with knowing what you’re reading.'}</p></div><div className="community-faq-questions">{questions.map(item=><details key={item.q}><summary>{item.q}<ChevronDown size={18} aria-hidden="true"/></summary><p>{item.a}</p></details>)}</div></section>
  </div></>;
 }

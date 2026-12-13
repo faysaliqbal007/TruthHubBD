@@ -137,9 +137,14 @@ class BusinessController extends Controller
         }
 
         $request->validate(['limit'=>'nullable|integer|min:1|max:50','page'=>'nullable|integer|min:1','q'=>'nullable|string|max:255']);
-        if ($request->boolean('with_photo')) $query->whereNotNull('image');
+        if ($request->boolean('examples')) $query->where('is_demo', true)->whereNotNull('image');
+        elseif ($request->boolean('with_photo')) $query->where('is_demo', false)->whereNotNull('image');
         $limit=(int)$request->input('limit',50);$page=(int)$request->input('page',1);
         $total=(clone $query)->count();
+        // Best name match first, then real listings people can use: reviewed, with a photo, with a known area. Examples come last.
+        $term = mb_strtolower(trim((string) $request->input('q')));
+        if ($term !== '') $query->orderByRaw('CASE WHEN LOWER(name) = ? OR LOWER(bengali_name) = ? THEN 0 WHEN LOWER(name) LIKE ? THEN 1 WHEN LOWER(name) LIKE ? THEN 2 ELSE 3 END', [$term, $term, $term.'%', '%'.$term.'%']);
+        $query->orderBy('is_demo')->orderByDesc('published_review_count')->orderByRaw('CASE WHEN image IS NULL THEN 1 ELSE 0 END')->orderByRaw("CASE WHEN location IS NULL OR location = 'Bangladesh' THEN 1 ELSE 0 END");
         $query->orderBy('id')->offset(($page-1)*$limit)->limit($limit);
         $businesses = $query->get();
         $formatted = $businesses->map(fn ($b) => $this->formatBusiness($b, false));

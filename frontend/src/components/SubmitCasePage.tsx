@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ShieldCheck, CheckCircle2, AlertTriangle } from 'lucide-react';
+import { ShieldCheck, CheckCircle2, AlertTriangle, FileImage, FileText } from 'lucide-react';
 import { api } from '../services/api';
 import { useAuth } from '../features/auth/AuthContext';
 import type { Business } from '../types';
@@ -402,7 +402,7 @@ export function SubmitCasePage() {
                               key={i}
                               src={url}
                               alt={`Evidence image ${i + 1}`}
-                              style={{ width: 88, height: 88, objectFit: 'cover', borderRadius: 8, border: '1px solid #CBD5E1' }}
+                              style={{ width: 88, height: 88, objectFit: 'cover', borderRadius: 8, border: '1px solid #d8cdb7' }}
                             />
                           ))}
                         </div>
@@ -411,7 +411,7 @@ export function SubmitCasePage() {
                       <div style={{ fontSize: 13, color: '#475569', display: 'flex', flexDirection: 'column', gap: 3 }}>
                         {files.map((file, i) => (
                           <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                            <span>{file.type.startsWith('image/') ? '🖼️' : '📄'}</span>
+                            {file.type.startsWith('image/') ? <FileImage size={15} aria-hidden="true"/> : <FileText size={15} aria-hidden="true"/>}
                             <span>{file.name}</span>
                             <span style={{ color: '#94A3B8', fontSize: 12 }}>({(file.size / 1024).toFixed(0)} KB)</span>
                           </div>

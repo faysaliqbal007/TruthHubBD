@@ -356,7 +356,7 @@ export function AdminTools() {
         {loadingAppeals ? (
           <p role="status">{t('Loading appeals…', 'আপিল লোড হচ্ছে…')}</p>
         ) : !appeals.length ? (
-          <div style={{ background: '#f8fafc', padding: '24px', borderRadius: '8px', textAlign: 'center', border: '1px solid #e2e8f0' }}>
+          <div style={{ background: '#fbf8ef', padding: '24px', borderRadius: '8px', textAlign: 'center', border: '1px solid #e6dcc8' }}>
             <CheckCircle2 size={24} color="#059669" style={{ margin: '0 auto 6px' }} />
             <p style={{ margin: 0, color: 'var(--slate-600)', fontSize: '13.5px' }}>{t('No pending appeals waiting for decision.', 'কোনো অপেক্ষমাণ আপিল নেই।')}</p>
           </div>
@@ -462,7 +462,7 @@ export function AdminTools() {
                             setSelectedSource(b);
                             setSourceResults([]);
                           }}
-                          style={{ width: '100%', textAlign: 'left', padding: '8px 12px', border: 0, borderBottom: '1px solid #f1f5f9', background: 'none', cursor: 'pointer' }}
+                          style={{ width: '100%', textAlign: 'left', padding: '8px 12px', border: 0, borderBottom: '1px solid #f5efe0', background: 'none', cursor: 'pointer' }}
                         >
                           <strong style={{ display: 'block', fontSize: '13px' }}>{b.name}</strong>
                           <small style={{ color: 'var(--slate-500)', fontSize: '11px' }}>#{b.id} &bull; {b.location || 'No location'}</small>
@@ -511,7 +511,7 @@ export function AdminTools() {
                             setSelectedTarget(b);
                             setTargetResults([]);
                           }}
-                          style={{ width: '100%', textAlign: 'left', padding: '8px 12px', border: 0, borderBottom: '1px solid #f1f5f9', background: 'none', cursor: 'pointer' }}
+                          style={{ width: '100%', textAlign: 'left', padding: '8px 12px', border: 0, borderBottom: '1px solid #f5efe0', background: 'none', cursor: 'pointer' }}
                         >
                           <strong style={{ display: 'block', fontSize: '13px' }}>{b.name}</strong>
                           <small style={{ color: 'var(--slate-500)', fontSize: '11px' }}>#{b.id} &bull; {b.location || 'No location'}</small>

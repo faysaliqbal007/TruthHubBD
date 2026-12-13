@@ -206,7 +206,7 @@ export function StaffWorkspaceShell({ role, name, children }: { role: StaffRole;
           <Shield size={22} aria-hidden="true" />
         </span>
         <div>
-          <strong>HubBD</strong>
+          <strong>TruthHubBD</strong>
           <small>{t('STAFF WORKSPACE', 'কর্মীদের কর্মক্ষেত্র')}</small>
         </div>
       </Link>
@@ -490,7 +490,7 @@ export function StaffDashboardContent({ role }: { role: StaffRole }) {
                         fontWeight: 700,
                         padding: '3px 8px',
                         borderRadius: '9999px',
-                        background: metricKey === 'pending_organizations' || metricKey === 'open_reports' ? '#fee2e2' : '#f1f5f9',
+                        background: metricKey === 'pending_organizations' || metricKey === 'open_reports' ? '#fee2e2' : '#f5efe0',
                         color: metricKey === 'pending_organizations' || metricKey === 'open_reports' ? '#991b1b' : 'var(--ink)',
                         border: '1px solid rgba(0,0,0,0.08)'
                       }}

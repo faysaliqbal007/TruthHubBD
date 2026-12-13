@@ -124,7 +124,7 @@ export function AdminClaimsDesk() {
               </div>
               {claim.is_dispute && (
                 <div style={{ background: '#fef2f2', border: '1.5px solid #ef4444', borderRadius: 8, padding: '10px 14px', marginBottom: 12, color: '#991b1b', fontSize: 13, lineHeight: 1.5 }}>
-                  <strong>⚠️ Ownership Dispute:</strong> This organization is currently represented by <strong>{claim.current_owner_name || `User #${claim.current_owner_id}`}</strong>. Approving this claim will revoke the current representative's access and transfer verified ownership to this applicant.
+                  <strong>Ownership Dispute:</strong> This organization is currently represented by <strong>{claim.current_owner_name || `User #${claim.current_owner_id}`}</strong>. Approving this claim will revoke the current representative's access and transfer verified ownership to this applicant.
                 </div>
               )}
               {claim.claimant_blocked && (
@@ -139,7 +139,7 @@ export function AdminClaimsDesk() {
                     <User size={14} color="#64748b" />
                     <span style={{ fontWeight: 600 }}>{claim.user?.name ?? '-'}</span>
                     <small style={{ color: 'var(--slate-500)' }}>{claim.user?.email}</small>
-                    <span style={{ fontSize: 10, background: '#f1f5f9', color: '#475569', padding: '1px 6px', borderRadius: 4 }}>{claim.user?.role}</span>
+                    <span style={{ fontSize: 10, background: '#f5efe0', color: '#475569', padding: '1px 6px', borderRadius: 4 }}>{claim.user?.role}</span>
                   </dd>
                 </div>
                 <div><dt style={{ fontSize: 11, fontWeight: 700, color: 'var(--slate-400)' }}>Representative</dt><dd style={{ margin: '4px 0 0', fontWeight: 600 }}>{claim.representative_name}</dd><small style={{ color: 'var(--slate-500)' }}>{claim.role_title}</small></div>
@@ -160,7 +160,7 @@ export function AdminClaimsDesk() {
                       roleTitle: claim.role_title,
                       contactInfo: `${claim.contact_phone} • ${claim.contact_email}`,
                     })}
-                    style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 13, fontWeight: 600, color: '#fff', background: '#0f766e', border: 'none', padding: '6px 12px', borderRadius: 6, cursor: 'pointer' }}
+                    style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 13, fontWeight: 600, color: '#fff', background: '#18243e', border: 'none', padding: '6px 12px', borderRadius: 6, cursor: 'pointer' }}
                   >
                     <Eye size={15} /> View authority document
                   </button>
@@ -184,7 +184,7 @@ export function AdminClaimsDesk() {
                 )}
                 {!claim.has_evidence && !claim.has_photo && <span style={{ fontSize: 12.5, color: '#ef4444' }}>No evidence files attached</span>}
               </div>
-              {claim.decision_note && (<div style={{ fontSize: 13, background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: 6, padding: '8px 12px', marginBottom: 12 }}><strong>Decision note:</strong> {claim.decision_note}</div>)}
+              {claim.decision_note && (<div style={{ fontSize: 13, background: '#fbf8ef', border: '1px solid #e6dcc8', borderRadius: 6, padding: '8px 12px', marginBottom: 12 }}><strong>Decision note:</strong> {claim.decision_note}</div>)}
               <fieldset disabled={busy.includes(claim.id)} style={{ border: 0, padding: 0, margin: 0, minWidth: 0 }}>
                 <label htmlFor={'claim-note-' + claim.id} style={{ display: 'block', fontSize: 12.5, fontWeight: 700, marginBottom: 6, color: 'var(--slate-700)' }}>
                   Decision note (at least 10 characters required)

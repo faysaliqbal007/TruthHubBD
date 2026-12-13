@@ -287,7 +287,7 @@ export function ContentModeration() {
                   </strong>
                 </div>
                 <span style={{ fontSize: '11px', fontWeight: 800, padding: '2px 8px', borderRadius: '9999px', background: preview.linked_case.alert_enabled ? '#dc2626' : '#d97706', color: '#ffffff' }}>
-                  {preview.linked_case.alert_enabled ? t('🚨 ALERT ACTIVE', '🚨 অ্যালার্ট সক্রিয়') : t('⚠️ ALERT OFF / REQUESTED', '⚠️ অ্যালার্ট বন্ধ / অনুরোধকৃত')}
+                  {preview.linked_case.alert_enabled ? t('ALERT ACTIVE', 'অ্যালার্ট সক্রিয়') : t('ALERT OFF / REQUESTED', 'অ্যালার্ট বন্ধ / অনুরোধকৃত')}
                 </span>
               </div>
               <p style={{ margin: '0 0 10px', fontSize: '12.5px', color: '#4b5563' }}>

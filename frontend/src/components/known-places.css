@@ -14,3 +14,10 @@
 .tally-help p { margin: 0; font-size: 14px; line-height: 1.55; color: #565c6a; }
 .tally-help div { display: flex; flex-wrap: wrap; gap: 8px 18px; }
 .tally-help a { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; font-weight: 700; color: #a52f23; }
+.example-places { padding-bottom: 40px; }
+.example-places header p { margin: 6px 0 0; font-size: 15px; line-height: 1.6; color: #526170; }
+.example-places ul { display: flex; overflow-x: auto; scroll-snap-type: x proximity; gap: 18px; padding-bottom: 12px; }
+.example-places ul:focus-visible { outline: 3px solid #b7362a; outline-offset: 4px; }
+.example-places li { flex: 0 0 min(260px, 72vw); scroll-snap-align: start; }
+.example-places li span svg { color: #d99a1c; }
+.community-demo-label { text-transform: none !important; letter-spacing: 0 !important; background: #f4dca7 !important; color: #5a3d0c !important; border: 0 !important; border-radius: 6px !important; padding: 3px 8px !important; font: 600 12px/1.4 var(--sans) !important; }

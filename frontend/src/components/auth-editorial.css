@@ -45,7 +45,7 @@
   letter-spacing: 0.35em !important;
   text-align: center !important;
   padding: 14px 16px !important;
-  background: #f8fafc !important;
+  background: #fbf8ef !important;
   border: 2px solid #0f766e !important;
   border-radius: 12px !important;
   color: #0f172a !important;
@@ -59,7 +59,7 @@
   background: #ffffff !important;
 }
 .verification-code-box {
-  background: linear-gradient(135deg, #f0fdf4 0%, #f8fafc 100%);
+  background: linear-gradient(135deg, #f0fdf4 0%, #fbf8ef 100%);
   border: 1px solid #bbf7d0;
   border-radius: 14px;
   padding: 20px;

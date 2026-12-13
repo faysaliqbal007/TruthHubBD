@@ -37,8 +37,8 @@ export function OrganizationCases({ slug, businessId }: { slug: string; business
 
       <p className="organization-case-context">
         {t(
-          'Published after platform review. These are attributed reports—not findings of guilt.',
-          'প্ল্যাটফর্মের পর্যালোচনার পর প্রকাশিত। এগুলো রিপোর্টের বিবরণ—অপরাধ প্রমাণের রায় নয়।'
+          'Reports from members of the public. They are allegations, not findings of guilt.',
+          'এগুলো সাধারণ মানুষের দেওয়া রিপোর্ট। এগুলো অভিযোগ, অপরাধ প্রমাণের রায় নয়।'
         )}
       </p>
 
@@ -58,8 +58,8 @@ export function OrganizationCases({ slug, businessId }: { slug: string; business
               <div>
                 <span>
                   {item.is_demo
-                    ? t('Sample case', 'নমুনা কেস')
-                    : t('Platform-reviewed report', 'প্ল্যাটফর্মে পর্যালোচিত রিপোর্ট')}
+                    ? t('Example', 'উদাহরণ')
+                    : t('Public report', 'প্রকাশ্য রিপোর্ট')}
                 </span>
                 <strong>{translateStatus(item.status, lang)}</strong>
               </div>

@@ -9,6 +9,7 @@ import '../app/clarity.css'
 import '../app/editorial.css'
 import '../app/editorial-civic.css'
 import App from './App.tsx'
+import './polish.css' // Last, so the shared look wins over page styles
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

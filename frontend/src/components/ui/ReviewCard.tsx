@@ -65,7 +65,7 @@ export function ReviewCard({ review }: { review: Review }) {
           </span>
           <div className="content-review-author-text">
             <strong>{review.author}</strong>
-            {review.is_demo && <span className="content-review-verification">{t('Demo review','ডেমো রিভিউ')}</span>}
+            {review.is_demo && <span className="content-review-verification">{t('Example review','উদাহরণ রিভিউ')}</span>}
             <span className="content-review-date">{date ? <>{review.experienceDate ? t('Experience','অভিজ্ঞতার তারিখ') : t('Posted','প্রকাশিত')}: <time dateTime={date.toISOString()}>{formatDate(date,lang)}</time></> : t('Date not provided','তারিখ দেওয়া নেই')}</span>
           </div>
         </div>
@@ -83,14 +83,14 @@ export function ReviewCard({ review }: { review: Review }) {
       {review.images && review.images.length > 0 ? (
         <div className="review-attached-images" style={{ display: "flex", gap: "8px", margin: "10px 0", flexWrap: "wrap" }}>
           {review.images.map((imgUrl, idx) => (
-            <a key={idx} href={imgUrl.startsWith('http') ? imgUrl : (imgUrl.startsWith('/') ? imgUrl : '/' + imgUrl)} target="_blank" rel="noopener noreferrer" style={{ display: "block", borderRadius: "8px", overflow: "hidden", border: "1px solid #cbd5e1" }}>
+            <a key={idx} href={imgUrl.startsWith('http') ? imgUrl : (imgUrl.startsWith('/') ? imgUrl : '/' + imgUrl)} target="_blank" rel="noopener noreferrer" style={{ display: "block", borderRadius: "8px", overflow: "hidden", border: "1px solid #d8cdb7" }}>
               <img src={imgUrl.startsWith('http') ? imgUrl : (imgUrl.startsWith('/') ? imgUrl : '/' + imgUrl)} alt={t("Review attachment", "রিভিউয়ের সংযুক্ত ছবি")} style={{ width: "88px", height: "88px", objectFit: "cover", display: "block" }} />
             </a>
           ))}
         </div>
       ) : review.imagePath ? (
         <div className="review-attached-images" style={{ display: "flex", gap: "8px", margin: "10px 0", flexWrap: "wrap" }}>
-          <a href={review.imagePath.startsWith('http') ? review.imagePath : (review.imagePath.startsWith('/') ? review.imagePath : '/' + review.imagePath)} target="_blank" rel="noopener noreferrer" style={{ display: "block", borderRadius: "8px", overflow: "hidden", border: "1px solid #cbd5e1" }}>
+          <a href={review.imagePath.startsWith('http') ? review.imagePath : (review.imagePath.startsWith('/') ? review.imagePath : '/' + review.imagePath)} target="_blank" rel="noopener noreferrer" style={{ display: "block", borderRadius: "8px", overflow: "hidden", border: "1px solid #d8cdb7" }}>
             <img src={review.imagePath.startsWith('http') ? review.imagePath : (review.imagePath.startsWith('/') ? review.imagePath : '/' + review.imagePath)} alt={t("Review attachment", "রিভিউয়ের সংযুক্ত ছবি")} style={{ width: "88px", height: "88px", objectFit: "cover", display: "block" }} />
           </a>
         </div>

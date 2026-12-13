@@ -21,7 +21,7 @@ export function PublicMediaGallery({media = [], lang = 'en', label, className = 
   const galleryLabel = label || (bn ? 'প্রকাশ্য ছবি' : 'Public images');
   const activeItem = items[index];
   const isIllustration = (item: PublicMediaItem) => item.kind === 'illustration' || item.kind === 'demo';
-  const illustrationLabel = bn ? 'ডেমো চিত্র · প্রমাণ নয়' : 'Demo illustration · not evidence';
+  const illustrationLabel = bn ? 'উদাহরণের আঁকা ছবি' : 'Drawing for an example';
   const aiIllustrationLabel = bn ? 'এআই-তৈরি কাল্পনিক চিত্র · প্রমাণ নয়' : 'AI-created fictional illustration · not evidence';
   const illustrationLabelFor = (item:PublicMediaItem) => isAiDemoIllustration(item) ? aiIllustrationLabel : illustrationLabel;
 

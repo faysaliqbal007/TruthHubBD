@@ -107,8 +107,8 @@ export function ShareCard({
 
   const shareText = isAlert
     ? bn 
-      ? `🚨 [সতর্কতা] ${title} — TruthHubBD নাগরিক প্ল্যাটফর্মে যাচাইকৃত কেস দেখুন` 
-      : `🚨 [ALERT] ${title} — Verified civic case on TruthHubBD`
+      ? `[সতর্কতা] ${title} — TruthHubBD নাগরিক প্ল্যাটফর্মে যাচাইকৃত কেস দেখুন` 
+      : `[ALERT] ${title} — public report on TruthHubBD`
     : bn
       ? `${title} — TruthHubBD-এ রিভিউটি দেখুন`
       : `${title} — Read this community review on TruthHubBD`;
@@ -356,7 +356,7 @@ export function ShareCard({
       // 5. Badges: Pills Row (Alert / Rating / Case Code / Amount / Status / Category)
       const pills: { label: string; bg: string; color: string; border?: string }[] = [];
       if (isAlert) {
-        pills.push({ label: bn ? '🚨 প্রতারণা সতর্কতা' : '🚨 SCAM ALERT', bg: '#dc2626', color: '#ffffff' });
+        pills.push({ label: bn ? 'প্রতারণা সতর্কতা' : 'SCAM ALERT', bg: '#dc2626', color: '#ffffff' });
         if (caseCode) pills.push({ label: `#${caseCode}`, bg: '#1e293b', border: '#475569', color: '#93c5fd' });
         if (amount) {
           const isUndisclosed = String(amount).toLowerCase().includes('not publicly') || String(amount).toLowerCase().includes('undisclosed');
@@ -537,7 +537,7 @@ export function ShareCard({
         ctx.stroke();
 
         // Badge on photo
-        const photoBadgeText = bn ? '📷 প্রমাণ ও রেকর্ড ছবি' : '📷 EVIDENCE / RECORD PHOTO';
+        const photoBadgeText = bn ? 'প্রমাণ ও রেকর্ড ছবি' : 'EVIDENCE / RECORD PHOTO';
         ctx.font = '600 12px system-ui, sans-serif';
         const badgeW = ctx.measureText(photoBadgeText).width + 24;
         ctx.fillStyle = 'rgba(15, 23, 42, 0.85)';
@@ -604,7 +604,7 @@ export function ShareCard({
       ctx.font = 'bold 23px system-ui, -apple-system, sans-serif';
       ctx.textAlign = 'center';
       ctx.fillText(
-        bn ? '🔗  truthhub.bd  ·  অনলাইনে সম্পূর্ণ নাগরিক প্রমাণ দেখুন' : '🔗  truthhub.bd  ·  Read Full Citizen Evidence Online',
+        bn ? `${window.location.host}  ·  সম্পূর্ণ লেখা পড়ুন` : `${window.location.host}  ·  Read the full post`,
         width / 2,
         footerY
       );

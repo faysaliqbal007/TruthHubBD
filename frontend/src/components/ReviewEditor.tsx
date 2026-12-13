@@ -120,7 +120,7 @@ export function ReviewEditor({
         {t('Edit your review (Available within 3 hours)', 'আপনার রিভিউ সম্পাদনা করুন (৩ ঘণ্টার মধ্যে প্রযোজ্য)')}
       </summary>
       <div style={{ margin: '8px 0 14px', padding: '8px 12px', background: '#fdfbf7', border: '1px solid #eae0ce', borderRadius: 6, fontSize: '12.5px', color: 'var(--slate-600)' }}>
-        🕒 {t('Note: Reviews can only be edited within 3 hours of submission. Once 3 hours elapse, the content becomes permanent for community trust.', 'বিশেষ দ্রষ্টব্য: জমা দেওয়ার ৩ ঘণ্টার মধ্যেই কেবল রিভিউ পরিবর্তন করা সম্ভব। এরপর এটি স্থায়ীভাবে সংরক্ষিত থাকবে।')}
+        {t('Note: Reviews can only be edited within 3 hours of submission. Once 3 hours elapse, the content becomes permanent for community trust.', 'বিশেষ দ্রষ্টব্য: জমা দেওয়ার ৩ ঘণ্টার মধ্যেই কেবল রিভিউ পরিবর্তন করা সম্ভব। এরপর এটি স্থায়ীভাবে সংরক্ষিত থাকবে।')}
       </div>
       <form className="review-form-content" onSubmit={save}>
         {message && (
@@ -151,7 +151,7 @@ export function ReviewEditor({
         </label>
 
         {/* Image Attachment & Edit Section */}
-        <div style={{ marginTop: 14, marginBottom: 14, padding: '12px 14px', background: '#f8fafc', borderRadius: 8, border: '1px solid #e2e8f0' }}>
+        <div style={{ marginTop: 14, marginBottom: 14, padding: '12px 14px', background: '#fbf8ef', borderRadius: 8, border: '1px solid #e6dcc8' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontWeight: 700, fontSize: '13px', color: '#334155', marginBottom: 8 }}>
             <ImagePlus size={16} />
             <span>{t('Review Image / Evidence Attachment', 'রিভিউ ছবি / প্রমাণ সংযুক্তি')}</span>
@@ -159,7 +159,7 @@ export function ReviewEditor({
 
           {/* Existing Image Display */}
           {existingImg && !removeExistingImage && !selectedFile && (
-            <div style={{ display: 'flex', alignItems: 'center', gap: 14, marginBottom: 12, padding: 8, background: '#ffffff', borderRadius: 8, border: '1px solid #cbd5e1' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 14, marginBottom: 12, padding: 8, background: '#ffffff', borderRadius: 8, border: '1px solid #d8cdb7' }}>
               <img
                 src={resolveMediaUrl(existingImg)}
                 alt="Current attachment"
@@ -189,7 +189,7 @@ export function ReviewEditor({
               <button
                 type="button"
                 onClick={() => setRemoveExistingImage(false)}
-                style={{ background: 'none', border: 'none', color: '#0f766e', cursor: 'pointer', fontWeight: 700, fontSize: 11 }}
+                style={{ background: 'none', border: 'none', color: '#18243e', cursor: 'pointer', fontWeight: 700, fontSize: 11 }}
               >
                 {t('Undo', 'বাতিল')}
               </button>
@@ -202,7 +202,7 @@ export function ReviewEditor({
               {filePreview ? (
                 <img src={filePreview} alt="New attachment" style={{ width: 60, height: 60, objectFit: 'cover', borderRadius: 6 }} />
               ) : (
-                <div style={{ width: 60, height: 60, background: '#e2e8f0', borderRadius: 6, display: 'grid', placeItems: 'center', fontSize: 10, fontWeight: 700 }}>
+                <div style={{ width: 60, height: 60, background: '#e6dcc8', borderRadius: 6, display: 'grid', placeItems: 'center', fontSize: 10, fontWeight: 700 }}>
                   PDF/FILE
                 </div>
               )}
@@ -251,7 +251,7 @@ export function ReviewEditor({
             onClick={deleteThisReview}
             style={{ background: '#fef2f2', color: '#dc2626', border: '1px solid #fca5a5', borderRadius: 9999, padding: '7px 16px', fontSize: '12.5px', fontWeight: 700, cursor: 'pointer' }}
           >
-            🗑️ {t('Delete My Review', 'আমার রিভিউ ডিলিট করুন')}
+            {t('Delete My Review', 'আমার রিভিউ ডিলিট করুন')}
           </button>
         </div>
       </form>

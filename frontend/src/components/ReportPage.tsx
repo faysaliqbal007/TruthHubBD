@@ -87,7 +87,7 @@ function ContentReport({ lang }: { lang: "en" | "bn" }) {
   return (
     <div className="workspace-page civic-correction content-report-page">
       <header className="workspace-heading">
-        <Link to="/report">← {bn ? "সব রিপোর্টের পথ" : "All reporting options"}</Link>
+        <Link className="content-report-back" to="/report">← {bn ? "সব রিপোর্টের পথ" : "All reporting options"}</Link>
         <span className="civic-kicker">{bn ? "কমিউনিটির তথ্য সঠিক রাখতে সাহায্য করুন" : "HELP KEEP COMMUNITY CONTENT ACCURATE"}</span>
         <h1>{heading}</h1>
         <p>{bn ? "মডারেশন দলকে আপনার উদ্বেগ জানান। অনুরোধটি পর্যালোচনার জন্য পাঠানো হবে।" : "Tell the moderation team what needs attention. Your request will be reviewed before a decision is made."}</p>

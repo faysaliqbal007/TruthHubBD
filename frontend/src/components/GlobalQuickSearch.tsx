@@ -368,7 +368,7 @@ export function GlobalQuickSearch({
                 style={{
                   width: 24,
                   height: 24,
-                  border: '3px solid #E2E8F0',
+                  border: '3px solid #e6dcc8',
                   borderTopColor: 'var(--ink)',
                   borderRadius: '50%',
                   margin: '0 auto 10px',
@@ -461,7 +461,7 @@ export function GlobalQuickSearch({
                     navigate(`/search?${new URLSearchParams({ q, view: 'businesses' })}`);
                   }}
                   style={{
-                    background: '#0F766E',
+                    background: '#18243e',
                     color: '#FFFFFF',
                     border: 0,
                     borderRadius: 6,
@@ -564,7 +564,7 @@ export function GlobalQuickSearch({
                             ? '#FFFBEB'
                             : item.kind === 'comment'
                             ? '#F0F9FF'
-                            : '#F1F5F9',
+                            : '#f5efe0',
                         border: '1px solid rgba(0,0,0,0.06)',
                       }}
                     >
@@ -679,7 +679,7 @@ export function GlobalQuickSearch({
                               fontWeight: 800,
                               padding: '1px 6px',
                               borderRadius: 4,
-                              background: '#F1F5F9',
+                              background: '#f5efe0',
                               color: '#334155',
                               textTransform: 'uppercase',
                               letterSpacing: '0.03em',

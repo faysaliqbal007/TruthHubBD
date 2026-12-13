@@ -155,7 +155,7 @@ export function ScamNationalTallyWidget({ lang = 'en' }: { lang?: 'en' | 'bn' })
           <div style={{ margin: '4px 0 6px' }}>
             <span
               style={{
-                border: '1px solid #CBD5E1',
+                border: '1px solid #d8cdb7',
                 background: '#FFFFFF',
                 borderRadius: '4px',
                 padding: '1px 7px',
@@ -206,7 +206,7 @@ export function ScamNationalTallyWidget({ lang = 'en' }: { lang?: 'en' | 'bn' })
       {/* Right Column: Top Divisions by Scam Alerts */}
       <div
         style={{
-          borderLeft: '1px solid #E2E8F0',
+          borderLeft: '1px solid #e6dcc8',
           paddingLeft: '16px',
           display: 'flex',
           flexDirection: 'column',
@@ -259,7 +259,7 @@ export function ScamNationalTallyWidget({ lang = 'en' }: { lang?: 'en' | 'bn' })
                   <div
                     style={{
                       height: 9,
-                      background: '#F1F5F9',
+                      background: '#f5efe0',
                       borderRadius: 999,
                       overflow: 'hidden',
                       position: 'relative',
@@ -312,7 +312,7 @@ export function ScamNationalTallyWidget({ lang = 'en' }: { lang?: 'en' | 'bn' })
             alignItems: 'center',
             marginTop: 10,
             paddingTop: 8,
-            borderTop: '1px solid #F1F5F9',
+            borderTop: '1px solid #f5efe0',
           }}
         >
           <span

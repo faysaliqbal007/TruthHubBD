@@ -15,7 +15,7 @@
 .case-decision-controls details p { margin: 8px 0 12px; white-space: pre-wrap; font-size: 14px; line-height: 1.75; }
 .case-decision-controls .case-linked-review-fields { display: grid; gap: 18px; margin-top: 18px; }
 .case-decision-controls .case-approval-checkbox { display: flex; align-items: start; gap: 10px; min-height: 44px; padding: 8px 0; font-size: 14px; font-weight: 500; }
-.case-decision-controls input[type=checkbox] { flex: 0 0 20px; width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--teal-primary, #0f766e); }
+.case-decision-controls input[type=checkbox] { flex: 0 0 20px; width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--teal-primary, #18243e); }
 .case-decision-controls .case-submitted-videos { padding-top: 16px; border-top: 1px solid var(--rule, #d8cdb7); }
 .case-decision-controls .case-submitted-videos h4 { margin: 0 0 10px; font-size: 15px; }
 .case-decision-controls .case-submitted-videos p { margin: 10px 0; font-size: 13px; line-height: 1.7; }
@@ -28,7 +28,7 @@
 .case-decision-controls .case-video-consent { color: var(--slate-600, #526475); }
 .case-decision-controls .case-decision-fields > button { justify-self: start; min-height: 46px; }
 .case-decision-controls .workspace-notice[hidden] { display: none; }
-.case-decision-controls :is(a,button,input,textarea,select,summary):focus-visible { outline: 3px solid var(--teal-primary, #0f766e); outline-offset: 4px; }
+.case-decision-controls :is(a,button,input,textarea,select,summary):focus-visible { outline: 3px solid var(--teal-primary, #18243e); outline-offset: 4px; }
 @media (max-width: 480px) {
  .case-decision-controls .case-publication-fields { padding: 14px; }
  .case-decision-controls .case-decision-fields > button { width: 100%; justify-content: center; }

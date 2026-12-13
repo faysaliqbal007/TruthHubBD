@@ -24,17 +24,17 @@
 .threaded-comments-box.paper-discussion .threaded-new-form { margin: 26px 0 0; padding-top: 22px; border-top: 1px solid var(--rule, #d8cdb7); }
 .threaded-comments-box.paper-discussion .threaded-input-col > label { display: block; margin-bottom: 10px; font-size: 15px; font-weight: 700; }
 .threaded-comments-box.paper-discussion .threaded-input-area { padding: 14px; border: 1px solid var(--rule, #b7ac95); border-radius: 6px; background: var(--paper, #fffdf7); color: var(--ink, #18243e); font-size: 16px; line-height: 1.65; min-height: 110px; }
-.threaded-comments-box.paper-discussion .threaded-input-area:focus { background: var(--paper, #fffdf7); border-color: var(--teal-primary, #0f766e); box-shadow: none; }
+.threaded-comments-box.paper-discussion .threaded-input-area:focus { background: var(--paper, #fffdf7); border-color: var(--teal-primary, #18243e); box-shadow: none; }
 .threaded-comments-box.paper-discussion .threaded-input-help { margin: 8px 0 10px; color: var(--slate-600, #526475); font-size: 13px; line-height: 1.6; }
 .threaded-comments-box.paper-discussion .threaded-form-foot { margin-top: 8px; padding: 0; gap: 10px; }
 .threaded-comments-box.paper-discussion .threaded-form-foot > small { flex: 1 1 100px; font-size: 12px; }
 .threaded-comments-box.paper-discussion .threaded-submit-btn { min-height: 46px; padding: 10px 18px; border-radius: 5px; background: var(--ink, #18243e); font-size: 14px; }
-.threaded-comments-box.paper-discussion .threaded-submit-btn:hover:not(:disabled) { background: var(--teal-primary, #0f766e); }
+.threaded-comments-box.paper-discussion .threaded-submit-btn:hover:not(:disabled) { background: var(--teal-primary, #18243e); }
 .threaded-comments-box.paper-discussion .threaded-reply-context { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; font-size: 13px; }
 .threaded-comments-box.paper-discussion .threaded-reply-context button { min-height: 44px; margin-left: auto; }
 .threaded-comments-box.paper-discussion .threaded-sign-in { padding-top: 18px; margin-top: 20px; border-top: 1px solid var(--rule, #d8cdb7); font-size: 15px; line-height: 1.6; }
 .threaded-comments-box.paper-discussion .threaded-sign-in a { display: inline-flex; align-items: center; min-height: 44px; color: var(--vermilion, #b7362a); }
-.threaded-comments-box.paper-discussion :is(a,button,textarea):focus-visible { outline: 3px solid var(--teal-primary, #0f766e); outline-offset: 4px; }
+.threaded-comments-box.paper-discussion :is(a,button,textarea):focus-visible { outline: 3px solid var(--teal-primary, #18243e); outline-offset: 4px; }
 @media (max-width: 480px) {
  .threaded-comments-box.paper-discussion, .threaded-comments-box.paper-discussion.compact { padding: 16px; }
  .threaded-comments-box.paper-discussion :is(.threaded-comment-node,.threaded-reply-item) { gap: 9px; }

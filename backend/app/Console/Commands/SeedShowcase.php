@@ -19,7 +19,7 @@ class SeedShowcase extends Command
     protected $signature = 'sample:showcase {--apply : Create the demo accounts and content} {--remove : Delete the demo accounts and content again}';
     protected $description = 'Create labelled demo members, conversations, cases and alerts on fictional organizations';
 
-    private const MEMBERS = ['nusrat' => 'Nusrat Jahan', 'tanvir' => 'Tanvir Ahmed', 'sadia' => 'Sadia Rahman', 'imran' => 'Imran Hossain', 'farhana' => 'Farhana Akter', 'owner' => 'Rakib Hasan'];
+    private const MEMBERS = ['nusrat' => 'Nusrat Jahan', 'tanvir' => 'Tanvir Ahmed', 'sadia' => 'Sadia Rahman', 'imran' => 'Imran Hossain', 'farhana' => 'Farhana Akter', 'mahmud' => 'Mahmudul Islam', 'riya' => 'Riya Das', 'owner' => 'Rakib Hasan'];
 
     private const ORGANIZATIONS = [
         ['Shapla Corner Mart', 'শাপলা কর্নার মার্ট', 'Products', 'Dhanmondi, Dhaka, Dhaka', 'Neighbourhood grocery and household store with home delivery.'],
@@ -28,7 +28,20 @@ class SeedShowcase extends Command
         ['Surma Learning House', 'সুরমা লার্নিং হাউস', 'Universities & Education', 'Zindabazar, Sylhet', 'Evening courses in English, accounting and computer skills.'],
         ['Rupsha Gadget Care', 'রূপসা গ্যাজেট কেয়ার', 'Businesses & Services', 'Sonadanga, Khulna', 'Phone and laptop repair with written estimates.'],
         ['Kirtonkhola Furniture', 'কীর্তনখোলা ফার্নিচার', 'Products', 'Band Road, Barishal', 'Made-to-order wooden furniture.'],
+        ['Jamuna Bhojon Ghor', 'যমুনা ভোজন ঘর', 'Businesses & Services', 'Mirpur, Dhaka', 'Home-style Bangla meals, lunch boxes and small event catering.'],
+        ['Teesta Boutique', 'তিস্তা বুটিক', 'Products', 'Station Road, Rangpur', 'Handloom dresses and sarees, in the shop and online.'],
+        ['Karnaphuli Travels', 'কর্ণফুলী ট্রাভেলস', 'Businesses & Services', 'GEC Circle, Chattogram', 'Bus, air and hotel booking with a printed cancellation policy.'],
+        ['Brahmaputra Dental Care', 'ব্রহ্মপুত্র ডেন্টাল', 'Doctors & Professionals', 'Charpara, Mymensingh', 'Check-ups, scaling and fillings by appointment.'],
+        ['Monpura Nodi Resort', 'মনপুরা নদী রিসোর্ট', 'Businesses & Services', 'Bhola, Barishal', 'Riverside cottages for families and small groups.'],
+        ['Halda Electronics', 'হালদা ইলেকট্রনিক্স', 'Products', 'Kandirpar, Chattogram', 'Televisions, fridges and washing machines with home installation.'],
     ];
+
+    /** Drawings in public/demo-media, in the same order as the organizations. */
+    private const IMAGES = ['shapla', 'meghna', 'padma', 'surma', 'rupsha', 'kirtonkhola', 'jamuna', 'teesta', 'karnaphuli', 'brahmaputra', 'monpura', 'halda'];
+
+    /** Review number => drawing and what it shows. */
+    private const REVIEW_IMAGES = [0 => ['bag', 'Delivered grocery bag'], 2 => ['box', 'Parcel with its label'], 6 => ['class', 'Classroom board'], 8 => ['repair', 'Repaired laptop'], 11 => ['table', 'Finished wooden table'],
+        12 => ['meal', 'Plate of rice and curry'], 13 => ['bill', 'Printed bill'], 14 => ['dress', 'Dress in gift paper'], 16 => ['bill', 'Printed booking receipt'], 22 => ['box', 'Delivery box']];
 
     /** organization, author, rating, title, body, then [commenter, comment] pairs */
     private const REVIEWS = [
@@ -44,6 +57,18 @@ class SeedShowcase extends Command
         [4, 'farhana', 4, 'Estimate matched the final bill', 'A laptop fan repair cost exactly what they quoted.', []],
         [5, 'imran', 2, 'Two weeks late', 'The table is solid, but it came two weeks after the promised date and I had to call every time.', [['tanvir', 'Did they give any discount for the delay?'], ['imran', 'After I asked, yes.']]],
         [5, 'nusrat', 4, 'Strong finish, fair price', 'The bookshelf was delivered and fitted on the same day.', []],
+        [6, 'mahmud', 5, 'Tastes like home cooking', 'The beef tehari and daal were fresh at two in the afternoon. The lunch box came sealed, with the time written on the lid.', [['riya', 'Is it enough for two people?'], ['mahmud', 'One box is generous for one person. Order the family size for two.'], ['nusrat', 'Trying it tomorrow!']]],
+        [6, 'sadia', 3, 'Good food, check the bill', 'Two extra drinks were on our bill. The manager removed them straight away, but do read it before paying.', [['imran', 'Good reminder. I never check.']]],
+        [7, 'riya', 5, 'Exactly like the photo', 'I ordered a handloom kameez online. The colour and the size matched the page, and it came wrapped with a care note.', [['farhana', 'How many days did it take?'], ['riya', 'Three days to Dhaka.']]],
+        [7, 'nusrat', 4, 'Easy exchange', 'The size was wrong, so I sent it back. The exchange was free and took five days.', []],
+        [8, 'tanvir', 4, 'Got my refund in writing', 'I cancelled a hotel two days before. They explained the fee from the printed policy and the rest came back within a week.', [['mahmud', 'How much was the fee?'], ['tanvir', 'Ten percent, the same as the paper said.']]],
+        [8, 'imran', 2, 'Seat was not what I booked', 'I paid for a window seat and got the last row. They apologised, but there was no price adjustment.', [['sadia', 'Keep the ticket and ask at the office, not on the phone.']]],
+        [9, 'farhana', 5, 'Gentle with my daughter', 'She was scared, and the dentist let her hold the mirror first. The price list is on the wall.', [['riya', 'This is so sweet. Do they work on Friday?'], ['farhana', 'Friday afternoon, by appointment.']]],
+        [9, 'mahmud', 4, 'On time, clear advice', 'They told me a filling could wait and did not push for more work.', []],
+        [10, 'riya', 5, 'Best sunset of the year', 'A clean cottage, a quiet river and very kind staff. Carry cash, because the mobile network is weak.', [['tanvir', 'Is it safe for small children?'], ['riya', 'Yes, there is a fence along the water.']]],
+        [10, 'sadia', 3, 'Lovely place, slow kitchen', 'Dinner took ninety minutes. Order before you go for the boat ride.', []],
+        [11, 'imran', 4, 'Installed the same evening', 'The fridge arrived in its box and the technician checked the voltage first. They stamped the warranty card in front of me.', [['nusrat', 'Did you pay extra for installation?'], ['imran', 'No, it was included in the price.']]],
+        [11, 'mahmud', 2, 'Warranty call took a week', 'The washing machine stopped after a month. It was repaired free, but I had to call four times.', [['riya', 'Thank you for sharing. I was about to buy one.']]],
     ];
 
     /** organization, reporter, status, type, title, summary, amount, alert */
@@ -51,6 +76,9 @@ class SeedShowcase extends Command
         [1, 'sadia', 'published', 'non_delivery', 'Advance paid, parcel never dispatched', 'An advance was paid for an express parcel. The tracking number was never activated and the desk stopped replying.', 1850, true],
         [5, 'imran', 'disputed', 'misleading_offer', 'Wood type different from the order', 'The order form says segun wood. The delivered table appears to be a different wood.', 14500, false],
         [4, 'tanvir', 'resolved', 'payment', 'Charged twice for one repair', 'Mobile payment was deducted twice for the same repair. The second payment has since been returned.', 2200, false],
+        [8, 'riya', 'published', 'payment', 'Ticket paid by mobile banking, never issued', 'The fare for four bus tickets was sent to a personal number given on the phone. No ticket was issued, and the number is now switched off.', 4800, true],
+        [11, 'mahmud', 'resolved', 'misleading_offer', 'Sale price changed at the counter', 'The poster showed one price and the bill showed a higher one. The shop returned the difference after seeing a photo of the poster.', 3500, false],
+        [7, 'nusrat', 'published', 'impersonation', 'Copied page selling the same dresses', 'A copied page uses the boutique photos with lower prices and asks for full payment in advance.', 2650, true],
         [0, 'farhana', 'published', 'impersonation', 'Fake page using the shop name', 'A social media page copies the shop name and asks for advance payment to a personal number.', 3000, true],
     ];
 
@@ -80,7 +108,7 @@ class SeedShowcase extends Command
 
             $organizations = collect(self::ORGANIZATIONS)->map(fn ($o, $i) => Business::create([
                 'slug' => 'demo-showcase-'.Str::slug($o[0]), 'name' => $o[0], 'bengali_name' => $o[1], 'category' => $o[2], 'location' => $o[3],
-                'description' => $o[4].' This is a fictional demonstration listing.', 'is_demo' => true, 'status' => 'approved', 'presence' => 'physical',
+                'description' => $o[4].' This is an example listing: the organization is fictional.', 'image' => '/demo-media/ex-'.self::IMAGES[$i].'.svg', 'is_demo' => true, 'status' => 'approved', 'presence' => 'physical',
                 'user_id' => $i === 0 ? $members['owner']->id : null, 'verified' => $i === 0, 'color' => '#0f766e', 'rating' => 0, 'review_count' => 0,
             ]));
 
@@ -90,7 +118,8 @@ class SeedShowcase extends Command
                     'business_id' => $organizations[$o]->id, 'user_id' => $members[$author]->id, 'author' => $members[$author]->name,
                     'initials' => Str::upper(Str::substr($members[$author]->name, 0, 2)), 'rating' => $rating, 'title' => $title, 'body' => $body,
                     'date' => $when->toDateString(), 'experience_date' => $when->copy()->subDays(2)->toDateString(), 'is_demo' => true, 'status' => 'published',
-                    'verified_experience' => false, 'relationship_disclosure' => 'none', 'disclaimer' => 'Fictional demonstration review', 'location' => $organizations[$o]->location,
+                    'verified_experience' => false, 'relationship_disclosure' => 'none', 'disclaimer' => 'Fictional example review', 'location' => $organizations[$o]->location,
+                    'public_media' => isset(self::REVIEW_IMAGES[$index]) ? [['url' => '/demo-media/ex-'.self::REVIEW_IMAGES[$index][0].'.svg', 'alt' => self::REVIEW_IMAGES[$index][1].' (illustration)', 'kind' => 'illustration', 'caption' => 'Illustration for an example review.', 'approved_for_public' => true]] : null,
                 ]);
                 $review->forceFill(['created_at' => $when, 'updated_at' => $when])->save();
 
@@ -117,15 +146,15 @@ class SeedShowcase extends Command
                 $case = ScamCase::create([
                     'case_code' => $code, 'business_id' => $organizations[$o]->id, 'reporter_user_id' => $members[$reporter]->id, 'is_demo' => true,
                     'title' => $title, 'summary' => $summary, 'public_summary' => $summary, 'status' => $status, 'incident_type' => $type,
-                    'incident_date' => $when->copy()->subDays(3)->toDateString(), 'amount' => $amount, 'published_at' => $when, 'decision_rationale' => 'Fictional demonstration case.',
+                    'incident_date' => $when->copy()->subDays(3)->toDateString(), 'amount' => $amount, 'published_at' => $when, 'decision_rationale' => 'Fictional example case.',
                     'admin_reviewed_at' => $alert ? $when : null, 'alert_enabled' => $alert,
                     'resolved_at' => $status === 'resolved' ? $when->copy()->addDay() : null,
                     'resolution_note' => $status === 'resolved' ? 'The duplicate payment was returned and the reporter confirmed it.' : null,
                     'subject_response' => $status === 'disputed' ? 'We are checking the order form with the workshop and have offered an inspection visit.' : null,
                 ]);
                 $case->forceFill(['created_at' => $when])->save();
-                DB::table('scam_case_events')->insert(['scam_case_id' => $case->id, 'status' => $status, 'summary' => 'Demonstration case published.', 'is_public' => true, 'created_at' => $when]);
-                if ($alert) foreach ($members as $member) $this->notify($member->id, 'announcement', 'Demo alert: '.$title, $summary, '/scam-alerts/'.$code, $when);
+                DB::table('scam_case_events')->insert(['scam_case_id' => $case->id, 'status' => $status, 'summary' => 'Example case published.', 'is_public' => true, 'created_at' => $when]);
+                if ($alert) foreach ($members as $member) $this->notify($member->id, 'announcement', 'Example alert: '.$title, $summary, '/scam-alerts/'.$code, $when);
             }
         });
 

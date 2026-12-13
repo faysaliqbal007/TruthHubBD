@@ -43,16 +43,16 @@
   padding: 6px 12px;
   font-size: 12px;
   font-weight: 600;
-  background: var(--paper, #f1f5f9);
+  background: var(--paper, #f5efe0);
   color: var(--ink, #18243e);
-  border: 1px solid var(--line, #cbd5e1);
+  border: 1px solid var(--line, #d8cdb7);
   border-radius: 8px;
   cursor: pointer;
   transition: all 0.15s ease;
 }
 
 .map-locate-btn:hover {
-  background: #e2e8f0;
+  background: #e6dcc8;
 }
 
 .map-canvas-container {

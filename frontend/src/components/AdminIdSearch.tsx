@@ -124,7 +124,7 @@ export function AdminIdSearch() {
       case 'report':
         return <Flag size={15} color="#dc2626" />;
       case 'business':
-        return <Building2 size={15} color="#0f766e" />;
+        return <Building2 size={15} color="#18243e" />;
       case 'user':
         return <User size={15} color="#4338ca" />;
     }
@@ -135,7 +135,7 @@ export function AdminIdSearch() {
       case: { bg: '#fee2e2', text: '#991b1b', label: 'CASE / কেস' },
       review: { bg: '#fef3c7', text: '#92400e', label: 'REVIEW / রিভিউ' },
       report: { bg: '#ffe4e6', text: '#9f1239', label: 'REPORT / রিপোর্ট' },
-      business: { bg: '#ccfbf1', text: '#115e59', label: 'ORG / প্রতিষ্ঠান' },
+      business: { bg: '#f3ecd8', text: '#18243e', label: 'ORG / প্রতিষ্ঠান' },
       user: { bg: '#e0e7ff', text: '#3730a3', label: 'USER / ব্যবহারকারী' },
     }[type];
 
@@ -186,6 +186,7 @@ export function AdminIdSearch() {
           <input
             ref={inputRef}
             type="search"
+            aria-label={bn ? 'আইডি দিয়ে খুঁজুন' : 'Search by ID'}
             value={query}
             onFocus={() => setOpen(true)}
             onChange={(e) => {
@@ -196,12 +197,12 @@ export function AdminIdSearch() {
             placeholder={
               bn
                 ? 'আইডি দিয়ে খুঁজুন (যেমন Case #5, Review #12, Org #3)...'
-                : 'Search by ID (e.g. Case #5, Review #12, Org #3)...'
+                : 'Case #5, Review #12, Org #3'
             }
             style={{
               width: '100%',
-              height: '38px',
-              padding: '0 40px 0 36px',
+              height: '42px',
+              padding: '0 84px 0 36px',
               fontSize: '13px',
               borderRadius: '8px',
               border: '1px solid #d8cdb7',
@@ -214,7 +215,7 @@ export function AdminIdSearch() {
           <div
             style={{
               position: 'absolute',
-              right: 40,
+              right: 10,
               top: '50%',
               transform: 'translateY(-50%)',
               pointerEvents: 'none',
@@ -224,9 +225,9 @@ export function AdminIdSearch() {
               color: 'var(--slate-400)',
             }}
           >
-            <kbd style={{ background: '#f1f5f9', border: '1px solid #cbd5e1', borderRadius: '4px', padding: '1px 4px', fontSize: '10px', fontWeight: 600 }}>Ctrl</kbd>
+            <kbd style={{ background: '#f5efe0', border: '1px solid #d8cdb7', borderRadius: '4px', padding: '1px 4px', fontSize: '10px', fontWeight: 600 }}>Ctrl</kbd>
             <span>+</span>
-            <kbd style={{ background: '#f1f5f9', border: '1px solid #cbd5e1', borderRadius: '4px', padding: '1px 4px', fontSize: '10px', fontWeight: 600 }}>K</kbd>
+            <kbd style={{ background: '#f5efe0', border: '1px solid #d8cdb7', borderRadius: '4px', padding: '1px 4px', fontSize: '10px', fontWeight: 600 }}>K</kbd>
           </div>
         </div>
         {query && (

@@ -33,7 +33,7 @@
   transition: transform 0.18s ease, color 0.18s ease, padding-left 0.18s ease;
 }
 .organization-footer .footer-link:hover {
-  color: #0f766e;
+  color: #18243e;
   transform: translateX(5px);
   text-decoration: none;
 }
@@ -45,11 +45,11 @@
   transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .organization-footer .footer-back-to-top:hover {
-  background: #0f766e !important;
+  background: #18243e !important;
   color: #ffffff !important;
-  border-color: #0f766e !important;
+  border-color: #18243e !important;
   transform: translateY(-3px);
-  box-shadow: 0 4px 12px rgba(15, 118, 110, 0.25);
+  box-shadow: 0 4px 12px rgba(24, 36, 62, 0.25);
 }
 .organization-footer .footer-back-to-top:active {
   transform: translateY(0);

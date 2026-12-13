@@ -59,7 +59,7 @@ export function CommunityFooter({lang,onReview}:{lang:'en'|'bn';onReview:()=>voi
    <div className="community-footer-width">
      <span className="footer-eyebrow">{bn?'সচেতন সিদ্ধান্ত। শক্তিশালী সমাজ।':'BETTER DECISIONS. STRONGER COMMUNITIES.'}</span>
      <h2 id="footer-purpose-title">{bn?'আপনার অভিজ্ঞতা পরের মানুষটিকে সাহায্য করুক।':'What you know can help the next person.'}</h2>
-     <p>{bn?'সৎ অভিজ্ঞতা জানান। উদ্বেগ নিরাপদে রিপোর্ট করুন। প্রতিটি অভিযোগ পর্যালোচনা প্রয়োজন।':'Share a first-hand experience or send a concern safely. Reports need review; they are not findings of guilt.'}</p>
+     <p>{bn?'সৎ অভিজ্ঞতা জানান অথবা উদ্বেগের কথা রিপোর্ট করুন। রিপোর্ট মানে অভিযোগ, অপরাধের রায় নয়।':'Share a first-hand experience or report a concern. Reports are allegations, not findings of guilt.'}</p>
      <div className="community-footer-actions">
        <button type="button" className="footer-primary-action footer-animated-btn" onClick={onReview}>
          {bn?'রিভিউ লিখুন':'Write a review'}
@@ -81,10 +81,10 @@ export function CommunityFooter({lang,onReview}:{lang:'en'|'bn';onReview:()=>voi
   <div className="community-footer-base community-footer-width">
    <div className="community-footer-brand">
      <Logo/>
-     <p>{bn?'বাংলাদেশের প্রতিষ্ঠান, মানুষের অভিজ্ঞতা ও পর্যালোচিত কেস আপডেট এক জায়গায়।':'Organizations, community experiences and reviewed case updates across Bangladesh.'}</p>
+     <p>{bn?'বাংলাদেশের প্রতিষ্ঠান, মানুষের অভিজ্ঞতা ও প্রকাশ্য রিপোর্ট এক জায়গায়।':'Organizations, community experiences and public reports across Bangladesh.'}</p>
      <div className="footer-brand-badge" style={{ display: 'inline-flex', alignItems: 'center', gap: 6, padding: '4px 10px', borderRadius: 999, background: '#f0fdf4', border: '1px solid #bbf7d0', fontSize: 12, fontWeight: 700, color: '#166534', marginTop: 10 }}>
        <ShieldCheck size={14} color="#16a34a" />
-       {bn ? 'আইনসম্মত নাগরিক মধ্যস্থতাকারী' : 'Lawful Consumer Intermediary'}
+       {bn ? 'স্বাধীন নাগরিক প্ল্যাটফর্ম' : 'Independent community platform'}
      </div>
    </div>
 
@@ -126,7 +126,7 @@ export function CommunityFooter({lang,onReview}:{lang:'en'|'bn';onReview:()=>voi
          <PhoneCall size={14} />
          <span>{bn ? 'জাতীয় জরুরি সেবা: ৯৯৯' : 'National Emergency: 999'}</span>
        </div>
-       <div style={{ display: 'flex', alignItems: 'center', gap: 6, color: '#0f766e', fontWeight: 700 }}>
+       <div style={{ display: 'flex', alignItems: 'center', gap: 6, color: '#18243e', fontWeight: 700 }}>
          <ShieldAlert size={14} />
          <span>{bn ? 'ভোক্তা অধিকার অধিদপ্তর: ১৬১২১' : 'Consumer Rights: 16121'}</span>
        </div>
@@ -145,7 +145,7 @@ export function CommunityFooter({lang,onReview}:{lang:'en'|'bn';onReview:()=>voi
            marginTop: 10,
            padding: '7px 14px',
            borderRadius: 8,
-           border: '1px solid #cbd5e1',
+           border: '1px solid #d8cdb7',
            background: '#ffffff',
            color: '#1e293b',
            fontSize: 12.5,

@@ -162,7 +162,7 @@ export function ReviewDetailPage() {
                   {(review as any).broadcast_requested
                     ? ((review as any).broadcast_approved_at
                         ? (lang === 'bn' ? '✓ এই রিভিউটি সবার জন্য ব্রডকাস্ট করা হয়েছে।' : '✓ This review was broadcasted to all citizens.')
-                        : (lang === 'bn' ? '🔔 পর্যালোচনাকারী এই রিভিউটি সারাদেশে ব্রডকাস্ট করার অনুরোধ করেছেন।' : '🔔 Reviewer requested a community broadcast for this review.'))
+                        : (lang === 'bn' ? 'পর্যালোচনাকারী এই রিভিউটি সারাদেশে ব্রডকাস্ট করার অনুরোধ করেছেন।' : 'Reviewer requested a community broadcast for this review.'))
                     : (lang === 'bn' ? 'স্ট্যান্ডার্ড রিভিউ রেকর্ড।' : 'Standard citizen review record.')}
                 </span>
               </div>
@@ -222,7 +222,7 @@ export function ReviewDetailPage() {
                     cursor: broadcastBusy ? 'wait' : 'pointer'
                   }}
                 >
-                  {lang === 'bn' ? '📢 ব্রডকাস্ট করুন' : '📢 Broadcast Review'}
+                  {lang === 'bn' ? 'ব্রডকাস্ট করুন' : 'Broadcast Review'}
                 </button>
               )}
             </div>
@@ -231,7 +231,7 @@ export function ReviewDetailPage() {
         <article className="editorial-dossier-card content-review-dossier">
           <header className="content-review-detail-header">
             <div className="content-review-heading-copy">
-              <div className="content-review-records"><span>{t("Review","রিভিউ")} #{formatNumber(review.id,lang,{useGrouping:false})}</span><span>{t("Rating:","রেটিং:")} {formatNumber(Number(review.rating),lang,{minimumFractionDigits:1,maximumFractionDigits:1})} / {formatNumber(5,lang)}</span>{review.is_demo && <span>{t("Demo review","ডেমো রিভিউ")}</span>}</div>
+              <div className="content-review-records"><span>{t("Review","রিভিউ")} #{formatNumber(review.id,lang,{useGrouping:false})}</span><span>{t("Rating:","রেটিং:")} {formatNumber(Number(review.rating),lang,{minimumFractionDigits:1,maximumFractionDigits:1})} / {formatNumber(5,lang)}</span>{review.is_demo && <span>{t("Example review","উদাহরণ রিভিউ")}</span>}</div>
               {originalTextLabel(review,lang,['title','body'])&&<small className="content-review-date">{originalTextLabel(review,lang,['title','body'])}</small>}
               <h1>{publicText(review,'title',lang)}</h1>
               <p style={{ display: 'inline-flex', alignItems: 'center', gap: 6, flexWrap: 'wrap', margin: '4px 0 0' }}>
@@ -241,7 +241,7 @@ export function ReviewDetailPage() {
                     const rawImg = review.business?.image || (review as any).businessImage;
                     const orgImgUrl = rawImg ? resolveMediaUrl(rawImg) : null;
                     return (
-                      <span className="scam-detail-thumb-wrap" aria-hidden="true" style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: 20, height: 20, minWidth: 20, borderRadius: 4, overflow: 'hidden', verticalAlign: 'middle', background: '#f1f5f9', border: '1px solid #cbd5e1' }}>
+                      <span className="scam-detail-thumb-wrap" aria-hidden="true" style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: 20, height: 20, minWidth: 20, borderRadius: 4, overflow: 'hidden', verticalAlign: 'middle', background: '#f5efe0', border: '1px solid #d8cdb7' }}>
                         {orgImgUrl ? (
                           <img
                             src={orgImgUrl}
@@ -254,7 +254,7 @@ export function ReviewDetailPage() {
                             }}
                           />
                         ) : null}
-                        <span className="review-org-thumb-fallback" style={{ display: orgImgUrl ? 'none' : 'inline-flex', alignItems: 'center', justifyContent: 'center', width: '100%', height: '100%', color: '#0f766e' }}>
+                        <span className="review-org-thumb-fallback" style={{ display: orgImgUrl ? 'none' : 'inline-flex', alignItems: 'center', justifyContent: 'center', width: '100%', height: '100%', color: '#18243e' }}>
                           <Building2 size={12} />
                         </span>
                       </span>
@@ -300,7 +300,7 @@ export function ReviewDetailPage() {
                 review.author.slice(0, 2).toUpperCase()
               )}
             </span>
-            <div className="content-review-author-text"><strong>{review.author}</strong><span className="content-review-date">{review.is_demo ? t("Sample content for demonstration","প্রদর্শনের জন্য নমুনা লেখা") : t("Community reviewer","কমিউনিটির রিভিউদাতা")}</span></div>
+            <div className="content-review-author-text"><strong>{review.author}</strong><span className="content-review-date">{review.is_demo ? t("Fictional example","কাল্পনিক উদাহরণ") : t("Community reviewer","কমিউনিটির রিভিউদাতা")}</span></div>
           </div>
           {(review.public_media?.length ?? 0) > 0 && <PublicMediaGallery media={review.public_media!} lang={lang} label={t("Public review photos","রিভিউয়ের প্রকাশ্য ছবি")} />}
           {review.images && review.images.length > 0 ? (
@@ -308,7 +308,7 @@ export function ReviewDetailPage() {
               {review.images.map((imgUrl, idx) => {
                 const resolved = resolveMediaUrl(imgUrl);
                 return (
-                  <a key={idx} href={resolved} target="_blank" rel="noopener noreferrer" style={{ display: "block", borderRadius: "10px", overflow: "hidden", border: "1px solid #cbd5e1", boxShadow: "0 2px 4px rgba(0,0,0,0.05)" }}>
+                  <a key={idx} href={resolved} target="_blank" rel="noopener noreferrer" style={{ display: "block", borderRadius: "10px", overflow: "hidden", border: "1px solid #d8cdb7", boxShadow: "0 2px 4px rgba(0,0,0,0.05)" }}>
                     <img src={resolved} alt={t("Review attachment", "রিভিউয়ের সংযুক্ত ছবি")} style={{ width: "120px", height: "120px", objectFit: "cover", display: "block" }} />
                   </a>
                 );
@@ -319,7 +319,7 @@ export function ReviewDetailPage() {
               {(() => {
                 const resolved = resolveMediaUrl(review.imagePath!);
                 return (
-                  <a href={resolved} target="_blank" rel="noopener noreferrer" style={{ display: "block", borderRadius: "10px", overflow: "hidden", border: "1px solid #cbd5e1", boxShadow: "0 2px 4px rgba(0,0,0,0.05)" }}>
+                  <a href={resolved} target="_blank" rel="noopener noreferrer" style={{ display: "block", borderRadius: "10px", overflow: "hidden", border: "1px solid #d8cdb7", boxShadow: "0 2px 4px rgba(0,0,0,0.05)" }}>
                     <img src={resolved} alt={t("Review attachment", "রিভিউয়ের সংযুক্ত ছবি")} style={{ width: "120px", height: "120px", objectFit: "cover", display: "block" }} />
                   </a>
                 );
@@ -526,7 +526,7 @@ export function ModerationPage() {
                   style={{ width: '100%', margin: 0 }}
                 >
                   <option value="all">{t('All Alert States (সকল সতর্কতা)', 'সকল সতর্কতা অবস্থা')}</option>
-                  <option value="on">{t('🔥 Trending Alert ON (সতর্কতা চালু)', '🔥 সতর্কতা চালু (ট্রেন্ডিং)')}</option>
+                  <option value="on">{t('Trending Alert ON (সতর্কতা চালু)', 'সতর্কতা চালু (ট্রেন্ডিং)')}</option>
                   <option value="off">{t('⚪ Alert OFF (সতর্কতা বন্ধ)', '⚪ সতর্কতা বন্ধ')}</option>
                 </select>
               </div>
@@ -587,8 +587,8 @@ export function ModerationPage() {
                         padding: '3px 10px',
                         borderRadius: '9999px',
                         cursor: 'pointer',
-                        border: item.alert_enabled ? '1px solid #ef4444' : '1px solid #cbd5e1',
-                        background: item.alert_enabled ? '#fef2f2' : '#f8fafc',
+                        border: item.alert_enabled ? '1px solid #ef4444' : '1px solid #d8cdb7',
+                        background: item.alert_enabled ? '#fef2f2' : '#fbf8ef',
                         color: item.alert_enabled ? '#b91c1c' : '#475569',
                         transition: 'all 0.15s ease'
                       }}
@@ -596,7 +596,7 @@ export function ModerationPage() {
                       {togglingAlert === item.id ? (
                         t('Updating…', 'আপডেট হচ্ছে…')
                       ) : item.alert_enabled ? (
-                        <>🔥 {t('Trending Alert: ON', 'সতর্কতা চালু (ট্রেন্ডিং)')}</>
+                        <>{t('Trending Alert: ON', 'সতর্কতা চালু (ট্রেন্ডিং)')}</>
                       ) : (
                         <>⚪ {t('Alert: OFF (Turn ON)', 'সতর্কতা বন্ধ (চালু করুন)')}</>
                       )}
@@ -615,7 +615,7 @@ export function ModerationPage() {
                           ? '#f0fdf4'
                           : item.status === 'under_review'
                           ? '#fef3c7'
-                          : '#f1f5f9',
+                          : '#f5efe0',
                       color:
                         item.status === 'published'
                           ? '#065f46'
@@ -674,7 +674,7 @@ export function ModerationPage() {
                         className="btn-pill-light"
                         style={{ fontSize: '12px', display: 'inline-flex', alignItems: 'center', gap: '4px', textDecoration: 'none' }}
                       >
-                        📄 {t('Open Evidence', 'প্রমাণ খুলুন')} #{evidence.id}
+                        {t('Open Evidence', 'প্রমাণ খুলুন')} #{evidence.id}
                       </a>
                     ))}
                   </div>
@@ -735,7 +735,7 @@ export function PoliciesPage() {
     ['Review guidelines', 'Write about your own experience. Use a 1–5 rating, a factual description, and an experience date. Disclose employment, family relationships, competing interests, or incentives. Do not post threats, private identifiers, or coordinated reviews.'],
     ['Scam Alert standard', 'Scam alerts are published publicly to warn the community and hold entities accountable. Reports are verified by moderators before publishing to protect privacy and prevent false claims.'],
     ['Business representation', 'An approved representative can maintain profile facts and respond to experiences. Verification proves authorization, not quality. Representatives cannot remove criticism or change ratings.'],
-    ['Privacy and evidence', 'Keep receipts, IDs, payment references, and private messages out of public review text. Sensitive documents are reviewed securely by staff so private information is not leaked into public case summaries.'],
+    ['Privacy and evidence', 'Photos and files added to reviews and scam reports are public. Cover ID numbers, card numbers, payment references and private messages before you upload. Documents sent to claim an organization stay private.'],
     ['Reports and disputes', 'Use the report action on a review to explain a policy issue. Moderation assesses the context and evidence. High-impact decisions and appeals require admin review.'],
     ['Advertisements', 'Advertisements are clearly labelled and kept separate from community discovery. Advertising never changes ratings, ownership, criticism or moderation decisions.']
   ].map(([title, text]) => <article className="workspace-card" key={title}><CheckCircle2 color="#0f766e" /><h2>{title}</h2><p>{text}</p></article>)}</div></Page>;

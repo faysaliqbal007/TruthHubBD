@@ -22,7 +22,7 @@ export function visiblePublicMedia(media:PublicGalleryItem[]):PublicGalleryItem[
   if(!item||typeof item.url!=='string'||typeof item.alt!=='string'||!item.alt.trim()||item.alt.length>300)return false;
   const path=publicPath(item.url);
   if(!path)return false;
-  if(item.kind==='illustration')return demoImages.has(path);
+  if(item.kind==='illustration')return demoImages.has(path)||/^\/demo-media\/ex-[a-z]+\.svg$/.test(path);
   return (item.kind==='photo'||!item.kind)&&/^\/(?:public-media|storage\/scam-media)\/[a-z0-9][a-z0-9_.-]*\.(?:jpg|jpeg|png|webp)$/i.test(path);
  });
 }

@@ -281,9 +281,9 @@ export function WriteReviewModal({
               </button>
             </div>
             {selectedEntityId && selectedBusiness ? (
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '12px 16px', background: '#f0fdfa', border: '1.5px solid #99f6e4', borderRadius: '10px', marginTop: '6px' }}>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '12px 16px', background: '#f3ecd8', border: '1.5px solid #d8cdb7', borderRadius: '10px', marginTop: '6px' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                  <div style={{ width: 40, height: 40, minWidth: 40, borderRadius: 8, overflow: 'hidden', background: '#e2e8f0', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                  <div style={{ width: 40, height: 40, minWidth: 40, borderRadius: 8, overflow: 'hidden', background: '#e6dcc8', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                     {selectedBusiness.image ? (
                       <img
                         src={selectedBusiness.image.startsWith('/') || selectedBusiness.image.startsWith('http') ? selectedBusiness.image : '/' + selectedBusiness.image}
@@ -292,7 +292,7 @@ export function WriteReviewModal({
                         onError={e => { (e.currentTarget as HTMLElement).style.display = 'none'; }}
                       />
                     ) : (
-                      <Building2 size={20} color="#0f766e" />
+                      <Building2 size={20} color="#18243e" />
                     )}
                   </div>
                   <div>
@@ -361,18 +361,18 @@ export function WriteReviewModal({
                           }}
                           style={{
                             padding: '10px 14px',
-                            borderBottom: '1px solid #f1f5f9',
+                            borderBottom: '1px solid #f5efe0',
                             cursor: 'pointer',
                             display: 'flex',
                             alignItems: 'center',
                             justifyContent: 'space-between',
                             width:'100%',textAlign:'left',background:'#fff',border:0,
                           }}
-                          onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = '#f8fafc')}
+                          onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = '#fbf8ef')}
                           onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = '#ffffff')}
                         >
                           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                            <div style={{ width: 34, height: 34, minWidth: 34, borderRadius: 6, overflow: 'hidden', background: '#f1f5f9', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                            <div style={{ width: 34, height: 34, minWidth: 34, borderRadius: 6, overflow: 'hidden', background: '#f5efe0', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                               {b.image ? (
                                 <img
                                   src={b.image.startsWith('/') || b.image.startsWith('http') ? b.image : '/' + b.image}
@@ -381,7 +381,7 @@ export function WriteReviewModal({
                                   onError={e => { (e.currentTarget as HTMLElement).style.display = 'none'; }}
                                 />
                               ) : (
-                                <Building2 size={18} color="#0f766e" />
+                                <Building2 size={18} color="#18243e" />
                               )}
                             </div>
                             <div>
@@ -391,7 +391,7 @@ export function WriteReviewModal({
                               </small>
                             </div>
                           </div>
-                          <span style={{ fontSize: '12px', color: '#0f766e', fontWeight: 600 }}>{t("Select →","নির্বাচন করুন →")}</span>
+                          <span style={{ fontSize: '12px', color: '#18243e', fontWeight: 600 }}>{t("Select →","নির্বাচন করুন →")}</span>
                         </button>
                       ))
                     ) : (
@@ -399,7 +399,7 @@ export function WriteReviewModal({
                         {t("No matches for","কোনো প্রতিষ্ঠান পাওয়া যায়নি:")} &ldquo;{entityQuery}&rdquo;.<br />
                         <button
                           type="button"
-                          style={{ border: 0, background: 'none', color: '#0f766e', fontWeight: 700, cursor: 'pointer', marginTop: '6px' }}
+                          style={{ border: 0, background: 'none', color: '#18243e', fontWeight: 700, cursor: 'pointer', marginTop: '6px' }}
                           onClick={() => {
                             onClose();
                             if (onOpenAddBusiness) onOpenAddBusiness();
@@ -521,10 +521,10 @@ export function WriteReviewModal({
           </div>
 
           {/* Request Community Broadcast */}
-          <div className="scam-alert-checkbox-box" style={{ background: '#f0fdfa', borderColor: '#99f6e4' }}>
+          <div className="scam-alert-checkbox-box" style={{ background: '#f3ecd8', borderColor: '#d8cdb7' }}>
             <div className="scam-box-top">
-              <div className="scam-box-title" style={{ color: '#0f766e' }}>
-                <Radio size={17} color="#0f766e" />
+              <div className="scam-box-title" style={{ color: '#18243e' }}>
+                <Radio size={17} color="#18243e" />
                 <span>{t("Request Community Broadcast","কমিউনিটি ব্রডকাস্টের অনুরোধ")}</span>
               </div>
               <input
@@ -535,7 +535,7 @@ export function WriteReviewModal({
                 aria-label={t("Request Community Broadcast","কমিউনিটি ব্রডকাস্টের অনুরোধ")}
               />
             </div>
-            <p className="scam-box-note" style={{ color: '#134e4a' }}>
+            <p className="scam-box-note" style={{ color: '#18243e' }}>
               {t("Ask TruthHubBD admins to verify and broadcast this review to all community members across Bangladesh.","আপনার এই অভিজ্ঞতাটি জনস্বার্থে যাচাইয়ের পর সারা দেশের সকল সদস্যের কাছে ব্রডকাস্ট নোটিফিকেশন পাঠানোর জন্য অ্যাডমিনকে অনুরোধ করুন।")}
             </p>
           </div>

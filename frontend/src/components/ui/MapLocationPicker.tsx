@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState, useCallback } from 'react';
 import { Map as MapLibreMap, Marker, NavigationControl, AttributionControl, type MapMouseEvent } from 'maplibre-gl';
+import '../../lib/mapWorker';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import { MapPin, Navigation, Compass, CheckCircle2 } from 'lucide-react';
 import { useI18n } from '../../i18n/LanguageContext';

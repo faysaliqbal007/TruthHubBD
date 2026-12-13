@@ -97,7 +97,7 @@ export function ActivityPage() {
                     <CaseFollowup id={c.id} />
                   </article>
                 ))}
-                <div style={{ marginTop: 14, paddingTop: 10, borderTop: '1px solid #e2e8f0' }}>
+                <div style={{ marginTop: 14, paddingTop: 10, borderTop: '1px solid #e6dcc8' }}>
                   <Link to="/profile?tab=cases" className="btn-teal-pill" style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: '0.85rem', background: '#B93628', borderColor: '#991B1B', color: '#fff' }}>
                     <ShieldAlert size={14} /> Open Full Case Tracker & Dossier →
                   </Link>
@@ -166,7 +166,7 @@ export function BusinessCenterPage() {
     api<{ data: ManagedBusiness[] }>('/business-center')
       .then(r => {
         setItems(r.data);
-        setMessage(r.data.length ? '' : 'No approved organization representations yet.');
+        setMessage(r.data.length ? '' : 'none');
       })
       .catch(e => setMessage(e.message));
   }, []);
@@ -176,17 +176,16 @@ export function BusinessCenterPage() {
       <div className="workspace-heading" style={{ marginBottom: 32 }}>
         <span className="workspace-eyebrow">FOR ORGANIZATION REPRESENTATIVES</span>
         <h1 style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-          <ShieldCheck size={28} color="var(--teal)" />
           Organization Center
         </h1>
         <p>Listen to people’s experiences. Share your official response and proposed resolutions.</p>
       </div>
       
-      {message && <p role="status" className="workspace-notice">{message}</p>}
+      {message === 'none' ? <section className="empty-panel" role="status"><ShieldCheck size={30} aria-hidden="true"/><h2>You do not manage an organization yet</h2><p>Find your shop, hospital, school or workplace and send proof that you represent it. Once our team approves it, you can reply to reviews and cases here.</p><Link to="/claim" className="btn-teal-pill">Claim your organization</Link></section> : message && <p role="status" className="workspace-notice">{message}</p>}
       
       {items.map(b => (
         <section className="workspace-card" key={b.id} style={{ padding: 0, overflow: 'hidden' }}>
-          <div style={{ padding: '24px 32px', background: 'linear-gradient(to right, #f8fafc, #ffffff)', borderBottom: '1px solid #e2e8f0', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 16 }}>
+          <div style={{ padding: '24px 32px', background: 'linear-gradient(to right, #fbf8ef, #ffffff)', borderBottom: '1px solid #e6dcc8', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 16 }}>
             <div>
               <h2 style={{ fontSize: '1.5rem', margin: '0 0 8px 0', color: 'var(--ink)' }}>{b.name}</h2>
               <div style={{ display: 'flex', gap: 16, fontSize: '0.9rem', color: 'var(--slate-600)' }}>
@@ -200,20 +199,20 @@ export function BusinessCenterPage() {
             </Link>
           </div>
 
-          <div style={{ display: 'flex', borderBottom: '1px solid #e2e8f0', background: '#fcfcfc' }}>
+          <div style={{ display: 'flex', borderBottom: '1px solid #e6dcc8', background: '#fcfcfc' }}>
             <button 
               onClick={() => setActiveTab('cases')}
               style={{ flex: 1, padding: '16px', background: activeTab === 'cases' ? '#fff' : 'transparent', border: 'none', borderBottom: activeTab === 'cases' ? '2px solid var(--teal)' : '2px solid transparent', fontWeight: 600, color: activeTab === 'cases' ? 'var(--teal)' : 'var(--slate-500)', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8 }}
             >
               <AlertCircle size={18} /> Scam Cases & Incidents
-              <span style={{ background: b.cases.length > 0 ? '#fee2e2' : '#f1f5f9', color: b.cases.length > 0 ? '#991b1b' : 'var(--slate-600)', padding: '2px 8px', borderRadius: 999, fontSize: '0.75rem' }}>{b.cases.length}</span>
+              <span style={{ background: b.cases.length > 0 ? '#fee2e2' : '#f5efe0', color: b.cases.length > 0 ? '#991b1b' : 'var(--slate-600)', padding: '2px 8px', borderRadius: 999, fontSize: '0.75rem' }}>{b.cases.length}</span>
             </button>
             <button 
               onClick={() => setActiveTab('reviews')}
               style={{ flex: 1, padding: '16px', background: activeTab === 'reviews' ? '#fff' : 'transparent', border: 'none', borderBottom: activeTab === 'reviews' ? '2px solid var(--teal)' : '2px solid transparent', fontWeight: 600, color: activeTab === 'reviews' ? 'var(--teal)' : 'var(--slate-500)', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8 }}
             >
               <FileClock size={18} /> Community Reviews
-              <span style={{ background: '#f1f5f9', color: 'var(--slate-600)', padding: '2px 8px', borderRadius: 999, fontSize: '0.75rem' }}>{b.reviews.length}</span>
+              <span style={{ background: '#f5efe0', color: 'var(--slate-600)', padding: '2px 8px', borderRadius: 999, fontSize: '0.75rem' }}>{b.reviews.length}</span>
             </button>
           </div>
 
@@ -223,7 +222,7 @@ export function BusinessCenterPage() {
                 {b.cases.length === 0 ? (
                   <p style={{ color: 'var(--slate-500)', textAlign: 'center', padding: '40px 0' }}>No active scam cases reported against this organization.</p>
                 ) : b.cases.map(c => (
-                  <article key={c.id} style={{ border: '1px solid #e2e8f0', borderRadius: 12, padding: 24, background: '#fff' }}>
+                  <article key={c.id} style={{ border: '1px solid #e6dcc8', borderRadius: 12, padding: 24, background: '#fff' }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 16 }}>
                       <div>
                         <span style={{ display: 'inline-block', fontSize: '0.75rem', fontWeight: 700, color: '#991b1b', background: '#fee2e2', padding: '4px 10px', borderRadius: 6, marginBottom: 8, textTransform: 'uppercase', letterSpacing: '0.05em' }}>
@@ -233,11 +232,11 @@ export function BusinessCenterPage() {
                         <div style={{ fontSize: '0.85rem', color: 'var(--slate-500)' }}>Published {c.created_at ? c.created_at.slice(0, 10) : 'recently'}</div>
                       </div>
                     </div>
-                    <div style={{ background: '#f8fafc', padding: '16px 20px', borderRadius: 8, fontSize: '0.95rem', color: 'var(--slate-700)', marginBottom: 24, borderLeft: '3px solid #cbd5e1' }}>
+                    <div style={{ background: '#fbf8ef', padding: '16px 20px', borderRadius: 8, fontSize: '0.95rem', color: 'var(--slate-700)', marginBottom: 24, borderLeft: '3px solid #d8cdb7' }}>
                       {c.public_summary}
                     </div>
                     
-                    <div style={{ borderTop: '1px solid #e2e8f0', paddingTop: 20 }}>
+                    <div style={{ borderTop: '1px solid #e6dcc8', paddingTop: 20 }}>
                       <CaseFollowup id={c.id} subject />
                     </div>
                   </article>
@@ -262,12 +261,12 @@ export function BusinessCenterPage() {
                         setMessage((e as Error).message);
                       }
                     }}
-                    style={{ border: '1px solid #e2e8f0', borderRadius: 12, padding: 24, background: '#fff', margin: 0 }}
+                    style={{ border: '1px solid #e6dcc8', borderRadius: 12, padding: 24, background: '#fff', margin: 0 }}
                   >
                     <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 12 }}>
                       <div style={{ display: 'flex', gap: 2 }}>
                         {[1, 2, 3, 4, 5].map((star) => (
-                          <svg key={star} width="16" height="16" viewBox="0 0 24 24" fill={star <= r.rating ? "var(--teal)" : "#e2e8f0"} style={{ display: 'block' }}>
+                          <svg key={star} width="16" height="16" viewBox="0 0 24 24" fill={star <= r.rating ? "var(--teal)" : "#e6dcc8"} style={{ display: 'block' }}>
                             <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
                           </svg>
                         ))}
@@ -276,7 +275,7 @@ export function BusinessCenterPage() {
                     </div>
                     <p style={{ margin: '0 0 20px 0', fontSize: '0.95rem', color: 'var(--slate-700)', lineHeight: 1.6 }}>{r.body}</p>
                     
-                    <div style={{ background: '#f8fafc', padding: 20, borderRadius: 8, border: '1px solid #e2e8f0' }}>
+                    <div style={{ background: '#fbf8ef', padding: 20, borderRadius: 8, border: '1px solid #e6dcc8' }}>
                       <label style={{ display: 'block', fontWeight: 600, fontSize: '0.9rem', marginBottom: 8, color: 'var(--ink)' }}>
                         Publish Official Response
                       </label>
@@ -573,7 +572,7 @@ export function StaffRecordsPage({ kind }: { kind: 'reports' | 'audit' }) {
                         fontWeight: 700,
                         padding: '3px 8px',
                         borderRadius: '6px',
-                        background: item.status === 'open' ? '#fee2e2' : '#f1f5f9',
+                        background: item.status === 'open' ? '#fee2e2' : '#f5efe0',
                         color: item.status === 'open' ? '#991b1b' : 'var(--slate-600)'
                       }}
                     >
@@ -752,7 +751,7 @@ export function StaffRecordsPage({ kind }: { kind: 'reports' | 'audit' }) {
                     </div>
 
                     {metaParsed && (
-                      <div style={{ marginTop: '8px', background: '#f8fafc', padding: '8px 12px', borderRadius: '6px', fontSize: '12px', border: '1px solid #e2e8f0' }}>
+                      <div style={{ marginTop: '8px', background: '#fbf8ef', padding: '8px 12px', borderRadius: '6px', fontSize: '12px', border: '1px solid #e6dcc8' }}>
                         {typeof metaParsed === 'object' ? (
                           <div style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
                             {Object.entries(metaParsed).map(([k, v]) => (

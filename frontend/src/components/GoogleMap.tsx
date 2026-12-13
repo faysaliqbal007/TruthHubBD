@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { MapPin, ExternalLink, Map as MapIcon } from 'lucide-react';
 import { Map as MapLibreMap, Marker, NavigationControl, AttributionControl } from 'maplibre-gl';
+import '../lib/mapWorker';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import { translateArea } from '../i18n/dictionary';
 
@@ -130,38 +131,21 @@ const OSM_RASTER_STYLE: any = {
         </div>
       </header>
 
-      {precise && loaded && (
+      {hasValidCoords && loaded && (
         <div className="map-surface" style={{ height: 260, minHeight: 260, borderRadius: 10, overflow: 'hidden', marginBottom: 14 }}>
           <div ref={mapContainer} style={{ width: '100%', height: '100%', borderRadius: 10 }} />
         </div>
       )}
 
       <div className="location-actions" style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', alignItems: 'center' }}>
-        {precise && !loaded && (
+        {hasValidCoords && !loaded && (
           <button
             type="button"
             className="btn-map-load"
             onClick={() => setLoaded(true)}
-            style={{
-              minHeight: '44px',
-              display: 'inline-flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              gap: '8px',
-              padding: '10px 18px',
-              background: '#0f766e',
-              color: '#ffffff',
-              border: '1px solid #0d655e',
-              borderRadius: '10px',
-              fontWeight: 700,
-              fontSize: '13.5px',
-              cursor: 'pointer',
-              boxShadow: '0 2px 4px rgba(15,118,110,0.18)',
-              transition: 'all 0.18s ease',
-            }}
           >
             <MapIcon size={18} aria-hidden="true" />
-            <span>{bn ? 'মানচিত্র লোড করুন' : 'Load Interactive Map'}</span>
+            <span>{bn ? 'মানচিত্র দেখুন' : 'Show map'}</span>
           </button>
         )}
         <a
@@ -169,26 +153,9 @@ const OSM_RASTER_STYLE: any = {
           target="_blank"
           rel="noopener noreferrer"
           className="btn-osm-link"
-          style={{
-            minHeight: '44px',
-            display: 'inline-flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            gap: '8px',
-            padding: '10px 16px',
-            background: '#ffffff',
-            color: '#0f766e',
-            border: '1px solid #cbd5e1',
-            borderRadius: '10px',
-            fontWeight: 600,
-            fontSize: '13.5px',
-            textDecoration: 'none',
-            boxShadow: '0 1px 2px rgba(0,0,0,0.04)',
-            transition: 'all 0.18s ease',
-          }}
         >
           <ExternalLink size={17} aria-hidden="true" />
-          <span>{bn ? 'ওপেনস্ট্রিটম্যাপে দেখুন' : 'View on OpenStreetMap'}</span>
+          <span>{bn ? 'ওপেনস্ট্রিটম্যাপে খুলুন' : 'Open in OpenStreetMap'}</span>
         </a>
       </div>
 

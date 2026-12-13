@@ -229,7 +229,7 @@ function AdManager() {
                         </span>
                         {' · '}
                         {scheduleText(item, lang)}
-                        {item.destination_url ? ` · 🔗 ${item.destination_url}` : ''}
+                        {item.destination_url ? ` · ${item.destination_url}` : ''}
                       </p>
                     </div>
                   </div>
@@ -237,7 +237,7 @@ function AdManager() {
                   <div className="ad-desk-card-snippets">
                     <div className="ad-desk-snippet">
                       <span className="ad-field-badge ad-field-badge-ticker">
-                        {bn ? '📢 টপ-বার বার্তা (সংক্ষিপ্ত)' : '📢 Top-Bar Message (Short)'}
+                        {bn ? 'টপ-বার বার্তা (সংক্ষিপ্ত)' : 'Top-Bar Message (Short)'}
                       </span>
                       <p>
                         {((bn ? item.ticker_text_bn : item.ticker_text_en) || '').trim() || (
@@ -247,7 +247,7 @@ function AdManager() {
                     </div>
                     <div className="ad-desk-snippet">
                       <span className="ad-field-badge ad-field-badge-page">
-                        {bn ? '📄 পেজের পূর্ণ বিবরণ (বিস্তারিত)' : '📄 Ad Page Description (Full)'}
+                        {bn ? 'পেজের পূর্ণ বিবরণ (বিস্তারিত)' : 'Ad Page Description (Full)'}
                       </span>
                       <p>{adText(item, 'body', lang)}</p>
                     </div>
@@ -441,8 +441,8 @@ function AdEditor({
                   maxLength={500}
                   placeholder={
                     locale === 'en'
-                      ? 'e.g. 🎓 Admission Open: Full-Stack Web Bootcamp — 40% Merit Scholarship this week!'
-                      : 'যেমন: 🎓 ভর্তি চলছে: ফুল-স্ট্যাক ওয়েব ডেভেলপমেন্টে ৪০% মেধা স্কলারশিপ!'
+                      ? 'e.g. Admission Open: Full-Stack Web Bootcamp — 40% Merit Scholarship this week!'
+                      : 'যেমন: ভর্তি চলছে: ফুল-স্ট্যাক ওয়েব ডেভেলপমেন্টে ৪০% মেধা স্কলারশিপ!'
                   }
                   value={draft[`ticker_text_${locale}`]}
                   onChange={(event) => change(`ticker_text_${locale}`, event.target.value)}

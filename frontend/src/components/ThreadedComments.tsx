@@ -158,7 +158,7 @@ export function ThreadedComments({
         padding: compact ? "12px" : "20px",
         background: "#ffffff",
         borderRadius: "12px",
-        border: "1px solid #e2e8f0",
+        border: "1px solid #e6dcc8",
       }}
       aria-label={displayTitle}
       aria-busy={loading}
@@ -172,11 +172,11 @@ export function ThreadedComments({
             justifyContent: "space-between",
             marginBottom: "16px",
             paddingBottom: "12px",
-            borderBottom: "1px solid #f1f5f9",
+            borderBottom: "1px solid #f5efe0",
           }}
         >
           <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-            <MessageCircle size={20} color="#0f766e" aria-hidden="true" />
+            <MessageCircle size={20} color="#18243e" aria-hidden="true" />
             <h3
               style={{
                 margin: 0,
@@ -194,7 +194,7 @@ export function ThreadedComments({
               fontWeight: 600,
               padding: "2px 8px",
               borderRadius: "12px",
-              background: "#f1f5f9",
+              background: "#f5efe0",
               color: "#475569",
             }}
           >
@@ -283,12 +283,12 @@ export function ThreadedComments({
                 alignItems: "center",
                 gap: "6px",
                 fontSize: "13px",
-                color: "#0f766e",
+                color: "#18243e",
                 marginBottom: "8px",
-                background: "#f0fdfa",
+                background: "#f3ecd8",
                 padding: "6px 12px",
                 borderRadius: "6px",
-                border: "1px solid #ccfbf1",
+                border: "1px solid #f3ecd8",
               }}
             >
               <CornerDownRight size={14} />
@@ -330,15 +330,15 @@ export function ThreadedComments({
                 width: "100%",
                 padding: "10px 14px",
                 borderRadius: "8px",
-                border: "1px solid #cbd5e1",
+                border: "1px solid #d8cdb7",
                 fontSize: "14px",
                 color: "#1e293b",
                 outline: "none",
                 resize: "vertical",
                 boxSizing: "border-box",
               }}
-              onFocus={(e) => (e.currentTarget.style.borderColor = "#0f766e")}
-              onBlur={(e) => (e.currentTarget.style.borderColor = "#cbd5e1")}
+              onFocus={(e) => (e.currentTarget.style.borderColor = "#18243e")}
+              onBlur={(e) => (e.currentTarget.style.borderColor = "#d8cdb7")}
             />
           </div>
 
@@ -366,7 +366,7 @@ export function ThreadedComments({
                 gap: "6px",
                 padding: "8px 16px",
                 borderRadius: "6px",
-                background: busy || !text.trim() ? "#94a3b8" : "#0f766e",
+                background: busy || !text.trim() ? "#94a3b8" : "#18243e",
                 color: "#ffffff",
                 border: "none",
                 fontSize: "13px",
@@ -389,15 +389,15 @@ export function ThreadedComments({
             marginTop: "16px",
             fontSize: "13px",
             color: "#64748b",
-            background: "#f8fafc",
+            background: "#fbf8ef",
             padding: "10px 14px",
             borderRadius: "6px",
-            border: "1px solid #e2e8f0",
+            border: "1px solid #e6dcc8",
           }}
         >
           <Link
             to={signInUrl}
-            style={{ color: "#0f766e", fontWeight: 600, textDecoration: "none" }}
+            style={{ color: "#18243e", fontWeight: 600, textDecoration: "none" }}
           >
             Sign in
           </Link>{" "}

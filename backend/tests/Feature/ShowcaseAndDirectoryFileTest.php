@@ -18,7 +18,7 @@ class ShowcaseAndDirectoryFileTest extends TestCase
         $this->assertDatabaseCount('reviews', 0);
         $this->artisan('sample:showcase --apply')->assertSuccessful();
         $this->artisan('sample:showcase --apply')->assertSuccessful();
-        $this->assertDatabaseCount('reviews', 12);
+        $this->assertDatabaseCount('reviews', 24);
         $this->assertSame(0, Business::where('is_demo', false)->count() + Review::where('is_demo', false)->count() + ScamCase::where('is_demo', false)->count());
         $this->getJson('/api/scam-cases')->assertOk()->assertJsonPath('data.data.0.is_demo', true);
     }

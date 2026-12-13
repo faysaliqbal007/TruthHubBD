@@ -312,9 +312,9 @@ export function AdminUsersDesk() {
     user: {
       label: "CITIZEN USER",
       bnLabel: "নাগরিক ব্যবহারকারী",
-      bg: "#f8fafc",
+      bg: "#fbf8ef",
       color: "#475569",
-      border: "#e2e8f0"
+      border: "#e6dcc8"
     }
   };
 
@@ -566,8 +566,8 @@ export function AdminUsersDesk() {
                       width: 44,
                       height: 44,
                       borderRadius: "50%",
-                      background: "#f1f5f9",
-                      border: "1px solid #cbd5e1",
+                      background: "#f5efe0",
+                      border: "1px solid #d8cdb7",
                       display: "grid",
                       placeItems: "center",
                       fontWeight: 700,
@@ -624,10 +624,10 @@ export function AdminUsersDesk() {
                             }}
                             title="View Business Profile"
                           >
-                            🏢 {u.business.name}
+                            {u.business.name}
                           </Link>
                           {u.business.category && (
-                            <span style={{ fontSize: "10px", fontWeight: 600, color: "var(--slate-500)", border: "1px solid #cbd5e1", borderRadius: "9999px", padding: "1px 6px", background: "#f8fafc" }}>
+                            <span style={{ fontSize: "10px", fontWeight: 600, color: "var(--slate-500)", border: "1px solid #d8cdb7", borderRadius: "9999px", padding: "1px 6px", background: "#fbf8ef" }}>
                               {u.business.category}
                             </span>
                           )}
@@ -662,7 +662,7 @@ export function AdminUsersDesk() {
                           }}
                           title={u.claim_blocked_reason || "Claim access restricted"}
                         >
-                          🚫 {t("CLAIM BLOCKED", "ক্লেম নিষিদ্ধ")}
+                          {t("CLAIM BLOCKED", "ক্লেম নিষিদ্ধ")}
                         </span>
                       )}
                       {isSelf && (

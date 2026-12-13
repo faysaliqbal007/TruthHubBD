@@ -242,8 +242,8 @@ export function AdminOrganizationEdit({ initialOrgId, onClose, onUpdated }: Admi
             type="button"
             onClick={onClose}
             style={{
-              background: '#f1f5f9',
-              border: '1px solid #cbd5e1',
+              background: '#f5efe0',
+              border: '1px solid #d8cdb7',
               borderRadius: '50%',
               width: 36,
               height: 36,
@@ -399,7 +399,7 @@ export function AdminOrganizationEdit({ initialOrgId, onClose, onUpdated }: Admi
                       style={{ ...fieldStyle, marginBottom: 8 }}
                     />
                     <label style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 12, fontWeight: 600, color: '#18243e', cursor: 'pointer' }}>
-                      📁 {t('Upload New Image (JPG, PNG, WebP)', 'নতুন ছবি আপলোড করুন')}
+                      {t('Upload New Image (JPG, PNG, WebP)', 'নতুন ছবি আপলোড করুন')}
                       <input type="file" accept="image/*" onChange={handleImageFile} style={{ display: 'none' }} />
                     </label>
                   </div>

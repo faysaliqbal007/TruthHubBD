@@ -70,7 +70,7 @@ export function TrustSafetyPage() {
       </section>
 
       {/* Legal Guidance Disclaimer Notice */}
-      <div className="info-callout" style={{ borderLeftColor: '#0f766e', background: '#f8fafc' }} role="note">
+      <div className="info-callout" style={{ borderLeftColor: '#b7362a', background: '#fbf8ef' }} role="note">
         <p>
           <strong>{bn ? 'আইনগত সাধারণ নির্দেশিকা: ' : 'Legal Guidance Notice: '}</strong>
           {bn
@@ -184,14 +184,14 @@ export function TrustSafetyPage() {
       </section>
 
       {/* Platform Legality & Statutory Non-Violation Statement */}
-      <section className="info-section" aria-labelledby="platform-legality-heading" style={{ background: '#f8fafc', padding: '36px 32px', borderRadius: 16, border: '1px solid #cbd5e1', margin: '40px 0' }}>
+      <section className="info-section" aria-labelledby="platform-legality-heading" style={{ background: '#fbf8ef', padding: '36px 32px', borderRadius: 16, border: '1px solid #d8cdb7', margin: '40px 0' }}>
         <div className="info-section-header">
-          <span className="info-section-kicker" style={{ color: '#0f766e', background: '#ccfbf1', padding: '4px 10px', borderRadius: 999 }}>
+          <span className="info-section-kicker" style={{ color: '#b7362a', background: '#f3ecd8', padding: '4px 10px', borderRadius: 999 }}>
             <Scale size={14} aria-hidden="true" />
             {bn ? 'আইনগত অবস্থান ও সুরক্ষা' : 'PLATFORM COMPLIANCE & LEGAL POSITION'}
           </span>
           <h2 id="platform-legality-heading" style={{ marginTop: 12 }}>
-            {bn ? 'আমাদের প্ল্যাটফর্ম কেন এবং কীভাবে আইনসম্মত — ট্রুথহাববিডি কোনো আইন লঙ্ঘন করে না' : 'Why TruthHubBD Fully Complies with Bangladesh Law (Statutory Non-Violation Statement)'}
+            {bn ? 'ট্রুথহাববিডি বাংলাদেশের আইন মেনে চলতে কীভাবে কাজ করে' : 'How TruthHubBD works within Bangladesh law'}
           </h2>
           <p style={{ maxWidth: 840, fontSize: '15px', lineHeight: 1.7, color: '#334155' }}>
             {bn
@@ -201,9 +201,9 @@ export function TrustSafetyPage() {
         </div>
 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '20px', marginTop: '24px' }}>
-          <div style={{ background: '#ffffff', padding: '22px', borderRadius: '12px', border: '1px solid #e2e8f0', boxShadow: '0 2px 8px rgba(0,0,0,0.04)' }}>
+          <div style={{ background: '#ffffff', padding: '22px', borderRadius: '12px', border: '1px solid #e6dcc8', boxShadow: '0 2px 8px rgba(0,0,0,0.04)' }}>
             <h4 style={{ margin: '0 0 10px', color: '#0f172a', fontSize: '16px', display: 'flex', alignItems: 'center', gap: 8 }}>
-              <CheckCircle2 size={18} color="#0d9488" />
+              <CheckCircle2 size={18} color="#b7362a" />
               {bn ? '১. দণ্ডবিধি ৪৯৯ ধারার ১ম ব্যতিক্রম (জনস্বার্থে সত্য প্রকাশ)' : '1. Penal Code 1860, Section 499 (First Exception: Public Good)'}
             </h4>
             <p style={{ margin: 0, fontSize: '13.5px', lineHeight: 1.65, color: '#475569' }}>
@@ -213,9 +213,9 @@ export function TrustSafetyPage() {
             </p>
           </div>
 
-          <div style={{ background: '#ffffff', padding: '22px', borderRadius: '12px', border: '1px solid #e2e8f0', boxShadow: '0 2px 8px rgba(0,0,0,0.04)' }}>
+          <div style={{ background: '#ffffff', padding: '22px', borderRadius: '12px', border: '1px solid #e6dcc8', boxShadow: '0 2px 8px rgba(0,0,0,0.04)' }}>
             <h4 style={{ margin: '0 0 10px', color: '#0f172a', fontSize: '16px', display: 'flex', alignItems: 'center', gap: 8 }}>
-              <CheckCircle2 size={18} color="#0d9488" />
+              <CheckCircle2 size={18} color="#b7362a" />
               {bn ? '২. নিরপেক্ষ প্রযুক্তি মধ্যস্থতাকারী ও সুরক্ষিত অপসারণ নীতি' : '2. Neutral Intermediary Status & Notice-and-Takedown'}
             </h4>
             <p style={{ margin: 0, fontSize: '13.5px', lineHeight: 1.65, color: '#475569' }}>
@@ -225,9 +225,9 @@ export function TrustSafetyPage() {
             </p>
           </div>
 
-          <div style={{ background: '#ffffff', padding: '22px', borderRadius: '12px', border: '1px solid #e2e8f0', boxShadow: '0 2px 8px rgba(0,0,0,0.04)' }}>
+          <div style={{ background: '#ffffff', padding: '22px', borderRadius: '12px', border: '1px solid #e6dcc8', boxShadow: '0 2px 8px rgba(0,0,0,0.04)' }}>
             <h4 style={{ margin: '0 0 10px', color: '#0f172a', fontSize: '16px', display: 'flex', alignItems: 'center', gap: 8 }}>
-              <CheckCircle2 size={18} color="#0d9488" />
+              <CheckCircle2 size={18} color="#b7362a" />
               {bn ? '৩. ভোক্তা-অধিকার সংরক্ষণ আইন, ২০০৯-এর লক্ষ্যপূরণে সহায়ক' : '3. Advancing the Objectives of Consumer Protection Act 2009'}
             </h4>
             <p style={{ margin: 0, fontSize: '13.5px', lineHeight: 1.65, color: '#475569' }}>
@@ -237,9 +237,9 @@ export function TrustSafetyPage() {
             </p>
           </div>
 
-          <div style={{ background: '#ffffff', padding: '22px', borderRadius: '12px', border: '1px solid #e2e8f0', boxShadow: '0 2px 8px rgba(0,0,0,0.04)' }}>
+          <div style={{ background: '#ffffff', padding: '22px', borderRadius: '12px', border: '1px solid #e6dcc8', boxShadow: '0 2px 8px rgba(0,0,0,0.04)' }}>
             <h4 style={{ margin: '0 0 10px', color: '#0f172a', fontSize: '16px', display: 'flex', alignItems: 'center', gap: 8 }}>
-              <CheckCircle2 size={18} color="#0d9488" />
+              <CheckCircle2 size={18} color="#b7362a" />
               {bn ? '৪. প্রতিষ্ঠানের অবাধ আত্মপক্ষ সমর্থন ও নিষ্পত্তির অধিকার' : '4. Unrestricted Right of Reply & Dispute Resolution'}
             </h4>
             <p style={{ margin: 0, fontSize: '13.5px', lineHeight: 1.65, color: '#475569' }}>
@@ -249,21 +249,21 @@ export function TrustSafetyPage() {
             </p>
           </div>
 
-          <div style={{ background: '#ffffff', padding: '22px', borderRadius: '12px', border: '1px solid #e2e8f0', boxShadow: '0 2px 8px rgba(0,0,0,0.04)' }}>
+          <div style={{ background: '#ffffff', padding: '22px', borderRadius: '12px', border: '1px solid #e6dcc8', boxShadow: '0 2px 8px rgba(0,0,0,0.04)' }}>
             <h4 style={{ margin: '0 0 10px', color: '#0f172a', fontSize: '16px', display: 'flex', alignItems: 'center', gap: 8 }}>
-              <CheckCircle2 size={18} color="#0d9488" />
-              {bn ? '৫. সাইবার নিরাপত্তা ও ব্যক্তিগত তথ্য সুরক্ষা (Privacy Safeguard)' : '5. Cyber Security & Strict Evidence Privacy'}
+              <CheckCircle2 size={18} color="#b7362a" />
+              {bn ? '৫. কোনটি প্রকাশ্য, কোনটি ব্যক্তিগত' : '5. What is public and what is private'}
             </h4>
             <p style={{ margin: 0, fontSize: '13.5px', lineHeight: 1.65, color: '#475569' }}>
               {bn
-                ? 'কারো ব্যক্তিগত ফোন নম্বর, জাতীয় পরিচয়পত্র বা সংবেদনশীল ব্যাংক নথি জনসমক্ষে প্রকাশ করা আইনত দণ্ডনীয়। তাই ট্রুথহাববিডিতে জমা পড়া মূল প্রমাণ সম্পূর্ণ এনক্রিপ্টেড ব্যক্তিগত ফাইলে থাকে এবং কেবল অনুমোদিত সারাংশ প্রকাশ পায়।'
-                : 'To prevent identity theft, doxxing, or cyber harassment, private IDs, financial statements, and receipts submitted by citizens remain strictly private and accessible only to verified staff under strict confidentiality.'}
+                ? 'রিভিউ বা স্ক্যাম রিপোর্টে যোগ করা ছবি ও ফাইল সবাই দেখতে পারেন। তাই আগে আইডি নম্বর, কার্ড নম্বর ও মুখ ঢেকে দিন। প্রতিষ্ঠান দাবি করতে পাঠানো নথি ব্যক্তিগত থাকে; শুধু আমাদের দল তা দেখতে পারে।'
+                : 'Photos and files you add to a review or a scam report are public, so cover ID numbers, card numbers and faces first. Documents you send to claim an organization are private and only our team can open them.'}
             </p>
           </div>
 
-          <div style={{ background: '#ffffff', padding: '22px', borderRadius: '12px', border: '1px solid #e2e8f0', boxShadow: '0 2px 8px rgba(0,0,0,0.04)' }}>
+          <div style={{ background: '#ffffff', padding: '22px', borderRadius: '12px', border: '1px solid #e6dcc8', boxShadow: '0 2px 8px rgba(0,0,0,0.04)' }}>
             <h4 style={{ margin: '0 0 10px', color: '#0f172a', fontSize: '16px', display: 'flex', alignItems: 'center', gap: 8 }}>
-              <CheckCircle2 size={18} color="#0d9488" />
+              <CheckCircle2 size={18} color="#b7362a" />
               {bn ? '৬. অভিযোগ অপরাধের চূড়ান্ত রায় নয় (Presumption of Innocence)' : '6. Allegations Are Not Final Judicial Convictions'}
             </h4>
             <p style={{ margin: 0, fontSize: '13.5px', lineHeight: 1.65, color: '#475569' }}>
@@ -431,8 +431,8 @@ export function TrustSafetyPage() {
           </div>
         </div>
 
-        <div className="info-disclaimer-box" style={{ background: '#f8fafc', borderColor: '#cbd5e1' }}>
-          <ShieldAlert size={22} color="#0f766e" aria-hidden="true" />
+        <div className="info-disclaimer-box" style={{ background: '#fbf8ef', borderColor: '#d8cdb7' }}>
+          <ShieldAlert size={22} color="#b7362a" aria-hidden="true" />
           <div>
             <p style={{ color: '#1e293b' }}>
               <strong>{bn ? 'কঠোর নিরপেক্ষতা নীতি: ' : 'Strict Editorial Rule: '}</strong>

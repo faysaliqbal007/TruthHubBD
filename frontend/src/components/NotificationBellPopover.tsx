@@ -206,7 +206,7 @@ export function NotificationBellPopover({ lang, onClose, onRefreshUser }: Props)
                     ? '#f0fdf4' 
                     : isRead 
                     ? '#ffffff' 
-                    : '#f8fafc',
+                    : '#fbf8ef',
                   cursor: 'pointer',
                   position: 'relative',
                   transition: 'all .12s ease',
@@ -227,7 +227,7 @@ export function NotificationBellPopover({ lang, onClose, onRefreshUser }: Props)
                         <AlertTriangle size={11} /> {bn ? 'কেস সতর্কতা' : 'Case Alert'}
                       </span>
                     ) : (
-                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4, background: '#f1f5f9', color: '#475569', fontSize: 10.5, fontWeight: 700, padding: '2px 7px', borderRadius: 4 }}>
+                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4, background: '#f5efe0', color: '#475569', fontSize: 10.5, fontWeight: 700, padding: '2px 7px', borderRadius: 4 }}>
                         <Bell size={11} /> {bn ? 'আপডেট' : 'Update'}
                       </span>
                     )}

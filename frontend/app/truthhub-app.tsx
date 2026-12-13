@@ -62,6 +62,7 @@ import { AboutPage } from '../src/components/AboutPage';
 import { TrustSafetyPage } from '../src/components/TrustSafetyPage';
 import { HowToUsePage } from '../src/components/HowToUsePage';
 import '../src/components/auth-editorial.css';
+import { CategoryIcon } from '../src/components/ui/CategoryIcon';
 import {OrganizationCases} from '../src/components/OrganizationCases';
 import {BangladeshHelp} from '../src/components/BangladeshHelp';
 import {AlertReportPlanner} from '../src/components/AlertReportPlanner';
@@ -87,6 +88,7 @@ import { AreaPickerModal } from "../src/components/AreaPickerModal";
 import { ThreadedComments } from "../src/components/ui/ThreadedComments";
 import { EntitySuggestions } from '../src/components/EntitySuggestions';
 import {CivicHome} from '../src/components/CivicHome';
+import {GoogleIcon} from '../src/components/ui/GoogleIcon';
 import {PublicMediaGallery} from '../src/components/ui/PublicMediaGallery';
 import {ReportContentLink} from '../src/components/ui/ReportContentLink';
 import {ReviewReactions} from '../src/components/ui/ReviewReactions';
@@ -264,22 +266,20 @@ function Layout() {
 
             {/* Quick Search Shortcut Box */}
             <button
-              className="btn-pill-light"
-              style={{ padding: '6px 12px', background: '#FFFFFF', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 6, borderRadius: 6 }}
+              className="btn-pill-light header-quick-find"
               onClick={() => setGlobalSearchOpen(true)}
               title={lang === 'bn' ? 'প্রতিষ্ঠান, রিভিউ বা কেস খুঁজুন (Ctrl+K)' : 'Search organizations, reviews or cases (Ctrl+K)'}
             >
-              <Search size={13} color="var(--ink)" />
-              <span style={{ fontSize: 11, fontWeight: 700, color: 'var(--ink)' }}>{lang === 'bn' ? 'খুঁজুন' : 'FIND'}</span>
-              <kbd style={{ fontSize: 9.5, background: 'var(--ink)', color: '#FFFFFF', padding: '1px 5px', borderRadius: 3 }}>
+              <Search size={15} aria-hidden="true" />
+              <span>{lang === 'bn' ? 'দ্রুত খুঁজুন' : 'Quick search'}</span>
+              <kbd>
                 Ctrl K
               </kbd>
             </button>
 
             {/* Language Toggle */}
             <button
-              className="btn-pill-light"
-              style={{ padding: '6px 14px', background: '#FFFFFF', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 5, borderRadius: 6 }}
+              className="btn-pill-light header-language"
               onClick={() => setLang(lang === 'en' ? 'bn' : 'en')}
               aria-label="Toggle language"
               title={lang === 'en' ? 'Switch to Bangla' : 'Switch to English'}
@@ -314,7 +314,7 @@ function Layout() {
 
             {/* User Account / Auth */}
             {checking ? (
-              <span style={{ width: 44, height: 44, borderRadius: "50%", background: "#e2e8f0", display: "inline-block" }} />
+              <span style={{ width: 44, height: 44, borderRadius: "50%", background: "#e6dcc8", display: "inline-block" }} />
             ) : user ? (
               <div style={{ position: "relative" }}>
                 <button className="user-avatar-circle" onClick={toggleAccountMenu} aria-label={lang === 'bn' ? 'অ্যাকাউন্টের মেনু' : 'User profile menu'} style={{ overflow: 'hidden', display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}>
@@ -401,7 +401,6 @@ function Layout() {
         <>
           <div className="mobile-nav-drawer-overlay" onClick={() => setDrawerOpen(false)} />
           <nav className="mobile-nav-drawer" aria-label="Mobile navigation">
-            <button className="btn-pill-light" onClick={()=>{setDrawerOpen(false);setGlobalSearchOpen(true);}}><Search size={18}/> {lang === 'bn' ? 'প্রতিষ্ঠান, রিভিউ ও কেস খুঁজুন' : 'Search listings, reviews and cases'}</button>
             <div className="drawer-header">
               <Logo />
               <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
@@ -418,6 +417,7 @@ function Layout() {
                 </button>
               </div>
             </div>
+            <button className="btn-pill-light drawer-search" onClick={()=>{setDrawerOpen(false);setGlobalSearchOpen(true);}}><Search size={18}/> {lang === 'bn' ? 'প্রতিষ্ঠান, রিভিউ ও কেস খুঁজুন' : 'Search listings, reviews and cases'}</button>
             <div className="drawer-links">
               <Link to="/" className="drawer-link">
                 <span className="drawer-link-icon"><Home size={18} /></span>
@@ -673,6 +673,10 @@ function BottomTabBar({ onReport, onReview, lang }: { onReport: () => void; onRe
         <Search size={22} />
         <span className={lang === 'bn' ? 'bangla' : ''}>{t.directory[lang]}</span>
       </Link>
+      <button type="button" className="bottom-tab-item tab-write" onClick={onReview} aria-label={t.writeReview[lang]}>
+        <span className="tab-write-mark"><Plus size={22} aria-hidden="true" /></span>
+        <span className={lang === 'bn' ? 'bangla' : ''}>{lang === 'bn' ? 'রিভিউ' : 'Review'}</span>
+      </button>
       <Link
         to="/scam-alerts"
         className={`bottom-tab-item tab-report ${path.startsWith('/scam-alerts') ? 'active' : ''}`}
@@ -875,35 +879,6 @@ function DiscoverPage({
         </div>
       </div>
 
-      {/* Missing business disclosure (Screenshot 2 bottom) */}
-      <section className="directory-add-disclosure" aria-label={lang === 'bn' ? 'নতুন প্রতিষ্ঠান যোগ করুন' : 'Add a missing entity'} style={{ margin: '16px 0 20px' }}>
-        <div className="add-entity-banner" style={{ marginTop: 12 }}>
-          <div className="add-entity-left">
-            <Building2 size={24} />
-            <div>
-              <h3 className="add-entity-title">{lang === 'bn' ? 'আপনার কাঙ্ক্ষিত প্রতিষ্ঠান খুঁজে পাচ্ছেন না?' : "Can't find the organization or product you're looking for?"}</h3>
-              <p className="add-entity-subtitle">
-                {lang === 'bn' ? 'নতুন এন্ট্রি যোগ করে আপনার নাগরিক অভিজ্ঞতা প্রকাশ করুন।' : 'Check possible matches or add a missing entity to share your experience.'}
-              </p>
-            </div>
-          </div>
-          <button
-            className="btn-teal-pill"
-            onClick={() => {
-              if (onOpenAddBusiness) {
-                onOpenAddBusiness();
-              } else {
-                openSoon("Add Business or Product");
-              }
-            }}
-          >
-            <Plus size={15} />
-            {lang === 'bn' ? 'যোগ করুন' : 'Add to TruthHubBD'}
-          </button>
-        </div>
-      </section>
-
-
       <div className="count-heading">
         {formatNumber(directoryMeta.total,lang)} {lang === 'bn' ? 'টি ফলাফল' : 'results'}
       </div>
@@ -912,7 +887,7 @@ function DiscoverPage({
 
       {loading ? (
         <div style={{ textAlign: "center", padding: "60px 20px" }}>
-          <Clock size={32} color="#0f766e" style={{ animation: "spin 1s infinite linear", margin: "0 auto 12px" }} />
+          <Clock size={32} color="#18243e" style={{ animation: "spin 1s infinite linear", margin: "0 auto 12px" }} />
           <p style={{ color: "#64748b" }}>{lang === 'bn' ? 'প্রতিষ্ঠান খোঁজা হচ্ছে…' : 'Finding organizations…'}</p>
         </div>
       ) : searchError ? null : results.length > 0 ? (
@@ -984,7 +959,7 @@ function DiscoverPage({
         </>
       ) : (
         <div style={{ textAlign: "center", padding: "60px 20px", background: "#ffffff", borderRadius: "16px", border: "1px solid var(--slate-200)" }}>
-          <Search size={40} color="#0f766e" style={{ margin: "0 auto 16px" }} />
+          <Search size={40} color="#18243e" style={{ margin: "0 auto 16px" }} />
           <h3>{lang === 'bn' ? 'কোনো প্রতিষ্ঠান পাওয়া যায়নি' : 'No matching entities found'}</h3>
           <p style={{ color: "var(--slate-500)", marginBottom: "20px" }}>
             {lang === 'bn' ? 'খোঁজার শব্দ, ক্যাটাগরি বা রেটিংয়ের ফিল্টার বদলে দেখুন।' : 'Try adjusting your search keyword, category, or rating filters.'}
@@ -1000,6 +975,33 @@ function DiscoverPage({
           </button>
         </div>
       )}
+      {/* Missing business disclosure (Screenshot 2 bottom) */}
+      <section className="directory-add-disclosure" aria-label={lang === 'bn' ? 'নতুন প্রতিষ্ঠান যোগ করুন' : 'Add a missing entity'} style={{ margin: '16px 0 20px' }}>
+        <div className="add-entity-banner" style={{ marginTop: 12 }}>
+          <div className="add-entity-left">
+            <Building2 size={24} />
+            <div>
+              <h3 className="add-entity-title">{lang === 'bn' ? 'আপনার কাঙ্ক্ষিত প্রতিষ্ঠান খুঁজে পাচ্ছেন না?' : "Can't find the organization or product you're looking for?"}</h3>
+              <p className="add-entity-subtitle">
+                {lang === 'bn' ? 'নতুন এন্ট্রি যোগ করে আপনার নাগরিক অভিজ্ঞতা প্রকাশ করুন।' : 'Check possible matches or add a missing entity to share your experience.'}
+              </p>
+            </div>
+          </div>
+          <button
+            className="btn-teal-pill"
+            onClick={() => {
+              if (onOpenAddBusiness) {
+                onOpenAddBusiness();
+              } else {
+                openSoon("Add Business or Product");
+              }
+            }}
+          >
+            <Plus size={15} />
+            {lang === 'bn' ? 'যোগ করুন' : 'Add to TruthHubBD'}
+          </button>
+        </div>
+      </section>
     </div>
   );
 }
@@ -1058,7 +1060,7 @@ function BusinessDetailPage({
   if (loading) {
     return (
       <div style={{ textAlign: "center", padding: "80px 20px" }}>
-        <Clock size={36} color="#0f766e" style={{ animation: "spin 1s infinite linear", margin: "0 auto 12px" }} />
+        <Clock size={36} color="#18243e" style={{ animation: "spin 1s infinite linear", margin: "0 auto 12px" }} />
         <p style={{ color: "#64748b" }}>{lang === 'bn' ? 'প্রতিষ্ঠানের প্রোফাইল লোড হচ্ছে…' : 'Loading organization profile…'}</p>
       </div>
     );
@@ -1121,9 +1123,9 @@ function BusinessDetailPage({
       </div>
 
       {/* Top Hero Card */}
-      <div className="biz-hero-card">
+      <div className={'biz-hero-card'+(business.image?' has-photo':'')}>
         <div className="biz-hero-left">
-          <img
+          {business.image ? <img
             src={heroPhoto}
             alt={business.image ? business.name : (lang==='bn'?'তালিকার প্রতীকী ছবি; প্রতিষ্ঠানের ছবি দেওয়া হয়নি':'Listing illustration; no organization photograph supplied')}
             className="biz-hero-photo"
@@ -1131,13 +1133,13 @@ function BusinessDetailPage({
               e.currentTarget.onerror = null;
               e.currentTarget.src = '/listing-placeholder.svg';
             }}
-          />
+          /> : <span className="biz-hero-icon"><CategoryIcon category={business.category} size={34}/></span>}
 
           <div>
             <div className="biz-hero-title-row">
               <h1 className="biz-hero-name font-display">{lang === 'bn' && business.bengaliName ? business.bengaliName : business.name}</h1>
               {business.bengaliName && <span className="font-display font-bold text-lg" style={{ color: "#475569" }}>({lang === 'bn' ? business.name : business.bengaliName})</span>}
-              {business.is_demo ? <span className="community-demo-label">{lang==='bn'?'ডেমো':'Demo'}</span> : business.verified ? (
+              {business.is_demo ? <span className="community-demo-label">{lang==='bn'?'উদাহরণ':'Example'}</span> : business.verified ? (
                 <>
                   <span className="stamp stamp-verified" style={{ display: 'inline-flex', alignItems: 'center', gap: 4, background: '#ecfdf5', color: '#047857', border: '1px solid #10b981', borderRadius: 999, padding: '2px 8px', fontSize: 11.5, fontWeight: 700 }}>
                     <ShieldCheck size={13} color="#059669" />
@@ -1155,7 +1157,7 @@ function BusinessDetailPage({
                   {lang === 'bn' ? 'অযাচাইকৃত' : 'Unverified'}
                 </span>
               )}
-              {isOwner && (
+              {isOwner && String(user?.id) === String(business.userId) && (
                 <span className="tag bg-[#CFE8D6] font-mono">
                   {lang === 'bn' ? 'আপনি এই প্রতিষ্ঠানের প্রতিনিধি' : 'YOU OWN THIS ACCOUNT'}
                 </span>
@@ -1196,25 +1198,30 @@ function BusinessDetailPage({
             )}
 
             <p className="biz-hero-desc">{business.description}</p>
+            {!business.is_demo && <div className="biz-contact-row">
+              {business.phone && <a href={`tel:${business.phone.replace(/[^0-9+]/g,'')}`}><Phone size={16} aria-hidden="true"/>{lang === 'bn' ? 'কল করুন' : 'Call'}</a>}
+              {business.website && /^https?:/i.test(business.website) && <a href={business.website} target="_blank" rel="noopener noreferrer"><Globe size={16} aria-hidden="true"/>{lang === 'bn' ? 'ওয়েবসাইট' : 'Website'}</a>}
+              <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(business.latitude && business.longitude ? `${business.latitude},${business.longitude}` : [business.name, business.location, 'Bangladesh'].filter(Boolean).join(', '))}`} target="_blank" rel="noopener noreferrer"><MapPin size={16} aria-hidden="true"/>{lang === 'bn' ? 'পথনির্দেশ' : 'Directions'}</a>
+            </div>}
           </div>
         </div>
 
         {/* Right Big Rating Box */}
         <div className="biz-hero-right-box">
           <div className="biz-big-rating">
-            {business.reviewCount > 0 ? <>{formatNumber(business.rating,lang,{minimumFractionDigits:1,maximumFractionDigits:1})} <span>/ {formatNumber(5,lang)}</span></> : <span style={{ fontSize: "1.1rem" }}>{lang === 'bn' ? 'এখনও রিভিউ নেই' : 'No reviews'}</span>}
+            {business.reviewCount > 0 ? <>{formatNumber(business.rating,lang,{minimumFractionDigits:1,maximumFractionDigits:1})} <span>/ {formatNumber(5,lang)}</span></> : <span className="biz-no-reviews">{lang === 'bn' ? 'এখনও রিভিউ নেই' : 'No reviews yet'}</span>}
           </div>
           {business.reviewCount > 0 && (
             <div className="stars-cluster" style={{ justifyContent: "center", margin: "6px 0", color: "#f59e0b", letterSpacing: 2 }}>
               {'★'.repeat(Math.round(business.rating))}{'☆'.repeat(5 - Math.round(business.rating))}
             </div>
           )}
-          <div className="biz-rating-verified-text">{formatNumber(business.reviewCount,lang)} {lang === 'bn' ? 'টি প্রকাশিত রিভিউ' : 'PUBLISHED REVIEWS'}</div>
+          <div className="biz-rating-verified-text">{business.reviewCount > 0 ? <>{formatNumber(business.reviewCount,lang)} {lang === 'bn' ? 'টি রিভিউ' : business.reviewCount === 1 ? 'review' : 'reviews'}</> : (lang === 'bn' ? 'গিয়েছেন? আপনার অভিজ্ঞতা অন্যদের কাজে লাগবে।' : 'Been here? Your experience helps the next person.')}</div>
 
           {isOwner ? (
             <div style={{ display: "flex", flexDirection: "column", gap: "6px", alignItems: "center", width: "100%" }}>
               <button className="stamp-btn btn-press w-full" style={{ background: "#121210", color: "#FFFFFF", padding: "12px 14px" }} onClick={() => setEditModalOpen(true)}>
-                <Pencil size={14} /> {lang === 'bn' ? 'প্রোফাইল সম্পাদনা' : 'EDIT PROFILE'}
+                <Pencil size={14} /> {lang === 'bn' ? 'প্রোফাইল সম্পাদনা' : 'Edit profile'}
               </button>
             </div>
           ) : (
@@ -1246,11 +1253,11 @@ function BusinessDetailPage({
           </section>
 
           <section className="biz-sidebar-card">
-            <h3 className="biz-sidebar-title">{lang === 'bn' ? 'দ্রুত পদক্ষেপ' : 'QUICK ACTIONS'}</h3>
+            <h3 className="biz-sidebar-title">{lang === 'bn' ? 'দ্রুত পদক্ষেপ' : 'Quick actions'}</h3>
             <p style={{ fontSize: 13, color: "#475569", margin: "0 0 14px", lineHeight: 1.5 }}>
               {lang === 'bn' ? 'প্রতিষ্ঠানটি সংরক্ষণ করুন অথবা প্রমাণসহ মালিকানা দাবি করুন।' : 'Save this organization or apply to represent it with ownership evidence.'}
             </p>
-            <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+            <div className="biz-action-list">
               <SaveEntity id={business.id}/>
               <ShareCard
                 url={`/business/${business.slug}`}
@@ -1263,8 +1270,8 @@ function BusinessDetailPage({
                 compact={false}
               />
               {!business.verified && (
-                <Link className="stamp-btn btn-press" style={{ background: "var(--paper)", color: "var(--ink)", textDecoration: "none", padding: "12px 14px" }} to={`/claim?q=${encodeURIComponent(business.name)}`}>
-                  {lang === 'bn' ? 'প্রতিষ্ঠান দাবি করুন' : 'Claim organization'} →
+                <Link className="stamp-btn btn-press" to={`/claim?q=${encodeURIComponent(business.name)}`}>
+                  <Building2 size={16} aria-hidden="true"/> {lang === 'bn' ? 'প্রতিষ্ঠান দাবি করুন' : 'Claim organization'}
                 </Link>
               )}
             </div>
@@ -1272,7 +1279,7 @@ function BusinessDetailPage({
 
           {business.sourceUrl && (
             <section className="biz-sidebar-card">
-              <h3 className="biz-sidebar-title">{lang === 'bn' ? 'তথ্যের উৎস' : 'DIRECTORY SOURCE'}</h3>
+              <h3 className="biz-sidebar-title">{lang === 'bn' ? 'তথ্যের উৎস' : 'Where this listing comes from'}</h3>
               <p style={{ fontSize: 12, color: "#64748b", margin: "0 0 10px", lineHeight: 1.5 }}>
                 {lang === 'bn' ? 'উন্মুক্ত ডেটাবেসের তালিকা। এখানে তালিকাভুক্ত হওয়া মানের নিশ্চয়তা নয়।' : 'Open database directory record. Platform listing is not an endorsement.'}
               </p>
@@ -1285,7 +1292,7 @@ function BusinessDetailPage({
           <GoogleMap lang={lang} name={lang==='bn'&&business.bengaliName?business.bengaliName:business.name} location={business.location} placeId={business.googlePlaceId} latitude={business.latitude} longitude={business.longitude} administrativeOnly={business.sourceUrl?.startsWith('https://hris.mohfw.gov.bd/')}/>
           <OrganizationCases slug={business.slug} businessId={business.id}/>
 
-          {business.reviewCount>=3&&<div className="biz-sidebar-card">
+          {business.reviewCount>=2&&<div className="biz-sidebar-card">
             <h3 className="biz-sidebar-title">{lang === 'bn' ? 'রেটিংয়ের হিসাব' : 'Rating breakdown'}</h3>
             <div className="rating-distribution-list">
               {[
@@ -1309,7 +1316,7 @@ function BusinessDetailPage({
           </div>
 
           }
-          <div className="biz-sidebar-card">
+          {(business.website || business.phone || (business.branches && business.branches.length > 0)) && <div className="biz-sidebar-card">
             <h3 className="biz-sidebar-title">{lang === 'bn' ? 'যোগাযোগ ও তথ্য' : 'Contact & details'}</h3>
             <div className="facts-list" style={{ display: "flex", flexDirection: "column", gap: 12 }}>
               {business.website && (
@@ -1323,7 +1330,7 @@ function BusinessDetailPage({
               {business.phone && (
                 <div className="fact-item" style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 13, fontFamily: 'Space Mono, monospace' }}>
                   <Phone size={16} />
-                  <span>{business.phone}</span>
+                  <a href={`tel:${business.phone.replace(/[^0-9+]/g,'')}`}>{business.phone}</a>
                 </div>
               )}
               {business.branches && business.branches.length > 0 && (
@@ -1339,11 +1346,11 @@ function BusinessDetailPage({
                 </div>
               )}
             </div>
-          </div>
+          </div>}
         </aside>
 
         <div>
-          <div className="reviews-filter-bar">
+          {business.reviewCount > 0 && <div className="reviews-filter-bar">
             <div className="filter-stars-pills">
               <span>{lang === 'bn' ? 'বাছুন:' : 'Filter:'}</span>
               <button className={`star-pill-btn ${starFilter === "All" ? "active" : ""}`} onClick={() => setStarFilter("All")}>
@@ -1353,9 +1360,11 @@ function BusinessDetailPage({
                 <button
                   key={s}
                   className={`star-pill-btn ${starFilter === s ? "active" : ""}`}
+                  aria-pressed={starFilter === s}
+                  disabled={!ratingCounts[`star${s}` as keyof typeof ratingCounts]}
                   onClick={() => setStarFilter(s)}
                 >
-                  {formatNumber(s,lang)}★
+                  {formatNumber(s,lang)}★ <small>({formatNumber(ratingCounts[`star${s}` as keyof typeof ratingCounts],lang)})</small>
                 </button>
               ))}
             </div>
@@ -1365,7 +1374,7 @@ function BusinessDetailPage({
               <option value="Highest Rating">{lang === 'bn' ? 'বেশি রেটিং আগে' : 'Highest rating'}</option>
               <option value="Most Helpful">{lang === 'bn' ? 'সবচেয়ে সহায়ক আগে' : 'Most helpful'}</option>
             </select>
-          </div>
+          </div>}
 
           <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
             {filteredReviews.length > 0 ? (
@@ -1373,7 +1382,7 @@ function BusinessDetailPage({
                 <div key={rev.id} className="detailed-review-card">
                   <div className="review-card-top-row">
                     <div className="review-author-group">
-                      <span className="review-author-name">{rev.author}</span>
+                      <span className="review-author-avatar" aria-hidden="true">{rev.author.trim().slice(0, 1).toUpperCase()}</span><span className="review-author-name">{rev.author}</span>
                     </div>
 
                     <div className="stars-cluster">
@@ -1391,14 +1400,15 @@ function BusinessDetailPage({
                     {formatDate(rev.date,lang)} · {rev.disclaimer || (lang === 'bn' ? 'সম্পর্কের ঘোষণা দেওয়া নেই' : 'No relationship disclosure provided')}
                   </div>
 
-                  <h4 className="review-headline">{publicText(rev,'title',lang)}</h4>
+                  <h4 className="review-headline"><Link to={`/reviews/${rev.id}`}>{publicText(rev,'title',lang)}</Link></h4>
                   <p className="review-body-text">{publicText(rev,'body',lang)}</p>
+                  <PublicMediaGallery media={rev.public_media} lang={lang} label={publicText(rev,'title',lang)}/>
                   {rev.images && rev.images.length > 0 ? (
                     <div className="review-attached-images" style={{ display: "flex", gap: "10px", margin: "12px 0", flexWrap: "wrap" }}>
                       {rev.images.map((imgUrl: string, idx: number) => {
                         const resolved = imgUrl.startsWith('http') ? imgUrl : (imgUrl.startsWith('/') ? imgUrl : '/' + imgUrl);
                         return (
-                          <a key={idx} href={resolved} target="_blank" rel="noopener noreferrer" style={{ display: "block", borderRadius: "8px", overflow: "hidden", border: "1px solid #cbd5e1" }}>
+                          <a key={idx} href={resolved} target="_blank" rel="noopener noreferrer" style={{ display: "block", borderRadius: "8px", overflow: "hidden", border: "1px solid #d8cdb7" }}>
                             <img src={resolved} alt="Review attachment" style={{ width: "90px", height: "90px", objectFit: "cover", display: "block" }} />
                           </a>
                         );
@@ -1409,7 +1419,7 @@ function BusinessDetailPage({
                       {(() => {
                         const resolved = rev.imagePath.startsWith('http') ? rev.imagePath : (rev.imagePath.startsWith('/') ? rev.imagePath : '/' + rev.imagePath);
                         return (
-                          <a href={resolved} target="_blank" rel="noopener noreferrer" style={{ display: "block", borderRadius: "8px", overflow: "hidden", border: "1px solid #cbd5e1" }}>
+                          <a href={resolved} target="_blank" rel="noopener noreferrer" style={{ display: "block", borderRadius: "8px", overflow: "hidden", border: "1px solid #d8cdb7" }}>
                             <img src={resolved} alt="Review attachment" style={{ width: "90px", height: "90px", objectFit: "cover", display: "block" }} />
                           </a>
                         );
@@ -1418,9 +1428,9 @@ function BusinessDetailPage({
                   ) : null}
                   <PublicVideoLinks urls={rev.public_video_urls} lang={lang}/>
                   {rev.linked_case&&<Link className="content-action" to={rev.linked_case.url}>{lang==='bn'?'সংশ্লিষ্ট প্রকাশ্য রিপোর্ট':'Linked public report'} · {rev.linked_case.case_code}</Link>}
-                  {(rev.location || rev.facebookUrl) && (
+                  {((rev.location && rev.location !== business.location) || rev.facebookUrl) && (
                     <div style={{ display: "flex", gap: "10px", marginTop: "12px", flexWrap: "wrap", fontSize: "0.85rem", color: "#475569", alignItems: "center" }}>
-                      {rev.location && <span style={{ display: "inline-flex", alignItems: "center", gap: 4 }}><MapPin size={13} /> {rev.location}</span>}
+                      {rev.location && rev.location !== business.location && <span style={{ display: "inline-flex", alignItems: "center", gap: 4 }}><MapPin size={13} /> {rev.location}</span>}
                       {rev.facebookUrl && <a href={rev.facebookUrl} target="_blank" rel="noopener noreferrer" style={{ color: "#121210", fontWeight: 700, textDecoration: "underline", display: "inline-flex", alignItems: "center", gap: 4 }}><Globe size={13} /> Facebook Profile</a>}
                     </div>
                   )}
@@ -1455,19 +1465,12 @@ function BusinessDetailPage({
                       <MessageSquare size={14} aria-hidden="true"/> {lang==='bn'?'মন্তব্য':'Comments'} ({rev.discussionCount === undefined ? '—' : formatNumber(rev.discussionCount,lang)}) <ChevronDown size={14} aria-hidden="true" style={{transform:expandedReviewComments[rev.id]?'rotate(180deg)':undefined}}/>
                     </button>
                     <ReportContentLink type="review" id={rev.id} lang={lang} />
-                    <button
-                      className="btn-press"
-                      style={{ background: "transparent", border: 0, color: "var(--vermilion)", fontWeight: 700, cursor: "pointer", fontSize: "0.85rem", marginLeft: "auto", textDecoration: "none" }}
-                      onClick={() => navigate(`/reviews/${rev.id}`)}
-                    >
-                      {lang === 'bn' ? 'রিভিউ পড়ুন' : 'Read review'} →
-                    </button>
                   </div>
 
                   {/* Per-Review Facebook-Style Commenting Section */}
-                  {expandedReviewComments[rev.id] && <div style={{ marginTop: 14, paddingTop: 10, borderTop: "1px solid #e2e8f0" }}>
+                  {expandedReviewComments[rev.id] && <div style={{ marginTop: 14, paddingTop: 10, borderTop: "1px solid #e6dcc8" }}>
                     <div style={{ display: "flex", alignItems: "center", gap: "6px", marginBottom: "8px", fontSize: "13px", fontWeight: 700, color: "var(--ink)" }}>
-                      <MessageSquare size={14} color="#0f766e" />
+                      <MessageSquare size={14} color="#18243e" />
                       <span>{lang === 'bn' ? 'মন্তব্য ও আলোচনা' : 'Comments & discussion'} · {rev.author}</span>
                     </div>
                     <ThreadedComments
@@ -1630,7 +1633,7 @@ function CaseDossierModal({
           <div>
             <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap", marginBottom: 6 }}>
               <span style={{ fontSize: 11, fontWeight: 800, background: "#F5EEDB", border: "1px solid #D8CDB7", padding: "2px 8px", borderRadius: "9999px", color: "var(--ink)" }}>
-                {item.case_code} {item.is_demo && <span className="community-demo-label">{lang==='bn'?'ডেমো':'Demo'}</span>}
+                {item.case_code} {item.is_demo && <span className="community-demo-label">{lang==='bn'?'উদাহরণ':'Example'}</span>}
               </span>
               <ScamStatus status={item.status} />
               {item.incident_type && (
@@ -1738,7 +1741,7 @@ function CaseDossierModal({
 
             {/* Step 3: Public Broadcast */}
             <div style={{ textAlign: "center" }}>
-              <div style={{ width: 28, height: 28, borderRadius: "50%", background: isPublished ? "#DC2626" : "#E2E8F0", color: isPublished ? "#FFFFFF" : "#64748B", display: "grid", placeItems: "center", margin: "0 auto 6px", fontSize: 13, fontWeight: 800 }}>
+              <div style={{ width: 28, height: 28, borderRadius: "50%", background: isPublished ? "#DC2626" : "#e6dcc8", color: isPublished ? "#FFFFFF" : "#64748B", display: "grid", placeItems: "center", margin: "0 auto 6px", fontSize: 13, fontWeight: 800 }}>
                 {isPublished ? "✓" : "3"}
               </div>
               <span style={{ fontSize: 11, fontWeight: 700, color: isPublished ? "#DC2626" : "#64748B", display: "block" }}>
@@ -1751,7 +1754,7 @@ function CaseDossierModal({
 
             {/* Step 4: Resolution */}
             <div style={{ textAlign: "center" }}>
-              <div style={{ width: 28, height: 28, borderRadius: "50%", background: isResolved ? "#16A34A" : "#E2E8F0", color: isResolved ? "#FFFFFF" : "#64748B", display: "grid", placeItems: "center", margin: "0 auto 6px", fontSize: 13, fontWeight: 800 }}>
+              <div style={{ width: 28, height: 28, borderRadius: "50%", background: isResolved ? "#16A34A" : "#e6dcc8", color: isResolved ? "#FFFFFF" : "#64748B", display: "grid", placeItems: "center", margin: "0 auto 6px", fontSize: 13, fontWeight: 800 }}>
                 {isResolved ? "✓" : "4"}
               </div>
               <span style={{ fontSize: 11, fontWeight: 700, color: isResolved ? "#16A34A" : "#64748B", display: "block" }}>
@@ -1922,7 +1925,7 @@ function CaseTrackingCard({
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 10, borderBottom: "1px solid var(--rule, #E2D7C2)", paddingBottom: 12 }}>
         <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
           <span style={{ fontSize: 11, fontWeight: 800, background: "#F5EEDB", border: "1px solid #D8CDB7", padding: "3px 9px", borderRadius: "9999px", color: "var(--ink)" }}>
-            {item.case_code} {item.is_demo && <span className="community-demo-label">{lang==='bn'?'ডেমো':'Demo'}</span>}
+            {item.case_code} {item.is_demo && <span className="community-demo-label">{lang==='bn'?'উদাহরণ':'Example'}</span>}
           </span>
           <ScamStatus status={item.status} />
           {item.incident_type && (
@@ -1978,7 +1981,7 @@ function CaseTrackingCard({
             { label: isBn ? "৪. সমাধান" : "4. Solved", done: isResolved, color: isResolved ? "#16A34A" : "#94A3B8" },
           ].map((step, i) => (
             <div key={i}>
-              <div style={{ width: 24, height: 24, borderRadius: "50%", background: step.done ? step.color : "#E2E8F0", color: step.done ? "#FFFFFF" : "#64748B", display: "grid", placeItems: "center", margin: "0 auto 4px", fontSize: 11, fontWeight: 800 }}>
+              <div style={{ width: 24, height: 24, borderRadius: "50%", background: step.done ? step.color : "#e6dcc8", color: step.done ? "#FFFFFF" : "#64748B", display: "grid", placeItems: "center", margin: "0 auto 4px", fontSize: 11, fontWeight: 800 }}>
                 {step.done ? "✓" : (i + 1)}
               </div>
               <span style={{ fontSize: 10.5, fontWeight: 700, color: step.done ? step.color : "#64748B", display: "block" }}>{step.label}</span>
@@ -2099,7 +2102,7 @@ function ScamAlertsIndexPage({
 
   return (
     <div className="scam-index-container public-alert-index" style={{ maxWidth: 1280, margin: '0 auto', padding: '24px 20px' }}>
-      <section className="compact-alert-hero" aria-labelledby="public-alert-title" style={{ padding: '18px 20px', borderRadius: '16px', background: '#FFFFFF', border: '1px solid #E2E8F0', boxShadow: '0 2px 8px rgba(0,0,0,0.03)', marginBottom: '16px' }}>
+      <section className="compact-alert-hero" aria-labelledby="public-alert-title" style={{ padding: '18px 20px', borderRadius: '16px', background: '#FFFFFF', border: '1px solid #e6dcc8', boxShadow: '0 2px 8px rgba(0,0,0,0.03)', marginBottom: '16px' }}>
         <div className="alert-search-heading" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16, flexWrap: 'nowrap', gap: 12 }}>
           <div className="compact-alert-heading" style={{ display: 'flex', alignItems: 'center', gap: 12, flex: 1, minWidth: 0 }}>
             <span aria-hidden="true" style={{ background: '#FFF1F0', color: '#C03A3A', width: 42, height: 42, minWidth: 42, borderRadius: 12, border: '1.5px solid #FFD8D6', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
@@ -2164,7 +2167,7 @@ function ScamAlertsIndexPage({
                   width: 20,
                   height: 20,
                   borderRadius: '50%',
-                  background: '#E2E8F0',
+                  background: '#e6dcc8',
                   border: 'none',
                   cursor: 'pointer',
                   display: 'flex',
@@ -2231,8 +2234,8 @@ function ScamAlertsIndexPage({
         {filtersOpen && (
           <div
             style={{
-              background: '#F8FAFC',
-              border: '1px solid #E2E8F0',
+              background: '#fbf8ef',
+              border: '1px solid #e6dcc8',
               borderRadius: '12px',
               padding: '14px 16px',
               marginTop: 12,
@@ -2250,7 +2253,7 @@ function ScamAlertsIndexPage({
               <select
                 value={selectedCategory}
                 onChange={event => setSelectedCategory(event.target.value)}
-                style={{ width: '100%', padding: '8px 10px', borderRadius: 8, border: '1px solid #CBD5E1', fontSize: 13, background: '#FFFFFF', color: '#0F172A' }}
+                style={{ width: '100%', padding: '8px 10px', borderRadius: 8, border: '1px solid #d8cdb7', fontSize: 13, background: '#FFFFFF', color: '#0F172A' }}
               >
                 <option value="All">{lang === 'bn' ? 'সব ক্যাটাগরি' : 'All categories'}</option>
                 {['Products','Businesses & Services','Doctors & Professionals','Hospitals & Clinics','Universities & Education','Courier & Digital Services','Online Electronics Shop','Overseas Education Consultancy','E-Commerce Marketplace'].map(value => (
@@ -2267,7 +2270,7 @@ function ScamAlertsIndexPage({
               <button
                 type="button"
                 onClick={openArea}
-                style={{ width: '100%', padding: '8px 10px', borderRadius: 8, border: '1px solid #CBD5E1', fontSize: 13, background: '#FFFFFF', color: '#0F172A', display: 'flex', alignItems: 'center', justifyContent: 'space-between', cursor: 'pointer' }}
+                style={{ width: '100%', padding: '8px 10px', borderRadius: 8, border: '1px solid #d8cdb7', fontSize: 13, background: '#FFFFFF', color: '#0F172A', display: 'flex', alignItems: 'center', justifyContent: 'space-between', cursor: 'pointer' }}
               >
                 <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                   {translateArea(areaFilter, lang) || (lang === 'bn' ? 'সারাদেশ' : 'All Bangladesh')}
@@ -2284,7 +2287,7 @@ function ScamAlertsIndexPage({
               <select
                 value={incidentType}
                 onChange={event => setIncidentType(event.target.value)}
-                style={{ width: '100%', padding: '8px 10px', borderRadius: 8, border: '1px solid #CBD5E1', fontSize: 13, background: '#FFFFFF', color: '#0F172A' }}
+                style={{ width: '100%', padding: '8px 10px', borderRadius: 8, border: '1px solid #d8cdb7', fontSize: 13, background: '#FFFFFF', color: '#0F172A' }}
               >
                 <option value="all">{lang === 'bn' ? 'সব ঘটনার ধরন' : 'All incident types'}</option>
                 <option value="bribery">{lang === 'bn' ? 'ঘুষ দেওয়া/নেওয়া' : 'Bribery'}</option>
@@ -2304,7 +2307,7 @@ function ScamAlertsIndexPage({
               <select
                 value={sort}
                 onChange={event => setSort(event.target.value)}
-                style={{ width: '100%', padding: '8px 10px', borderRadius: 8, border: '1px solid #CBD5E1', fontSize: 13, background: '#FFFFFF', color: '#0F172A' }}
+                style={{ width: '100%', padding: '8px 10px', borderRadius: 8, border: '1px solid #d8cdb7', fontSize: 13, background: '#FFFFFF', color: '#0F172A' }}
               >
                 <option value="trending">{lang === 'bn' ? 'আলোচিত' : 'Trending'}</option>
                 <option value="newest">{lang === 'bn' ? 'নতুন আগে' : 'Newest first'}</option>
@@ -2380,7 +2383,7 @@ function ScamAlertsIndexPage({
                 <header className="compact-case-meta">
                   <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
                     <span className="compact-case-code">{item.caseCode}</span>
-                    {item.is_demo&&<span className="community-demo-label">{lang==='bn'?'ডেমো':'Demo'}</span>}
+                    {item.is_demo&&<span className="community-demo-label">{lang==='bn'?'উদাহরণ':'Example'}</span>}
                     <ScamStatus status={item.status}/>
                   </div>
                   <time className="public-alert-date" dateTime={item.date}>{formatDate(item.date,lang)}</time>
@@ -2389,7 +2392,7 @@ function ScamAlertsIndexPage({
                   <h2><Link to={'/scam-alerts/'+(item.slug||item.caseCode)}>{publicText(item,'title',lang)}</Link></h2>
                   <p>{publicText(item,'summary',lang)}</p>
                   <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6, margin: '4px 0 2px' }}>
-                    <span className="scam-entity-thumb-wrap" aria-hidden="true" style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: 18, height: 18, minWidth: 18, borderRadius: 4, overflow: 'hidden', verticalAlign: 'middle', background: '#f1f5f9', border: '1px solid #cbd5e1' }}>
+                    <span className="scam-entity-thumb-wrap" aria-hidden="true" style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: 18, height: 18, minWidth: 18, borderRadius: 4, overflow: 'hidden', verticalAlign: 'middle', background: '#f5efe0', border: '1px solid #d8cdb7' }}>
                       {itemImgUrl ? (
                         <img
                           src={itemImgUrl}
@@ -2402,7 +2405,7 @@ function ScamAlertsIndexPage({
                           }}
                         />
                       ) : null}
-                      <span className="scam-thumb-fallback" style={{ display: itemImgUrl ? 'none' : 'inline-flex', alignItems: 'center', justifyContent: 'center', width: '100%', height: '100%', color: '#0f766e' }}>
+                      <span className="scam-thumb-fallback" style={{ display: itemImgUrl ? 'none' : 'inline-flex', alignItems: 'center', justifyContent: 'center', width: '100%', height: '100%', color: '#18243e' }}>
                         <Building2 size={11} />
                       </span>
                     </span>
@@ -2430,23 +2433,19 @@ function ScamAlertsIndexPage({
             })}
 
             {!loading && !error && !filteredCases.length && (
-              <div className="entity-card" style={{ padding: 32, textAlign: 'center', borderRadius: 10 }}>
-                <h2 style={{ fontFamily: 'var(--serif, Georgia, serif)', fontSize: '1.2rem', fontWeight: 800 }}>{lang === 'bn' ? 'এই ফিল্টারে কোনো পাবলিক কেস পাওয়া যায়নি' : 'No public cases match your filter'}</h2>
-                <p style={{ color: '#64748b', fontSize: 14 }}>{lang === 'bn' ? 'এলাকা বদলে বা খোঁজার লেখা মুছে আবার দেখুন।' : 'Try switching location or clearing the keyword search.'}</p>
-                <button
-                  className="btn-pill-light"
-                  style={{ margin: '10px auto 0' }}
-                  onClick={() => { setAlertParams(new URLSearchParams()); setIncidentType('all'); setSelectedCategory('All'); setPeriod('all'); setSort('newest'); onSelectArea?.('All Bangladesh (সারাদেশ)'); }}
-                >
-                  {lang === 'bn' ? 'ফিল্টার মুছুন' : 'Reset filters'}
-                </button>
+              <div className="empty-panel">
+                <ShieldCheck size={30} aria-hidden="true" />
+                <h2>{query || activeFilterCount > 0 ? (lang === 'bn' ? 'এই ফিল্টারে কোনো কেস নেই' : 'No cases match your search') : (lang === 'bn' ? 'এখনও কোনো কেস নেই' : 'No cases reported yet')}</h2>
+                <p>{query || activeFilterCount > 0 ? (lang === 'bn' ? 'অন্য শব্দ বা এলাকা দিয়ে আবার খুঁজুন।' : 'Try another word or a wider area.') : (lang === 'bn' ? 'প্রতারণার শিকার হলে প্রমাণসহ জানান, যাতে অন্যরা সতর্ক হতে পারেন।' : 'If a seller or service cheated you, share what happened and your proof so others can be careful.')}</p>
+                {query || activeFilterCount > 0 ? <button className="btn-pill-light" onClick={() => { setAlertParams(new URLSearchParams()); setQuery(''); setIncidentType('all'); setSelectedCategory('All'); setPeriod('all'); setSort('newest'); onSelectArea?.('All Bangladesh (সারাদেশ)'); }}>{lang === 'bn' ? 'ফিল্টার মুছুন' : 'Clear search and filters'}</button>
+                  : <Link className="btn-pill-light" to={user?'/scam-alerts/submit':'/login?next=%2Fscam-alerts%2Fsubmit'}>{lang === 'bn' ? 'কেস জমা দিন' : 'Submit a case'}</Link>}
               </div>
             )}
           </div>
 
           {/* Pagination in Bottom Right */}
-          {!error && (
-            <div style={{ display: "flex", justifyContent: "flex-end", alignItems: "center", gap: "10px", marginTop: "24px", paddingTop: "16px", borderTop: "2px solid #121210", flexWrap: "wrap" }}>
+          {!error && lastPage > 1 && (
+            <div style={{ display: "flex", justifyContent: "flex-end", alignItems: "center", gap: "10px", marginTop: "24px", paddingTop: "16px", borderTop: "1px solid var(--line)", flexWrap: "wrap" }}>
               <span className="font-mono" style={{ fontSize: "12px", color: "#475569", fontWeight: 600, marginRight: "6px" }}>
                 {lang === 'bn' ? 'পৃষ্ঠা' : 'Page'} {formatNumber(page,lang)} / {formatNumber(lastPage,lang)} · {formatNumber(total,lang)} {lang === 'bn' ? 'টি কেস' : 'cases'}
               </span>
@@ -2620,7 +2619,7 @@ function ScamDetailPage({ openSoon }: { openSoon: (s: string) => void }) {
               </strong>
               <span style={{ fontSize: 12, color: '#78350F' }}>
                 {(alert as any).alertRequested
-                  ? (lang === 'bn' ? '🔔 রিপোর্টার নাগরিক এই কেসের জন্য জরুরি পাবলিক অ্যালার্ট নোটিশের অনুরোধ করেছেন।' : '🔔 Reporter requested an urgent nationwide public alert notice.')
+                  ? (lang === 'bn' ? 'রিপোর্টার নাগরিক এই কেসের জন্য জরুরি পাবলিক অ্যালার্ট নোটিশের অনুরোধ করেছেন।' : 'Reporter requested an urgent nationwide public alert notice.')
                   : (lang === 'bn' ? 'স্ট্যান্ডার্ড নাগরিক কেস রেকর্ড।' : 'Standard citizen scam report.')}
               </span>
             </div>
@@ -2645,8 +2644,8 @@ function ScamDetailPage({ openSoon }: { openSoon: (s: string) => void }) {
               }}
             >
               {alert.alertEnabled
-                ? (lang === 'bn' ? '🚨 অ্যালার্ট নোটিশ বন্ধ করুন' : 'Turn Alert OFF')
-                : (lang === 'bn' ? '🚨 জরুরি অ্যালার্ট নোটিশ চালু করুন' : '🚨 Turn Alert ON')}
+                ? (lang === 'bn' ? 'অ্যালার্ট নোটিশ বন্ধ করুন' : 'Turn Alert OFF')
+                : (lang === 'bn' ? 'জরুরি অ্যালার্ট নোটিশ চালু করুন' : 'Turn Alert ON')}
             </button>
             <button
               type="button"
@@ -2665,7 +2664,7 @@ function ScamDetailPage({ openSoon }: { openSoon: (s: string) => void }) {
                 gap: 6
               }}
             >
-              {lang === 'bn' ? '🗑 কেস মুছে ফেলুন' : '🗑 Delete Case'}
+              {lang === 'bn' ? 'কেস মুছে ফেলুন' : 'Delete Case'}
             </button>
             <Link
               to="/admin?tab=cases"
@@ -2706,14 +2705,14 @@ function ScamDetailPage({ openSoon }: { openSoon: (s: string) => void }) {
                   borderRadius: '9999px',
                   padding: '2px 8px'
                 }}>
-                  {alert.alertEnabled ? (lang === 'bn' ? '🚨 জরুরি পাবলিক সতর্কতা নোটিশ' : '🚨 PUBLIC ALERT NOTICE') : (lang === 'bn' ? 'পাবলিক সতর্কতা' : 'PUBLIC ALERT NOTICE')}
+                  {alert.alertEnabled ? (lang === 'bn' ? 'জরুরি পাবলিক সতর্কতা নোটিশ' : 'PUBLIC ALERT NOTICE') : (lang === 'bn' ? 'পাবলিক সতর্কতা' : 'PUBLIC ALERT NOTICE')}
                 </span>
                 <span style={{ background: '#F5EEDB', border: '1px solid #D8CDB7', borderRadius: '9999px', fontSize: 10, fontWeight: 700, padding: '2px 8px', color: 'var(--ink)' }}>{alert.caseCode}</span>
-                {alert.is_demo&&<span className="community-demo-label">{lang==='bn'?'ডেমো':'Demo'}</span>}
+                {alert.is_demo&&<span className="community-demo-label">{lang==='bn'?'উদাহরণ':'Example'}</span>}
                 <ScamStatus status={alert.status} />
                 {isAdminVerified && (
                   <span style={{ background: '#ECFDF5', color: '#065F46', border: '1px solid #A7F3D0', fontSize: 10, fontWeight: 700, borderRadius: '9999px', padding: '2px 8px', display: 'inline-flex', alignItems: 'center', gap: 4 }}>
-                    <ShieldCheck size={11} /> {lang === 'bn' ? 'অ্যাডমিন যাচাইকৃত' : 'Verified by TruthHub Admin'}
+                    <ShieldCheck size={11} /> {lang === 'bn' ? 'অ্যাডমিন যাচাইকৃত' : 'Checked by TruthHubBD'}
                   </span>
                 )}
 
@@ -2724,7 +2723,7 @@ function ScamDetailPage({ openSoon }: { openSoon: (s: string) => void }) {
               <p style={{ margin: 0, fontSize: 14, color: 'var(--slate-500)', display: 'inline-flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
                 <span>{lang === 'bn' ? 'উল্লিখিত প্রতিষ্ঠান' : 'Entity reported'}:</span>
                 <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-                  <span className="scam-detail-thumb-wrap" aria-hidden="true" style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: 18, height: 18, minWidth: 18, borderRadius: 4, overflow: 'hidden', verticalAlign: 'middle', background: '#f1f5f9', border: '1px solid #cbd5e1' }}>
+                  <span className="scam-detail-thumb-wrap" aria-hidden="true" style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: 18, height: 18, minWidth: 18, borderRadius: 4, overflow: 'hidden', verticalAlign: 'middle', background: '#f5efe0', border: '1px solid #d8cdb7' }}>
                     {alertImgUrl ? (
                       <img
                         src={alertImgUrl}
@@ -2737,7 +2736,7 @@ function ScamDetailPage({ openSoon }: { openSoon: (s: string) => void }) {
                         }}
                       />
                     ) : null}
-                    <span className="scam-detail-thumb-fallback" style={{ display: alertImgUrl ? 'none' : 'inline-flex', alignItems: 'center', justifyContent: 'center', width: '100%', height: '100%', color: '#0f766e' }}>
+                    <span className="scam-detail-thumb-fallback" style={{ display: alertImgUrl ? 'none' : 'inline-flex', alignItems: 'center', justifyContent: 'center', width: '100%', height: '100%', color: '#18243e' }}>
                       <Building2 size={11} />
                     </span>
                   </span>
@@ -3018,35 +3017,35 @@ function ScamDetailPage({ openSoon }: { openSoon: (s: string) => void }) {
         <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
           <aside style={{ display: 'block', padding: 22, borderRadius: 10, background: '#FFFFFF', border: '1px solid #D8CDB7', boxShadow: '0 2px 8px rgba(0,0,0,0.04)' }}>
             <h3 style={{ fontFamily: 'var(--serif, Georgia, serif)', fontSize: 15, fontWeight: 800, margin: '0 0 12px', borderBottom: '1px solid var(--rule)', paddingBottom: 8, color: 'var(--ink)' }}>
-              {lang === 'bn' ? 'কেসের সংক্ষিপ্ত তথ্য' : 'CASE SUMMARY & FACTS'}
+              {lang === 'bn' ? 'কেসের সংক্ষিপ্ত তথ্য' : 'Case summary'}
             </h3>
             <dl style={{ fontSize: 12.5, margin: 0, display: 'flex', flexDirection: 'column', gap: 10 }}>
               <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                <dt style={{ color: 'var(--slate-500)' }}>{lang === 'bn' ? 'ক্যাটাগরি:' : 'CATEGORY:'}</dt>
+                <dt style={{ color: 'var(--slate-500)' }}>{lang === 'bn' ? 'ক্যাটাগরি:' : 'Category'}</dt>
                 <dd style={{ fontWeight: 700, color: 'var(--ink)' }}>{translateCategory(alert.category,lang)}</dd>
               </div>
               <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                <dt style={{ color: 'var(--slate-500)' }}>{lang === 'bn' ? 'উল্লিখিত ক্ষতি:' : 'REPORTED LOSS:'}</dt>
+                <dt style={{ color: 'var(--slate-500)' }}>{lang === 'bn' ? 'উল্লিখিত ক্ষতি:' : 'Reported loss'}</dt>
                 <dd style={{ fontWeight: 800, color: 'var(--vermilion)' }}>{alert.amount && alert.amount !== 'Not publicly disclosed' ? alert.amount : (lang === 'bn' ? 'প্রকাশ করা হয়নি' : 'Not publicly disclosed')}</dd>
               </div>
               <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                <dt style={{ color: 'var(--slate-500)' }}>{lang === 'bn' ? 'যাচাই অবস্থা:' : 'VERIFICATION:'}</dt>
+                <dt style={{ color: 'var(--slate-500)' }}>{lang === 'bn' ? 'যাচাই অবস্থা:' : 'Checked by our team'}</dt>
                 <dd style={{ fontWeight: 700, color: isAdminVerified ? '#059669' : '#D97706' }}>
-                  {isAdminVerified ? (lang === 'bn' ? '✓ অ্যাডমিন যাচাইকৃত' : '✓ Admin Verified') : (lang === 'bn' ? 'যাচাই অপেক্ষমান' : 'Pending Verification')}
+                  {isAdminVerified ? (lang === 'bn' ? '✓ অ্যাডমিন যাচাইকৃত' : 'Yes') : (lang === 'bn' ? 'যাচাই অপেক্ষমান' : 'Not yet')}
                 </dd>
               </div>
               <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                <dt style={{ color: 'var(--slate-500)' }}>{lang === 'bn' ? 'অ্যালার্ট নোটিশ:' : 'ALERT NOTICE:'}</dt>
+                <dt style={{ color: 'var(--slate-500)' }}>{lang === 'bn' ? 'অ্যালার্ট নোটিশ:' : 'Alert notice'}</dt>
                 <dd style={{ fontWeight: 700, color: alert.alertEnabled ? '#DC2626' : (alert as any).alertRequested ? '#B45309' : '#059669' }}>
                   {alert.alertEnabled
-                    ? (lang === 'bn' ? '🚨 সক্রিয় অ্যালার্ট' : '🚨 Active Notice')
+                    ? (lang === 'bn' ? 'সক্রিয় অ্যালার্ট' : 'Active Notice')
                     : (alert as any).alertRequested
-                    ? (lang === 'bn' ? '🔔 অনুরোধ করা হয়েছে' : '🔔 Requested by Citizen')
+                    ? (lang === 'bn' ? 'অনুরোধ করা হয়েছে' : 'Requested by Citizen')
                     : (lang === 'bn' ? 'সাধারণ পাবলিক কেস' : 'Standard Case')}
                 </dd>
               </div>
               <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                <dt style={{ color: 'var(--slate-500)' }}>{lang === 'bn' ? 'ভোক্তা অধিকার হটলাইন:' : 'DNCRP HOTLINE:'}</dt>
+                <dt style={{ color: 'var(--slate-500)' }}>{lang === 'bn' ? 'ভোক্তা অধিকার হটলাইন:' : 'Consumer hotline'}</dt>
                 <dd style={{ fontWeight: 800, color: '#059669' }}>{lang === 'bn' ? '১৬১২১' : '16121'}</dd>
               </div>
             </dl>
@@ -3054,7 +3053,7 @@ function ScamDetailPage({ openSoon }: { openSoon: (s: string) => void }) {
 
           <div style={{ display: 'block', padding: 20, borderRadius: 10, background: '#FFFFFF', border: '1px solid #D8CDB7', boxShadow: '0 2px 8px rgba(0,0,0,0.04)' }}>
             <h3>{lang === 'bn' ? 'এই কেস কীভাবে পড়বেন' : 'How to read this case'}</h3>
-            <p>{lang === 'bn' ? 'এটি নাগরিকদের দাখিলকৃত তথ্যপ্রমাণ ও পর্যালোচিত পাবলিক রেকর্ড।' : 'This is a verified citizen report and public record.'}</p>
+            <p>{isAdminVerified ? (lang === 'bn' ? 'এটি একজন নাগরিকের রিপোর্ট। আমাদের দল জমা দেওয়া তথ্য দেখেছে।' : 'A member of the public sent this report, and our team has checked the details they supplied.') : (lang === 'bn' ? 'এটি একজন নাগরিকের রিপোর্ট। আমাদের দল এখনও এটি যাচাই করেনি।' : 'A member of the public sent this report. Our team has not checked it yet.')}</p>
             <p>{lang === 'bn' ? 'স্ট্যাটাস প্ল্যাটফর্মের সিদ্ধান্ত বোঝায়, আইনি রায় নয়।' : 'The status describes a platform decision, not a legal judgment.'}</p>
             <Link className="public-case-read-link" to="/policies">{lang === 'bn' ? 'প্রকাশনা ও নীতি' : 'Publication standards'} →</Link>
           </div>
@@ -3254,7 +3253,7 @@ function AuthPage({ mode }: { mode: "login" | "register" }) {
               </button>
             </form>
 
-            <div style={{ marginTop: 24, paddingTop: 18, borderTop: '1px solid #e2e8f0', textAlign: 'center' }}>
+            <div style={{ marginTop: 24, paddingTop: 18, borderTop: '1px solid #e6dcc8', textAlign: 'center' }}>
               <p style={{ fontSize: '0.88rem', color: '#64748b', margin: '0 0 10px' }}>
                 {bn ? 'কোড পাননি? স্প্যাম ফোল্ডার খুঁজুন অথবা নতুন কোড চান:' : "Didn't receive the email? Check spam or request a new code:"}
               </p>
@@ -3273,7 +3272,7 @@ function AuthPage({ mode }: { mode: "login" | "register" }) {
             <div style={{ marginTop: 20, display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.85rem' }}>
               <button
                 type="button"
-                style={{ background: 'none', border: 'none', color: 'var(--teal-primary, #0d9488)', cursor: 'pointer', padding: 0, fontWeight: 700, textDecoration: 'underline' }}
+                style={{ background: 'none', border: 'none', color: 'var(--teal-primary, #18243e)', cursor: 'pointer', padding: 0, fontWeight: 700, textDecoration: 'underline' }}
                 onClick={() => {
                   setCheckInbox(false);
                   setError("");
@@ -3281,7 +3280,7 @@ function AuthPage({ mode }: { mode: "login" | "register" }) {
               >
                 &larr; {bn ? 'ইমেইল পরিবর্তন করুন' : 'Change email address'}
               </button>
-              <Link to="/login" style={{ color: 'var(--teal-primary, #0d9488)', fontWeight: 700, textDecoration: 'underline' }}>
+              <Link to="/login" style={{ color: 'var(--teal-primary, #18243e)', fontWeight: 700, textDecoration: 'underline' }}>
                 {bn ? 'লগ ইন পেজে যান' : 'Go to login'} &rarr;
               </Link>
             </div>
@@ -3468,7 +3467,7 @@ function AuthPage({ mode }: { mode: "login" | "register" }) {
           <div className="divider"><span>{bn?'অথবা':'or'}</span></div>
 
           <a className="btn google full" href={authService.googleUrl}>
-            <span aria-hidden="true">G</span> {bn?'Google দিয়ে চালিয়ে যান':'Continue with Google'}
+            <GoogleIcon/> {bn?'Google দিয়ে চালিয়ে যান':'Continue with Google'}
           </a>
 
           <p className="auth-switch">
@@ -4518,7 +4517,7 @@ function ProfilePage() {
                         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 8 }}>
                           <div style={{ display: "flex", alignItems: "center", gap: 4 }}>
                             {[1, 2, 3, 4, 5].map((s) => (
-                              <Star key={s} size={12} fill={s <= r.rating ? "#f59e0b" : "#e2e8f0"} color={s <= r.rating ? "#f59e0b" : "#cbd5e1"} />
+                              <Star key={s} size={12} fill={s <= r.rating ? "#f59e0b" : "#e6dcc8"} color={s <= r.rating ? "#f59e0b" : "#d8cdb7"} />
                             ))}
                             <span style={{ fontSize: 12, fontWeight: 700, marginLeft: 4 }}>{r.rating}.0</span>
                           </div>

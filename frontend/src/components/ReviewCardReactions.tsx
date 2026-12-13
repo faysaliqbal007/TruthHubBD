@@ -187,7 +187,7 @@ export function ReviewCardReactions({
         gap: "12px",
         marginTop: "10px",
         paddingTop: "8px",
-        borderTop: "1px solid #f1f5f9",
+        borderTop: "1px solid #f5efe0",
       }}
       aria-busy={busy}
     >
@@ -211,16 +211,16 @@ export function ReviewCardReactions({
             borderRadius: "6px",
             fontSize: "13px",
             fontWeight: 500,
-            border: isHelpfulActive ? "1px solid #0f766e" : "1px solid #cbd5e1",
-            background: isHelpfulActive ? "#f0fdfa" : "#ffffff",
-            color: isHelpfulActive ? "#0f766e" : "#475569",
+            border: isHelpfulActive ? "1px solid #18243e" : "1px solid #d8cdb7",
+            background: isHelpfulActive ? "#f3ecd8" : "#ffffff",
+            color: isHelpfulActive ? "#18243e" : "#475569",
             cursor: cannotReact || busy ? "not-allowed" : "pointer",
             transition: "all 0.15s ease",
           }}
         >
           <ThumbsUp
             size={14}
-            color={isHelpfulActive ? "#0f766e" : "currentColor"}
+            color={isHelpfulActive ? "#18243e" : "currentColor"}
             aria-hidden="true"
           />
           <span>{lang === "bn" ? "সহায়ক" : "Helpful"}</span>
@@ -228,7 +228,7 @@ export function ReviewCardReactions({
             style={{
               fontWeight: 700,
               fontSize: "12px",
-              color: isHelpfulActive ? "#0f766e" : "#64748b",
+              color: isHelpfulActive ? "#18243e" : "#64748b",
             }}
           >
             {helpful}
@@ -249,7 +249,7 @@ export function ReviewCardReactions({
             borderRadius: "6px",
             fontSize: "13px",
             fontWeight: 500,
-            border: isNotHelpfulActive ? "1px solid #b91c1c" : "1px solid #cbd5e1",
+            border: isNotHelpfulActive ? "1px solid #b91c1c" : "1px solid #d8cdb7",
             background: isNotHelpfulActive ? "#fef2f2" : "#ffffff",
             color: isNotHelpfulActive ? "#b91c1c" : "#475569",
             cursor: cannotReact || busy ? "not-allowed" : "pointer",
@@ -331,7 +331,7 @@ export function ReviewCardReactions({
           to={signInUrl}
           style={{
             fontSize: "12px",
-            color: "#0f766e",
+            color: "#18243e",
             textDecoration: "underline",
             fontWeight: 500,
           }}
@@ -355,7 +355,7 @@ export function ReviewCardReactions({
           role="status"
           style={{
             fontSize: "12px",
-            color: message.includes("failed") ? "#dc2626" : "#0f766e",
+            color: message.includes("failed") ? "#dc2626" : "#18243e",
             fontWeight: 500,
           }}
         >

@@ -37,7 +37,6 @@ import { formatDate, translateCategory } from '../i18n/dictionary';
 import { AdminOrganizationEdit } from './AdminOrganizationEdit';
 import { BroadcastNoticePanel } from './BroadcastNoticePanel';
 import { AdminUsersDesk } from './AdminUsersDesk';
-import { AdminIdSearch } from './AdminIdSearch';
 import { ClaimEvidenceModal } from './ClaimEvidenceModal';
 
 type TabKey = 'organizations' | 'reviews' | 'cases' | 'claims' | 'reports' | 'broadcast' | 'users';
@@ -523,10 +522,6 @@ export function AdminControlCenter() {
           </p>
         </div>
 
-        {/* Universal ID lookup box */}
-        <div style={{ minWidth: 280, maxWidth: 360, width: '100%' }}>
-          <AdminIdSearch />
-        </div>
       </div>
 
       {/* KPI Metric Overview */}
@@ -543,7 +538,7 @@ export function AdminControlCenter() {
             onClick={() => setActiveTab('organizations')}
             style={{
               background: '#ffffff',
-              border: activeTab === 'organizations' ? '2px solid #0f766e' : '1px solid #d8cdb7',
+              border: activeTab === 'organizations' ? '2px solid #18243e' : '1px solid #d8cdb7',
               borderRadius: 8,
               padding: '10px 14px',
               cursor: 'pointer',
@@ -562,7 +557,7 @@ export function AdminControlCenter() {
             onClick={() => setActiveTab('cases')}
             style={{
               background: '#ffffff',
-              border: activeTab === 'cases' ? '2px solid #0f766e' : '1px solid #d8cdb7',
+              border: activeTab === 'cases' ? '2px solid #18243e' : '1px solid #d8cdb7',
               borderRadius: 8,
               padding: '10px 14px',
               cursor: 'pointer',
@@ -581,7 +576,7 @@ export function AdminControlCenter() {
             onClick={() => setActiveTab('claims')}
             style={{
               background: '#ffffff',
-              border: activeTab === 'claims' ? '2px solid #0f766e' : '1px solid #d8cdb7',
+              border: activeTab === 'claims' ? '2px solid #18243e' : '1px solid #d8cdb7',
               borderRadius: 8,
               padding: '10px 14px',
               cursor: 'pointer',
@@ -600,7 +595,7 @@ export function AdminControlCenter() {
             onClick={() => setActiveTab('reports')}
             style={{
               background: '#ffffff',
-              border: activeTab === 'reports' ? '2px solid #0f766e' : '1px solid #d8cdb7',
+              border: activeTab === 'reports' ? '2px solid #18243e' : '1px solid #d8cdb7',
               borderRadius: 8,
               padding: '10px 14px',
               cursor: 'pointer',
@@ -620,7 +615,7 @@ export function AdminControlCenter() {
               onClick={() => setActiveTab('users')}
               style={{
                 background: '#ffffff',
-                border: activeTab === 'users' ? '2px solid #0f766e' : '1px solid #d8cdb7',
+                border: activeTab === 'users' ? '2px solid #18243e' : '1px solid #d8cdb7',
                 borderRadius: 8,
                 padding: '10px 14px',
                 cursor: 'pointer',
@@ -690,8 +685,8 @@ export function AdminControlCenter() {
             padding: '10px 16px',
             border: 'none',
             background: 'none',
-            borderBottom: activeTab === 'organizations' ? '3px solid #0f766e' : '3px solid transparent',
-            color: activeTab === 'organizations' ? '#0f766e' : 'var(--slate-600)',
+            borderBottom: activeTab === 'organizations' ? '3px solid #18243e' : '3px solid transparent',
+            color: activeTab === 'organizations' ? '#18243e' : 'var(--slate-600)',
             fontWeight: activeTab === 'organizations' ? 800 : 600,
             fontSize: 13.5,
             cursor: 'pointer',
@@ -711,8 +706,8 @@ export function AdminControlCenter() {
             padding: '10px 16px',
             border: 'none',
             background: 'none',
-            borderBottom: activeTab === 'reviews' ? '3px solid #0f766e' : '3px solid transparent',
-            color: activeTab === 'reviews' ? '#0f766e' : 'var(--slate-600)',
+            borderBottom: activeTab === 'reviews' ? '3px solid #18243e' : '3px solid transparent',
+            color: activeTab === 'reviews' ? '#18243e' : 'var(--slate-600)',
             fontWeight: activeTab === 'reviews' ? 800 : 600,
             fontSize: 13.5,
             cursor: 'pointer',
@@ -732,8 +727,8 @@ export function AdminControlCenter() {
             padding: '10px 16px',
             border: 'none',
             background: 'none',
-            borderBottom: activeTab === 'cases' ? '3px solid #0f766e' : '3px solid transparent',
-            color: activeTab === 'cases' ? '#0f766e' : 'var(--slate-600)',
+            borderBottom: activeTab === 'cases' ? '3px solid #18243e' : '3px solid transparent',
+            color: activeTab === 'cases' ? '#18243e' : 'var(--slate-600)',
             fontWeight: activeTab === 'cases' ? 800 : 600,
             fontSize: 13.5,
             cursor: 'pointer',
@@ -758,8 +753,8 @@ export function AdminControlCenter() {
             padding: '10px 16px',
             border: 'none',
             background: 'none',
-            borderBottom: activeTab === 'claims' ? '3px solid #0f766e' : '3px solid transparent',
-            color: activeTab === 'claims' ? '#0f766e' : 'var(--slate-600)',
+            borderBottom: activeTab === 'claims' ? '3px solid #18243e' : '3px solid transparent',
+            color: activeTab === 'claims' ? '#18243e' : 'var(--slate-600)',
             fontWeight: activeTab === 'claims' ? 800 : 600,
             fontSize: 13.5,
             cursor: 'pointer',
@@ -784,8 +779,8 @@ export function AdminControlCenter() {
             padding: '10px 16px',
             border: 'none',
             background: 'none',
-            borderBottom: activeTab === 'reports' ? '3px solid #0f766e' : '3px solid transparent',
-            color: activeTab === 'reports' ? '#0f766e' : 'var(--slate-600)',
+            borderBottom: activeTab === 'reports' ? '3px solid #18243e' : '3px solid transparent',
+            color: activeTab === 'reports' ? '#18243e' : 'var(--slate-600)',
             fontWeight: activeTab === 'reports' ? 800 : 600,
             fontSize: 13.5,
             cursor: 'pointer',
@@ -810,8 +805,8 @@ export function AdminControlCenter() {
             padding: '10px 16px',
             border: 'none',
             background: 'none',
-            borderBottom: activeTab === 'broadcast' ? '3px solid #0f766e' : '3px solid transparent',
-            color: activeTab === 'broadcast' ? '#0f766e' : 'var(--slate-600)',
+            borderBottom: activeTab === 'broadcast' ? '3px solid #18243e' : '3px solid transparent',
+            color: activeTab === 'broadcast' ? '#18243e' : 'var(--slate-600)',
             fontWeight: activeTab === 'broadcast' ? 800 : 600,
             fontSize: 13.5,
             cursor: 'pointer',
@@ -951,7 +946,7 @@ export function AdminControlCenter() {
                   </thead>
                   <tbody>
                     {orgs.map((o) => (
-                      <tr key={o.id} style={{ borderBottom: '1px solid #f1f5f9' }}>
+                      <tr key={o.id} style={{ borderBottom: '1px solid #f5efe0' }}>
                         {/* Name & Photo */}
                         <td style={{ padding: '12px 16px' }}>
                           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
@@ -962,7 +957,7 @@ export function AdminControlCenter() {
                                 style={{ width: 40, height: 40, borderRadius: 6, objectFit: 'cover', border: '1px solid #eae0ce' }}
                               />
                             ) : (
-                              <div style={{ width: 40, height: 40, borderRadius: 6, background: '#f1f5f9', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#64748b' }}>
+                              <div style={{ width: 40, height: 40, borderRadius: 6, background: '#f5efe0', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#64748b' }}>
                                 <Building2 size={20} />
                               </div>
                             )}
@@ -1222,7 +1217,7 @@ export function AdminControlCenter() {
                             }}
                           >
                             <ShieldAlert size={14} color={isAlertOn ? '#ffffff' : '#b45309'} />
-                            {isAlertOn ? t('🚨 ACTIVE SCAM ALERT', '🚨 সক্রিয় প্রতারণা সতর্কতা') : t('⚠️ ALERT REQUESTED', '⚠️ সতর্কতা আবেদন')}
+                            {isAlertOn ? t('ACTIVE SCAM ALERT', 'সক্রিয় প্রতারণা সতর্কতা') : t('ALERT REQUESTED', 'সতর্কতা আবেদন')}
                           </span>
                           <span style={{ fontSize: 11, color: 'var(--slate-500)' }}>
                             Case: <strong>{r.linked_case?.case_code}</strong>
@@ -1236,7 +1231,7 @@ export function AdminControlCenter() {
                     </p>
 
                     {/* Bottom Actions Bar */}
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12, paddingTop: 12, borderTop: '1px solid #f1f5f9' }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12, paddingTop: 12, borderTop: '1px solid #f5efe0' }}>
                       <div style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap' }}>
                         {/* Civic Alert Broadcast Controls */}
                         {hasCase && (
@@ -1454,12 +1449,12 @@ export function AdminControlCenter() {
                     <div style={{ display: 'flex', gap: 6, alignItems: 'center', flexWrap: 'wrap' }}>
                       {c.alert_requested && (
                         <span style={{ fontSize: 11, fontWeight: 800, background: '#fef3c7', color: '#92400e', border: '1px solid #fde68a', padding: '3px 8px', borderRadius: 99, display: 'inline-flex', alignItems: 'center', gap: 4 }}>
-                          🔔 {t('Alert Requested', 'অ্যালার্টের অনুরোধ')}
+                          {t('Alert Requested', 'অ্যালার্টের অনুরোধ')}
                         </span>
                       )}
                       {c.alert_enabled && (
                         <span style={{ fontSize: 11, fontWeight: 800, background: '#dc2626', color: '#fff', padding: '3px 8px', borderRadius: 99 }}>
-                          🚨 ALERT BROADCAST ON
+                          ALERT BROADCAST ON
                         </span>
                       )}
                     </div>
@@ -1469,7 +1464,7 @@ export function AdminControlCenter() {
                     {c.summary}
                   </p>
 
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10, paddingTop: 10, borderTop: '1px solid #f1f5f9' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10, paddingTop: 10, borderTop: '1px solid #f5efe0' }}>
                     <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
                       <button
                         type="button"
@@ -1478,7 +1473,7 @@ export function AdminControlCenter() {
                         className="btn-pill-light"
                         style={{ fontSize: 12, padding: '5px 12px', fontWeight: 700 }}
                       >
-                        {c.alert_enabled ? t('Turn Alert OFF', 'অ্যালার্ট বন্ধ করুন') : t('🚨 Set Alert ON', '🚨 অ্যালার্ট চালু করুন')}
+                        {c.alert_enabled ? t('Turn Alert OFF', 'অ্যালার্ট বন্ধ করুন') : t('Set Alert ON', 'অ্যালার্ট চালু করুন')}
                       </button>
 
                       <a
@@ -1576,9 +1571,9 @@ export function AdminControlCenter() {
                             fontWeight: 700,
                             padding: '2px 7px',
                             borderRadius: 4,
-                            background: '#f1f5f9',
+                            background: '#f5efe0',
                             color: '#475569',
-                            border: '1px solid #e2e8f0',
+                            border: '1px solid #e6dcc8',
                           }}
                         >
                           <Lock size={11} />
@@ -1644,7 +1639,7 @@ export function AdminControlCenter() {
                             display: 'inline-flex',
                             alignItems: 'center',
                             gap: 6,
-                            background: '#0f766e',
+                            background: '#18243e',
                             color: '#ffffff',
                             border: 'none',
                             padding: '6px 13px',
@@ -1791,7 +1786,7 @@ export function AdminControlCenter() {
               </div>
 
               {/* Category Sub-tabs: Organization, Review, Scam, Comment */}
-              <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', borderBottom: '1px solid #e2e8f0', paddingBottom: 10 }}>
+              <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', borderBottom: '1px solid #e6dcc8', paddingBottom: 10 }}>
                 <button
                   type="button"
                   onClick={() => setReportTypeFilter('all')}
@@ -1801,7 +1796,7 @@ export function AdminControlCenter() {
                     fontSize: 13,
                     fontWeight: 700,
                     cursor: 'pointer',
-                    border: reportTypeFilter === 'all' ? '1.5px solid #1e293b' : '1px solid #cbd5e1',
+                    border: reportTypeFilter === 'all' ? '1.5px solid #1e293b' : '1px solid #d8cdb7',
                     background: reportTypeFilter === 'all' ? '#1e293b' : '#fff',
                     color: reportTypeFilter === 'all' ? '#fff' : '#475569',
                     display: 'inline-flex',
@@ -1812,7 +1807,7 @@ export function AdminControlCenter() {
                 >
                   <Flag size={13} />
                   <span>{t('All Reports', 'সব রিপোর্ট')}</span>
-                  <span style={{ fontSize: 11, padding: '1px 6px', borderRadius: 999, background: reportTypeFilter === 'all' ? 'rgba(255,255,255,0.2)' : '#f1f5f9' }}>
+                  <span style={{ fontSize: 11, padding: '1px 6px', borderRadius: 999, background: reportTypeFilter === 'all' ? 'rgba(255,255,255,0.2)' : '#f5efe0' }}>
                     {reports.length}
                   </span>
                 </button>
@@ -1826,7 +1821,7 @@ export function AdminControlCenter() {
                     fontSize: 13,
                     fontWeight: 700,
                     cursor: 'pointer',
-                    border: reportTypeFilter === 'business' ? '1.5px solid #2563eb' : '1px solid #cbd5e1',
+                    border: reportTypeFilter === 'business' ? '1.5px solid #2563eb' : '1px solid #d8cdb7',
                     background: reportTypeFilter === 'business' ? '#2563eb' : '#fff',
                     color: reportTypeFilter === 'business' ? '#fff' : '#1e40af',
                     display: 'inline-flex',
@@ -1851,7 +1846,7 @@ export function AdminControlCenter() {
                     fontSize: 13,
                     fontWeight: 700,
                     cursor: 'pointer',
-                    border: reportTypeFilter === 'review' ? '1.5px solid #d97706' : '1px solid #cbd5e1',
+                    border: reportTypeFilter === 'review' ? '1.5px solid #d97706' : '1px solid #d8cdb7',
                     background: reportTypeFilter === 'review' ? '#d97706' : '#fff',
                     color: reportTypeFilter === 'review' ? '#fff' : '#92400e',
                     display: 'inline-flex',
@@ -1876,7 +1871,7 @@ export function AdminControlCenter() {
                     fontSize: 13,
                     fontWeight: 700,
                     cursor: 'pointer',
-                    border: reportTypeFilter === 'scam_case' ? '1.5px solid #dc2626' : '1px solid #cbd5e1',
+                    border: reportTypeFilter === 'scam_case' ? '1.5px solid #dc2626' : '1px solid #d8cdb7',
                     background: reportTypeFilter === 'scam_case' ? '#dc2626' : '#fff',
                     color: reportTypeFilter === 'scam_case' ? '#fff' : '#991b1b',
                     display: 'inline-flex',
@@ -1902,7 +1897,7 @@ export function AdminControlCenter() {
                       fontSize: 13,
                       fontWeight: 700,
                       cursor: 'pointer',
-                      border: reportTypeFilter === 'comment' ? '1.5px solid #7c3aed' : '1px solid #cbd5e1',
+                      border: reportTypeFilter === 'comment' ? '1.5px solid #7c3aed' : '1px solid #d8cdb7',
                       background: reportTypeFilter === 'comment' ? '#7c3aed' : '#fff',
                       color: reportTypeFilter === 'comment' ? '#fff' : '#5b21b6',
                       display: 'inline-flex',
@@ -2107,7 +2102,7 @@ export function AdminControlCenter() {
                           </div>
                         </div>
                       ) : (
-                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10, paddingTop: 10, borderTop: '1px solid #f1f5f9' }}>
+                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10, paddingTop: 10, borderTop: '1px solid #f5efe0' }}>
                           <button
                             type="button"
                             onClick={() => { setReplyReportId(rep.id); setReplyMessage(''); }}

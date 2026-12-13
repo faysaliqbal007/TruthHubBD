@@ -311,32 +311,32 @@ export function AboutPage() {
 
         <div className="info-cards-grid">
           <div className="info-card">
-            <h3>{bn ? '🔍 সার্বিক অনুসন্ধান (Omni-Search)' : '🔍 Omni-Search & Discovery'}</h3>
+            <h3>{bn ? 'সার্বিক অনুসন্ধান (Omni-Search)' : 'Omni-Search & Discovery'}</h3>
             <p>{bn ? 'নাম, বাংলা নাম, বিভাগ (ঢাকা, চট্টগ্রাম, রাজশাহী ইত্যাদি) কিংবা ক্যাটাগরি দিয়ে নিমেষেই প্রতিষ্ঠান খুঁজে বের করুন।' : 'Instantly search by organization name, Bengali name, 8 administrative divisions, or industry category.'}</p>
           </div>
 
           <div className="info-card">
-            <h3>{bn ? '⭐ নাগরিক রিভিউ ও রেটিং' : '⭐ Citizen Reviews & Ratings'}</h3>
+            <h3>{bn ? 'নাগরিক রিভিউ ও রেটিং' : 'Citizen Reviews & Ratings'}</h3>
             <p>{bn ? '১ থেকে ৫ স্টার রেটিং, সেবার মান, মূল্য ও যোগাযোগের সন্তুষ্টির সাথে বাস্তব অভিজ্ঞতার রিভিউ পড়ুন ও লিখুন।' : 'Read and submit authentic 1–5 star reviews with detailed ratings for service, value, and communication.'}</p>
           </div>
 
           <div className="info-card">
-            <h3>{bn ? '🚨 প্রকাশ্য স্ক্যাম অ্যালার্ট' : '🚨 Live Public Scam Alerts'}</h3>
+            <h3>{bn ? 'প্রকাশ্য স্ক্যাম অ্যালার্ট' : 'Live Public Scam Alerts'}</h3>
             <p>{bn ? 'প্রতারণার শিকার হলে সরাসরি কেস জমা দিন; সঙ্গে রসিদ, চালান, বা স্ক্রিনশট যুক্ত করে তাৎক্ষণিক প্রকাশ করুন।' : 'Report fraud or non-delivery incidents with transaction amounts, dates, and evidence for immediate public awareness.'}</p>
           </div>
 
           <div className="info-card">
-            <h3>{bn ? '🗺️ ইন্টারেক্টিভ ম্যাপ ও এলাকা' : '🗺️ Interactive Location Maps'}</h3>
+            <h3>{bn ? 'ইন্টারেক্টিভ ম্যাপ ও এলাকা' : 'Interactive Location Maps'}</h3>
             <p>{bn ? 'ম্যাপলিব্রে ও ওপেনস্ট্রিটম্যাপের মানচিত্রে সঠিক ভৌগোলিক অবস্থান ও দিকনির্দেশনা দেখুন।' : 'View accurate physical locations, coordinates, and navigation links via MapLibre and OpenStreetMap.'}</p>
           </div>
 
           <div className="info-card">
-            <h3>{bn ? '🏢 প্রতিষ্ঠান ক্লেইম ও ব্যবসা কেন্দ্র' : '🏢 Organization Center'}</h3>
+            <h3>{bn ? 'প্রতিষ্ঠান ক্লেইম ও ব্যবসা কেন্দ্র' : 'Organization Center'}</h3>
             <p>{bn ? 'মালিকরা তাদের প্রতিষ্ঠান ক্লেইম করে ট্রেড লাইসেন্স বা প্রমাণপত্র জমা দিতে পারেন এবং কাস্টমারদের উত্তর দিতে পারেন।' : 'Business representatives can claim existing listings, manage information, and post official responses.'}</p>
           </div>
 
           <div className="info-card">
-            <h3>{bn ? '🛡️ নিরাপদ অ্যাকাউন্ট ও নোটিফিকেশন' : '🛡️ Account Security & 2FA'}</h3>
+            <h3>{bn ? 'নিরাপদ অ্যাকাউন্ট ও নোটিফিকেশন' : 'Account Security & 2FA'}</h3>
             <p>{bn ? 'ইমেইল ভেরিফিকেশন, অপশনাল টু-ফ্যাক্টর অথেনটিকেশন (2FA) এবং রিয়েল-টাইম নোটিফিকেশন সুবিধা।' : 'Citizen accounts with email verification, optional two-factor authentication (MFA), and live alerts.'}</p>
           </div>
         </div>
@@ -542,14 +542,14 @@ export function AboutPage() {
           <h2 id="message-heading">{bn ? 'টিমের পক্ষ থেকে এক টুকরো বার্তা' : 'A Message from the Team'}</h2>
         </div>
 
-        <div className="info-callout" style={{ borderLeftColor: '#1e3a8a', background: '#f8fafc' }}>
+        <div className="info-callout" style={{ borderLeftColor: '#1e3a8a', background: '#fbf8ef' }}>
           <blockquote style={{ margin: 0, fontStyle: 'italic', fontSize: '15.5px', lineHeight: 1.7, color: '#1e293b' }}>
             {bn
               ? '“আমরা ট্রুথহাববিডি শুরু করেছিলাম কারণ আমরা বিশ্বাস করি যেকোনো প্রতিষ্ঠান বা সেবা নির্বাচনের পূর্বে সাধারণ মানুষের সঠিক ও নিরপেক্ষ তথ্য পাওয়ার অধিকার রয়েছে। আমাদের উদ্দেশ্য কারও হয়ে সিদ্ধান্ত নেওয়া নয়; বরং সবাইকে নির্ভরযোগ্য তথ্য, বাস্তব অভিজ্ঞতা ও আধুনিক টুলস দেওয়া যাতে প্রত্যেকে নিজ প্রজ্ঞায় সেরা সিদ্ধান্ত নিতে পারেন। ট্রুথহাববিডি ক্রমাগত সমৃদ্ধ হচ্ছে এবং আমরা আপনাদের সহযোগিতা নিয়ে এটিকে বাংলাদেশের প্রতিটি নাগরিকের জন্য আরও কার্যকর করে তুলতে চাই।”'
               : '“We started TruthHubBD because we believe people deserve easy access to useful, reliable information before choosing a product, service, or organization. Our goal is not to decide for people, but to provide better information, real experiences, and useful tools so they can make their own informed decisions. TruthHubBD is growing, and we look forward to improving it together with our community.”'}
           </blockquote>
-          <div style={{ marginTop: '18px', borderTop: '1px solid #e2e8f0', paddingTop: '14px' }}>
-            <p style={{ margin: 0, fontWeight: 750, color: '#0f766e', fontSize: 14 }}>
+          <div style={{ marginTop: '18px', borderTop: '1px solid #e6dcc8', paddingTop: '14px' }}>
+            <p style={{ margin: 0, fontWeight: 750, color: '#b7362a', fontSize: 14 }}>
               Ishraq Alom Khan · M.M. Faysal Iqbal · Nahid Hasan Nafi
             </p>
             <p style={{ margin: '4px 0 0', fontSize: 12.5, color: '#64748b' }}>

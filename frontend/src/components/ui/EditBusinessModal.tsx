@@ -121,7 +121,7 @@ export function EditBusinessModal({
 
         <div className="review-modal-header">
           <h2 id="edit-business-title" className="review-modal-title" style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-            <Building2 size={22} color="#0f766e" /> {t("Edit Organization Profile","প্রতিষ্ঠানের প্রোফাইল সম্পাদনা করুন")}
+            <Building2 size={22} color="#18243e" /> {t("Edit Organization Profile","প্রতিষ্ঠানের প্রোফাইল সম্পাদনা করুন")}
           </h2>
           <p className="review-modal-subtitle">
             {t("Update your organization’s details, category, contact information, and profile image.","প্রতিষ্ঠানের তথ্য, ছবি, বিভাগ ও যোগাযোগের বিবরণ বদলান।")}

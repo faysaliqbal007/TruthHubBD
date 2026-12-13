@@ -144,8 +144,8 @@ export function ClaimEvidenceModal({
             justifyContent: 'space-between',
             alignItems: 'center',
             padding: '16px 20px',
-            borderBottom: '1px solid #e2e8f0',
-            background: '#f8fafc',
+            borderBottom: '1px solid #e6dcc8',
+            background: '#fbf8ef',
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
@@ -154,8 +154,8 @@ export function ClaimEvidenceModal({
                 width: 38,
                 height: 38,
                 borderRadius: 8,
-                background: isPhoto ? '#e0f2fe' : '#ccfbf1',
-                color: isPhoto ? '#0284c7' : '#0f766e',
+                background: isPhoto ? '#e0f2fe' : '#f3ecd8',
+                color: isPhoto ? '#0284c7' : '#18243e',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -212,7 +212,7 @@ export function ClaimEvidenceModal({
                     fontWeight: 600,
                     padding: '6px 12px',
                     borderRadius: 6,
-                    border: '1px solid #cbd5e1',
+                    border: '1px solid #d8cdb7',
                     background: '#ffffff',
                     color: '#334155',
                     textDecoration: 'none',
@@ -233,8 +233,8 @@ export function ClaimEvidenceModal({
                     fontWeight: 600,
                     padding: '6px 12px',
                     borderRadius: 6,
-                    border: '1px solid #0f766e',
-                    background: '#0f766e',
+                    border: '1px solid #18243e',
+                    background: '#18243e',
                     color: '#ffffff',
                     textDecoration: 'none',
                     cursor: 'pointer',
@@ -281,7 +281,7 @@ export function ClaimEvidenceModal({
         >
           {loading && (
             <div style={{ textAlign: 'center', padding: '48px 24px', color: '#64748b' }}>
-              <Loader2 size={36} className="spin" style={{ margin: '0 auto 12px', color: '#0f766e' }} />
+              <Loader2 size={36} className="spin" style={{ margin: '0 auto 12px', color: '#18243e' }} />
               <p style={{ margin: 0, fontSize: 14, fontWeight: 600 }}>
                 {t('Securing connection and loading document…', 'নিরাপদ সংযোগ স্থাপন ও নথি লোড করা হচ্ছে…')}
               </p>
@@ -318,7 +318,7 @@ export function ClaimEvidenceModal({
                 style={{
                   width: '100%',
                   height: '72vh',
-                  border: '1px solid #e2e8f0',
+                  border: '1px solid #e6dcc8',
                   borderRadius: 8,
                   background: '#ffffff',
                 }}
@@ -346,7 +346,7 @@ export function ClaimEvidenceModal({
         <div
           style={{
             padding: '10px 20px',
-            borderTop: '1px solid #e2e8f0',
+            borderTop: '1px solid #e6dcc8',
             background: '#ffffff',
             display: 'flex',
             justifyContent: 'space-between',
@@ -357,16 +357,16 @@ export function ClaimEvidenceModal({
         >
           <span>
             {t(
-              '⚠️ This document contains confidential organization & citizen verification data.',
-              '⚠️ এই নথিতে গোপনীয় ব্যবসায়িক ও নাগরিক সত্যতা যাচাইকরণ তথ্য রয়েছে।'
+              'This document contains confidential organization & citizen verification data.',
+              'এই নথিতে গোপনীয় ব্যবসায়িক ও নাগরিক সত্যতা যাচাইকরণ তথ্য রয়েছে।'
             )}
           </span>
           <button
             type="button"
             onClick={onClose}
             style={{
-              background: '#f1f5f9',
-              border: '1px solid #cbd5e1',
+              background: '#f5efe0',
+              border: '1px solid #d8cdb7',
               padding: '4px 14px',
               borderRadius: 6,
               fontSize: 12,

@@ -177,7 +177,7 @@ export function AddBusinessModal({
 
         <div className="review-modal-header">
           <h2 id="add-business-title" className="review-modal-title" style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-            <Building2 size={22} color="#0f766e" /> {t("Add a missing organization","নতুন প্রতিষ্ঠান যোগ করুন")}
+            <Building2 size={22} color="#18243e" /> {t("Add a missing organization","নতুন প্রতিষ্ঠান যোগ করুন")}
           </h2>
           <p className="review-modal-subtitle">
             {t("Add an organization, shop, hospital, school or service to the directory. Adding a listing does not claim its ownership.","ডিরেক্টরিতে প্রতিষ্ঠান, দোকান, হাসপাতাল, স্কুল বা সেবা যোগ করুন। তালিকা যোগ করলে এর মালিকানা পাওয়া যায় না।")}

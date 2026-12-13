@@ -69,7 +69,7 @@ export function CommentItem({
       style={{
         marginTop: isNested ? "12px" : "16px",
         paddingLeft: isNested ? "18px" : "0",
-        borderLeft: isNested ? "2px solid #e2e8f0" : "none",
+        borderLeft: isNested ? "2px solid #e6dcc8" : "none",
       }}
     >
       <article
@@ -92,7 +92,7 @@ export function CommentItem({
             alignItems: "center",
             justifyContent: "center",
             flexShrink: 0,
-            background: comment.is_organization ? "#0f766e" : "#e0e7ff",
+            background: comment.is_organization ? "#18243e" : "#e0e7ff",
             color: comment.is_organization ? "#ffffff" : "#4338ca",
             fontWeight: 700,
             fontSize: "13px",
@@ -126,7 +126,7 @@ export function CommentItem({
               style={{
                 fontSize: "14px",
                 fontWeight: 700,
-                color: comment.is_organization ? "#0f766e" : "#0f172a",
+                color: comment.is_organization ? "#18243e" : "#0f172a",
                 display: "inline-flex",
                 alignItems: "center",
                 gap: "4px",
@@ -165,8 +165,8 @@ export function CommentItem({
           {/* Comment Bubble */}
           <div
             style={{
-              background: "#f8fafc",
-              border: "1px solid #e2e8f0",
+              background: "#fbf8ef",
+              border: "1px solid #e6dcc8",
               borderRadius: "8px",
               padding: "10px 14px",
               color: "#334155",
@@ -196,7 +196,7 @@ export function CommentItem({
                   background: "none",
                   border: "none",
                   padding: 0,
-                  color: "#0f766e",
+                  color: "#18243e",
                   fontWeight: 600,
                   cursor: "pointer",
                   display: "inline-flex",
