@@ -15,7 +15,7 @@ use Illuminate\Support\Facades\Route;
 */
 
 // Named login route for Laravel internal redirects and unauthenticated redirects
-Route::get('/login', fn () => response()->file(public_path('app/index.html')))->name('login');
+Route::get('/login', fn () => response()->file(public_path('app/index.html'), ['Cache-Control' => 'no-cache, private']))->name('login');
 
 // Email verification link from inbox (Signed URL, no auth session required)
 Route::get('/email/verify/{id}/{hash}', [VerificationController::class, 'verify'])
@@ -63,5 +63,5 @@ Route::get('/storage/scam-media/{filename}', function ($filename) {
 });
 
 // Serve the built React app (client/ -> public/app) for every non-API path.
-Route::get('/{any?}', fn () => response()->file(public_path('app/index.html')))
+Route::get('/{any?}', fn () => response()->file(public_path('app/index.html'), ['Cache-Control' => 'no-cache, private']))
     ->where('any', '(?!api/|up$).*');

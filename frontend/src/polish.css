@@ -207,3 +207,13 @@ button[aria-label="Clear"], button[aria-label="মুছুন"] { min-height: 0
 .modal-close-btn { width: 44px !important; min-width: 44px !important; height: 44px !important; padding: 0 !important; display: grid !important; place-items: center; border-radius: 10px !important; }
 .bottom-tab-item { line-height: 1.35 !important; }
 .tab-write-mark { height: 28px; margin-bottom: 2px; }
+
+/* Phone tab bar: the open page gets a soft pill behind its icon, and only that tab is red */
+.bottom-tab-item, .bottom-tab-item.active { background: transparent !important; border: 0 !important; box-shadow: none !important; }
+.bottom-tab-item::before, .bottom-tab-item::after { content: none !important; }
+.bottom-tab-item.tab-report:not(.active) { color: var(--muted-text) !important; }
+.bottom-tab-item { gap: 4px; padding: 8px 4px 10px !important; min-height: 64px; justify-content: flex-start !important; }
+.bottom-tab-item > svg { box-sizing: content-box; padding: 4px 14px; border-radius: 14px; }
+.bottom-tab-item.active > svg { background: var(--accent-wash); }
+.tab-write-mark { width: 48px; height: 28px; margin: 0; border-radius: 14px; }
+@media (max-width: 640px) { .community-footer .community-footer-base { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } .community-footer .community-footer-brand { grid-column: 1 / -1; } }
