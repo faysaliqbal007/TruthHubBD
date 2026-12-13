@@ -126,7 +126,8 @@ class CommunityOverviewController extends Controller
             }
         }
 
-        $maxAlerts = max(1, max(array_column($divStats, 'alerts')));
+        // The card is titled "by scam money", so money sets the order and the bar length. Report counts only break ties.
+        $maxMoney = max(1, max(array_column($divStats, 'bdt')));
 
         $divisionList = [];
         foreach ($divStats as $key => $d) {
@@ -143,12 +144,11 @@ class CommunityOverviewController extends Controller
                 'bdt' => $bdt,
                 'money_crore' => round($bdt / 10000000, 4),
                 'money_formatted' => $formattedMoney,
-                'bar_percentage' => round(($d['alerts'] / $maxAlerts) * 100),
+                'bar_percentage' => round(($bdt / $maxMoney) * 100),
             ];
         }
 
-        // Sort by alert count descending
-        usort($divisionList, fn ($a, $b) => $b['alerts'] <=> $a['alerts']);
+        usort($divisionList, fn ($a, $b) => [$b['bdt'], $b['alerts']] <=> [$a['bdt'], $a['alerts']]);
 
         // Return ONLY top 4 divisions for the UI card
         $top4Divisions = array_slice($divisionList, 0, 4);

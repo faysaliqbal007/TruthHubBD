@@ -33,6 +33,18 @@ class CommunityOverviewAndMediaTest extends TestCase
         }
     }
 
+    public function test_national_tally_orders_divisions_by_money_not_report_count(): void
+    {
+        $user = User::factory()->create();
+        $dhaka = $this->entity('many-small', 'Dhaka Division');
+        $this->caseFor($dhaka, $user, 'SMALL-1', ['amount' => 100]);
+        $this->caseFor($dhaka, $user, 'SMALL-2', ['amount' => 100]);
+        $this->caseFor($this->entity('one-large', 'Barishal'), $user, 'LARGE-1', ['amount' => 1000]);
+        $divisions = $this->getJson('/api/scam-national-tally')->assertOk()->json('data.divisions');
+        $this->assertSame(['barishal', 'dhaka'], array_slice(array_column($divisions, 'key'), 0, 2));
+        $this->assertEquals([100, 20], array_slice(array_column($divisions, 'bar_percentage'), 0, 2));
+    }
+
     public function test_national_tally_excludes_private_demo_and_old_cases(): void
     {
         $business = $this->entity('tally-shop', 'Dhaka Division');
