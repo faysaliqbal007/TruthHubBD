@@ -23,11 +23,13 @@ class AuthenticatedSessionController extends Controller
 
         // Block restricted accounts from logging in
         if ($request->user()->is_restricted) {
+            // Read the reason before logging out: user() is null afterwards.
+            $reason = $request->user()->restricted_reason ?: 'Your account has been restricted by an administrator.';
             Auth::guard('web')->logout();
             $request->session()->invalidate();
             $request->session()->regenerateToken();
 
-            $reason = $request->user()->restricted_reason ?: 'Your account has been restricted by an administrator.';
+
             return response()->json([
                 'message' => $reason,
                 'errors'  => [

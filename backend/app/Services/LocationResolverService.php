@@ -34,7 +34,7 @@ class LocationResolverService
             ->where('min_lng', '<=', $longitude)
             ->where('max_lng', '>=', $longitude)
             ->whereRaw('ST_Contains(boundary, ST_SRID(ST_GeomFromText(?), 4326))', [$pointWkt])
-            ->first();
+            ->get();
 
         // 3. Reverse Geocode with Caching & Rate Limiting (Nominatim OSM)
         $osmData = $this->reverseGeocode($latitude, $longitude);
@@ -55,33 +55,15 @@ class LocationResolverService
             $postcode = $addr['postcode'] ?? null;
             $displayName = $osmData['display_name'] ?? null;
 
-            // Map OSM state to Division
-            $state = $addr['state'] ?? '';
-            $divisionId = $this->matchDivision($state);
-
-            // Map OSM county / city / district to District
-            $county = $addr['county'] ?? $addr['city'] ?? $addr['state_district'] ?? '';
-            $districtId = $this->matchDistrict($county, $divisionId);
-
-            // Map OSM upazila / subdistrict
-            $subdistrict = $addr['subdistrict'] ?? $addr['borough'] ?? $area ?? '';
-            $upazilaId = $this->matchUpazila($subdistrict, $districtId);
+            [$divisionId, $districtId, $upazilaId] = $this->administrativeCodes($addr);
         }
 
-        // Fallback to spatial boundary division if OSM didn't supply it
-        if (!$divisionId && $divisions) {
-            $divisionId = $divisions->code;
+        // Fall back to the stored boundary when OSM didn't supply a division. These are
+        // approximate rectangles that overlap, so use one only when it is the sole match.
+        if (!$divisionId && $divisions->count() === 1) {
+            $divisionId = $divisions->first()->code;
         }
-
-        // If district not found but division known, find nearest or first district in division
-        if (!$districtId && $divisionId) {
-            $firstDist = AdminBoundary::where('admin_level', 2)
-                ->whereHas('parent', fn ($q) => $q->where('code', $divisionId))
-                ->first();
-            if ($firstDist) {
-                $districtId = $firstDist->code;
-            }
-        }
+        // An unknown district stays unknown: the person picks it instead of getting a wrong guess.
 
         return [
             'success' => true,
@@ -174,6 +156,28 @@ class LocationResolverService
         return null;
     }
 
+    /**
+     * Nominatim uses different keys for cities and rural areas: in Dhaka "county" is the
+     * metropolitan area and the real district is in "state_district". Try each in turn.
+     *
+     * @return array{0: ?string, 1: ?string, 2: ?string} division, district, upazila/thana codes
+     */
+    protected function administrativeCodes(array $addr): array
+    {
+        $division = $this->matchDivision($addr['state'] ?? '');
+        $district = null;
+        foreach (['state_district', 'county', 'city'] as $key) {
+            if ($district = $this->matchDistrict($addr[$key] ?? '', $division)) break;
+        }
+        $upazila = null;
+        // Upazila names repeat across districts, so never guess one without its district.
+        foreach ($district ? ['subdistrict', 'county', 'borough', 'city_district', 'suburb', 'neighbourhood', 'residential', 'town'] : [] as $key) {
+            if ($upazila = $this->matchUpazila($addr[$key] ?? '', $district)) break;
+        }
+
+        return [$division, $district, $upazila];
+    }
+
     protected function matchDivision(string $name): ?string
     {
         $clean = mb_strtolower(trim($name));
@@ -199,6 +203,7 @@ class LocationResolverService
         $clean = mb_strtolower(trim($name));
         $clean = str_replace(['district', 'জেলা', 'zila'], '', $clean);
         $clean = trim($clean);
+        if (!$clean) return null;
 
         $query = AdminBoundary::where('admin_level', 2);
         if ($divisionId) {
@@ -230,7 +235,7 @@ class LocationResolverService
 
         $all = $query->get();
         foreach ($all as $u) {
-            if (mb_strtolower($u->name_en) === $clean || mb_strtolower($u->name_bn) === $clean || str_contains($clean, mb_strtolower($u->name_en))) {
+            if (mb_strtolower($u->name_en) === $clean || mb_strtolower($u->name_bn) === $clean || str_contains($clean, mb_strtolower($u->name_en)) || str_starts_with($clean, $u->name_bn.' ')) {
                 return $u->code;
             }
         }
@@ -348,13 +353,7 @@ class LocationResolverService
             if ($lat === 0.0 || $lng === 0.0) continue;
 
             $addr = $nr['address'] ?? [];
-            $state = $addr['state'] ?? '';
-            $county = $addr['county'] ?? $addr['city'] ?? $addr['state_district'] ?? '';
-            $subdistrict = $addr['subdistrict'] ?? $addr['borough'] ?? $addr['suburb'] ?? '';
-
-            $divCode = $this->matchDivision($state);
-            $distCode = $this->matchDistrict($county, $divCode);
-            $upzCode = $this->matchUpazila($subdistrict, $distCode);
+            [$divCode, $distCode, $upzCode] = $this->administrativeCodes($addr);
 
             $road = $addr['road'] ?? $addr['street'] ?? $addr['pedestrian'] ?? null;
             $area = $addr['suburb'] ?? $addr['neighbourhood'] ?? $addr['residential'] ?? null;

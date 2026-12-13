@@ -11,6 +11,10 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
+        if (! app()->environment(['local', 'testing'])) {
+            throw new \RuntimeException('DatabaseSeeder creates an admin with a known password and may only run locally. Use php artisan admin:create on a server.');
+        }
+
         // Seed default Admin user
         \App\Models\User::updateOrCreate(
             ['email' => 'truthhubbd64@gmail.com'],

@@ -44,12 +44,12 @@ Route::get('/health', function () {
 // Public business discovery & review API endpoints
 Route::get('/directory-data', function () {
     return response()->streamDownload(function(){echo '{"license":"ODbL-1.0","attribution":"© OpenStreetMap contributors","license_url":"https://www.openstreetmap.org/copyright","data":[';$first=true;foreach(\App\Models\Business::where('source_ref','like','osm:%')->select('name','bengali_name','location','category','website','source_ref','source_url','source_fetched_at','latitude','longitude')->cursor() as $b){if(!$first)echo ',';echo $b->toJson();$first=false;}echo ']}';},'truthhubbd-osm-directory.json',['Content-Type'=>'application/json']);
-})->middleware('throttle:5,1');
+})->middleware('throttle:5,1,directory');
 Route::get('/businesses', [BusinessController::class, 'index']);
 Route::get('/community-overview', \App\Http\Controllers\CommunityOverviewController::class);
 Route::get('/scam-national-tally', [\App\Http\Controllers\CommunityOverviewController::class, 'scamNationalTally']);
-Route::post('/location/resolve', [\App\Http\Controllers\LocationResolverController::class, 'resolve']);
-Route::get('/location/search', [\App\Http\Controllers\LocationResolverController::class, 'search']);
+Route::post('/location/resolve', [\App\Http\Controllers\LocationResolverController::class, 'resolve'])->middleware('throttle:30,1,location');
+Route::get('/location/search', [\App\Http\Controllers\LocationResolverController::class, 'search'])->middleware('throttle:30,1,location');
 Route::get('/businesses/{slug}', [BusinessController::class, 'show']);
 Route::get('/businesses/{slug}/scam-cases', [ScamCaseController::class, 'businessCases']);
 Route::get('/businesses/{business}/profile-image', [\App\Http\Controllers\BusinessProfileImageController::class, 'show']);
@@ -60,28 +60,28 @@ Route::get('/reviews/{review}/image', [CommunityController::class, 'image']);
 Route::get('/reviews/{review}/attachments/{index}', [CommunityController::class, 'attachment'])->whereNumber('index');
 Route::get('/sponsored', [OperationsController::class, 'sponsored']);
 Route::get('/sponsored/showcase', [OperationsController::class, 'sponsoredShowcase']);
-Route::post('/sponsored/{id}/events', [OperationsController::class, 'campaignEvent'])->middleware('throttle:20,1');
+Route::post('/sponsored/{id}/events', [OperationsController::class, 'campaignEvent'])->middleware('throttle:20,1,ad-events');
 Route::get('/scam-cases', [ScamCaseController::class, 'index']);
 Route::get('/scam-cases/{caseCode}', [ScamCaseController::class, 'show']);
 Route::get('/advertisements', [\App\Http\Controllers\AdvertisementController::class, 'index']);
 Route::get('/advertisement-ticker', [\App\Http\Controllers\AdvertisementController::class, 'ticker']);
 
-Route::get('/search/omni', [\App\Http\Controllers\OmniSearchController::class, 'search'])->middleware('throttle:60,1');
+Route::get('/search/omni', [\App\Http\Controllers\OmniSearchController::class, 'search'])->middleware('throttle:60,1,search');
 
 // Verification endpoints
-Route::post('/email/verify-code', [\App\Http\Controllers\Auth\VerificationController::class, 'verifyCode'])->middleware('throttle:10,1');
-Route::post('/email/verification-notification', [\App\Http\Controllers\Auth\VerificationController::class, 'resend'])->middleware('throttle:6,1');
+Route::post('/email/verify-code', [\App\Http\Controllers\Auth\VerificationController::class, 'verifyCode'])->middleware('throttle:10,1,verify-code');
+Route::post('/email/verification-notification', [\App\Http\Controllers\Auth\VerificationController::class, 'resend'])->middleware('throttle:6,1,verify-resend');
 
 // Password reset endpoints
-Route::post('/forgot-password', [\App\Http\Controllers\Auth\PasswordResetLinkController::class, 'store'])->middleware('throttle:6,1');
-Route::post('/reset-password', [\App\Http\Controllers\Auth\NewPasswordController::class, 'store'])->middleware('throttle:6,1');
+Route::post('/forgot-password', [\App\Http\Controllers\Auth\PasswordResetLinkController::class, 'store'])->middleware('throttle:6,1,forgot-password');
+Route::post('/reset-password', [\App\Http\Controllers\Auth\NewPasswordController::class, 'store'])->middleware('throttle:6,1,reset-password');
 
 // Protected routes requiring Sanctum authentication
 Route::middleware([
     'auth:sanctum',
     'verified',
     \App\Http\Middleware\EnsureAccountNotRestricted::class,
-    'throttle:60,1',
+    'throttle:180,1,account',
     \App\Http\Middleware\RequireStaffMfa::class,
     \App\Http\Middleware\ScanUploads::class
 ])->group(function () {

@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Models\User;
+use App\Support\CodeGuesses;
 use Illuminate\Auth\Events\Verified;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
@@ -44,6 +45,7 @@ class VerificationController extends Controller
         $submittedCode = trim((string) $request->code);
 
         if (empty($user->verification_code) || ! hash_equals((string) $user->verification_code, $submittedCode)) {
+            CodeGuesses::wrong($user);
             return response()->json([
                 'message' => 'The verification code is incorrect. Please check your inbox and enter the 6-digit code.',
             ], 422);
@@ -54,6 +56,8 @@ class VerificationController extends Controller
                 'message' => 'This verification code has expired (15-min limit). Please request a new code.',
             ], 422);
         }
+
+        CodeGuesses::reset($user);
 
         // Successfully verified
         $user->markEmailAsVerified();

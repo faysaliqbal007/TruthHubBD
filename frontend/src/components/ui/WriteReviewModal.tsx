@@ -498,6 +498,7 @@ export function WriteReviewModal({
             </div>
 
           <MultiFilePicker files={selectedFiles} onChange={setSelectedFiles} maxMB={5} maxFiles={20} disabled={isSubmitting} label={t("Supporting photos & documents (optional)","সহায়ক ছবি ও প্রমাণাদি (ঐচ্ছিক)")}/>
+          <p className="muted-copy">{t("Files you add here can be seen by everyone. Cover ID numbers, card numbers and faces first.", "এখানে যোগ করা ফাইল সবাই দেখতে পারে। আগে আইডি নম্বর, কার্ড নম্বর ও মুখ ঢেকে দিন।")}</p>
           <PublicVideoField value={videoUrls} onChange={setVideoUrls} consent={videoConsent} onConsent={setVideoConsent} privateIntake={false} disabled={isSubmitting}/>
 
           {/* Experience Date & Conflict */}

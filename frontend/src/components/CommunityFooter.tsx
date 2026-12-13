@@ -72,7 +72,7 @@ export function CommunityFooter({lang,onReview}:{lang:'en'|'bn';onReview:()=>voi
      </div>
      <small>
        <ShieldCheck size={16} aria-hidden="true"/>
-       {bn?'মূল প্রমাণ ব্যক্তিগত থাকে। এটি জরুরি সেবা নয়।':'Original evidence stays private. This is not an emergency service.'}
+       {bn?'রিভিউ ও রিপোর্টে যোগ করা ছবি সবাই দেখতে পারে। এটি জরুরি সেবা নয়।':'Photos added to reviews and reports are public. This is not an emergency service.'}
      </small>
    </div>
   </section>

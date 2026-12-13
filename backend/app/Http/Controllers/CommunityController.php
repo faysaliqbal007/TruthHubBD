@@ -139,6 +139,7 @@ class CommunityController extends Controller
 
     public function image(Review $review)
     {
+        abort_unless($review->status === 'published', 404);
         $rawPath = $review->image_path;
         if (!$rawPath && !empty($review->evidence_paths)) {
             $rawPath = $review->evidence_paths[0]['path'] ?? null;
@@ -160,6 +161,7 @@ class CommunityController extends Controller
 
     public function attachment(Review $review, int $index)
     {
+        abort_unless($review->status === 'published', 404);
         $evidence = $review->evidence_paths ?? [];
         if (!isset($evidence[$index]['path'])) abort(404);
         $rawPath = $evidence[$index]['path'];

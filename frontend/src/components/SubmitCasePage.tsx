@@ -323,6 +323,7 @@ export function SubmitCasePage() {
                 </label>
 
                 <MultiFilePicker files={files} onChange={setFiles} maxFiles={20} disabled={busy} label={t("Supporting evidence (optional)", "সহায়ক প্রমাণ (ঐচ্ছিক)")} />
+                <p className="muted-copy">{t("Files you add here can be seen by everyone. Cover ID numbers, card numbers and faces first.", "এখানে যোগ করা ফাইল সবাই দেখতে পারে। আগে আইডি নম্বর, কার্ড নম্বর ও মুখ ঢেকে দিন।")}</p>
                 <PublicVideoField value={videoUrls} onChange={setVideoUrls} consent={videoConsent} onConsent={setVideoConsent} privateIntake disabled={busy} />
 
                 <div style={{

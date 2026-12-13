@@ -50,5 +50,10 @@ class ReviewImageExposureTest extends TestCase
         $imgRes = $this->get('/api/reviews/' . $reviewId . '/image');
         $imgRes->assertOk();
         $this->assertStringStartsWith('image/', $imgRes->headers->get('Content-Type'));
+
+        // Hiding a review must hide its files too
+        \App\Models\Review::whereKey($reviewId)->update(['status' => 'removed']);
+        $this->get('/api/reviews/' . $reviewId . '/image')->assertNotFound();
+        $this->get('/api/reviews/' . $reviewId . '/attachments/0')->assertNotFound();
     }
 }

@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Models\User;
+use App\Support\CodeGuesses;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
@@ -60,7 +61,7 @@ class NewPasswordController extends Controller
         if (! $isCodeValid) {
             $record = DB::table('password_reset_tokens')->where('email', $user->email)->first();
             if ($record) {
-                $tokenMatches = Hash::check($submittedCode, $record->token) || hash_equals((string) $record->token, $submittedCode);
+                $tokenMatches = Hash::check($submittedCode, $record->token);
                 $isFresh = Carbon::parse($record->created_at)->addMinutes(15)->isFuture();
                 if ($tokenMatches && $isFresh) {
                     $isCodeValid = true;
@@ -69,10 +70,13 @@ class NewPasswordController extends Controller
         }
 
         if (! $isCodeValid) {
+            CodeGuesses::wrong($user);
             throw ValidationException::withMessages([
                 'code' => ['The verification code is incorrect or expired. Please check your inbox and try again.'],
             ]);
         }
+
+        CodeGuesses::reset($user);
 
         // Successfully reset password
         $user->forceFill([

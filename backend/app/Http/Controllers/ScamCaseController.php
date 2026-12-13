@@ -169,7 +169,7 @@ class ScamCaseController extends Controller
                 $publicMedia = [];
                 foreach ($request->file('evidence', []) as $index => $file) {
                     $mime = $file->getMimeType();
-                    $ext = strtolower($file->getClientOriginalExtension());
+                    $ext = $file->extension(); // from the file content, not the client's file name
                     $filename = 'scam-' . $case->id . '-' . ($index + 1) . '-' . Str::random(8) . '.' . $ext;
                     $storedPath = $file->storeAs('scam-media', $filename, 'public');
                     if (!$storedPath) throw new \RuntimeException('Evidence could not be stored.');
