@@ -7,6 +7,7 @@ import {useAuth} from '../../features/auth/AuthContext';
 import {ReviewReactions} from './ReviewReactions';
 import { bookmarkService } from "../../services/bookmarkService";
 import { PublicMediaGallery } from "./PublicMediaGallery";
+import { needsSampleLabel } from "../../lib/publicMedia";
 import { ReportContentLink } from "./ReportContentLink";
 import { PublicVideoLinks } from "../PublicVideoLinks";
 import "../content-report.css";
@@ -65,7 +66,7 @@ export function ReviewCard({ review }: { review: Review }) {
           </span>
           <div className="content-review-author-text">
             <strong>{review.author}</strong>
-            {review.is_demo && <span className="content-review-verification">{t('Example review','উদাহরণ রিভিউ')}</span>}
+            {needsSampleLabel(review) && <span className="content-review-verification">{t('Example review','উদাহরণ রিভিউ')}</span>}
             <span className="content-review-date">{date ? <>{review.experienceDate ? t('Experience','অভিজ্ঞতার তারিখ') : t('Posted','প্রকাশিত')}: <time dateTime={date.toISOString()}>{formatDate(date,lang)}</time></> : t('Date not provided','তারিখ দেওয়া নেই')}</span>
           </div>
         </div>

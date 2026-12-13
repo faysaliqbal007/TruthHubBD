@@ -157,7 +157,7 @@ class AdvertisementController extends Controller
         }
         if (($data['image_source'] ?? null) === 'creative_image') {
             $path = $data['creative_image_path'] ?? '';
-            $validPredefined = in_array($path, Advertisement::CREATIVE_IMAGES, true);
+            $validPredefined = in_array($path, Advertisement::CREATIVE_IMAGES, true) || preg_match('~\A/demo-media/sample-[a-z]+\.svg\z~', $path) === 1;
             $validUploaded = str_starts_with($path, '/uploads/advertisements/');
             if (!$validPredefined && !$validUploaded) {
                 throw ValidationException::withMessages(['creative_image_path' => 'Select a valid supplied creative image or uploaded image file.']);

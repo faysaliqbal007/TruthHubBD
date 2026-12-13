@@ -147,12 +147,13 @@ export function adImageUrl(ad: Advertisement): {url: string; photo: boolean} {
   if (creative) {
     if (creative.startsWith('/uploads/advertisements/')) return {url: base + creative, photo: true};
     if (creative.startsWith('http://') || creative.startsWith('https://')) return {url: creative, photo: true};
-    if (creative.startsWith('/advertisement-media/reference-')) return {url: creative, photo: false};
+    if (creative.startsWith('/advertisement-media/reference-') || /^\/demo-media\/sample-[a-z]+\.svg$/.test(creative)) return {url: creative, photo: false};
   }
   if (ad.image?.kind === 'creative') {
     if (/^\/advertisement-media\/reference-(education|healthcare|recruitment)\.jpg$/.test(ad.image.url)) {
       return {url: ad.image.url, photo: false};
     }
+    if (/^\/demo-media\/sample-[a-z]+\.svg$/.test(ad.image.url)) return {url: ad.image.url, photo: false};
     if (/^\/uploads\/advertisements\/[a-zA-Z0-9_\.-]+$/.test(ad.image.url)) {
       return {url: base + ad.image.url, photo: true};
     }

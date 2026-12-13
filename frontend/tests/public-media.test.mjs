@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {AI_DEMO_ILLUSTRATION,isAiDemoIllustration,visiblePublicMedia} from '../src/lib/publicMedia.ts';
+import {AI_DEMO_ILLUSTRATION,isAiDemoIllustration,needsSampleLabel,visiblePublicMedia} from '../src/lib/publicMedia.ts';
 
 process.env.NEXT_PUBLIC_API_URL = 'http://localhost:8001';
 
@@ -23,4 +23,12 @@ test('private storage, trackers, traversal, active content and arbitrary demo fi
 test('gallery respects server media limit and refuses missing alt text or unknown kinds',()=>{
  assert.equal(visiblePublicMedia(Array.from({length:25},(_,n)=>image(`/public-media/photo-${n}.png`))).length,20);
  assert.deepEqual(visiblePublicMedia([{...image('/public-media/photo.png'),alt:''},image('/public-media/photo.png','video')]),[]);
+});
+test('sample content loses its text label only when a stamped picture is shown',()=>{
+ const stamped={url:'/demo-media/sample-box.svg'};
+ assert.equal(needsSampleLabel({is_demo:true,public_media:[stamped]}),false);
+ assert.equal(needsSampleLabel({is_demo:true,image:'/demo-media/sample-shapla.svg'}),false);
+ assert.equal(needsSampleLabel({is_demo:true,public_media:[{url:'/demo-media/ex-box.svg'}]}),true);
+ assert.equal(needsSampleLabel({is_demo:true}),true);
+ assert.equal(needsSampleLabel({is_demo:false}),false);
 });

@@ -1,4 +1,5 @@
 "use client";
+import {needsSampleLabel} from '../../lib/publicMedia';
 import {Link} from 'react-router-dom';
 import {MapPin,ShieldCheck,Star} from 'lucide-react';
 import {CategoryIcon} from './CategoryIcon';
@@ -20,7 +21,7 @@ export function BusinessCard({business}:{business:Business}){
   <div className="org-card-body">
    <h3>{name}</h3>
    {secondaryName&&secondaryName!==name&&<p className="org-card-second" lang={bn?'en':'bn'}>{secondaryName}</p>}
-   <p className="org-card-meta"><span>{translateCategory(business.category,lang)}</span>{business.is_demo&&<span className="community-demo-label">{t('Example','উদাহরণ')}</span>}{business.verified&&!business.is_demo&&<span className="org-card-verified"><ShieldCheck size={14} aria-hidden="true"/>{t('Verified','যাচাইকৃত')}</span>}</p>
+   <p className="org-card-meta"><span>{translateCategory(business.category,lang)}</span>{needsSampleLabel(business)&&<span className="community-demo-label">{t('Example','উদাহরণ')}</span>}{business.verified&&!business.is_demo&&<span className="org-card-verified"><ShieldCheck size={14} aria-hidden="true"/>{t('Verified','যাচাইকৃত')}</span>}</p>
    <p className="org-card-place"><MapPin size={15} aria-hidden="true"/>{place||t('Area not recorded yet','এলাকা এখনও যোগ হয়নি')}</p>
   </div>
   <div className="org-card-rating">{business.reviewCount>0?<><Star size={16} fill="currentColor" aria-hidden="true"/><strong>{formatNumber(business.rating,lang,{minimumFractionDigits:1,maximumFractionDigits:1})}</strong><span>{formatNumber(business.reviewCount,lang)} {bn?'টি রিভিউ':business.reviewCount===1?'review':'reviews'}</span></>:<span>{t('No reviews yet. Be the first.','এখনও রিভিউ নেই। প্রথমটি আপনিই লিখুন।')}</span>}</div>

@@ -20,7 +20,7 @@ final class PublicMedia
             $kind = $item['kind'] ?? null;
             if (!is_string($url) || !is_string($alt) || !trim($alt) || mb_strlen($alt) > 300) continue;
             if ($kind === 'illustration') {
-                if (!$isDemo || (!in_array($url, self::DEMO_IMAGES, true) && !preg_match('~\A/demo-media/ex-[a-z]+\.svg\z~', $url))) continue;
+                if (!$isDemo || (!in_array($url, self::DEMO_IMAGES, true) && !preg_match('~\A/demo-media/(?:ex|sample)-[a-z]+\.svg\z~', $url))) continue;
             } elseif ($kind === 'photo') {
                 if (($item['consent_confirmed'] ?? false) !== true || ($item['redacted'] ?? false) !== true) continue;
                 // No private storage, traversal, remote tracking URLs, query strings, or active SVGs.

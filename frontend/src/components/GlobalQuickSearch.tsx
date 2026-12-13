@@ -1,4 +1,5 @@
 "use client";
+import { isStampedSample } from '../lib/publicMedia';
 import React, { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
@@ -547,9 +548,9 @@ export function GlobalQuickSearch({
                       className="quick-search-item-icon"
                       aria-hidden="true"
                       style={{
-                        width: 36,
-                        height: 36,
-                        minWidth: 36,
+                        width: isStampedSample(item.image) ? 72 : 36,
+                        height: isStampedSample(item.image) ? 56 : 36,
+                        minWidth: isStampedSample(item.image) ? 72 : 36,
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
@@ -568,7 +569,7 @@ export function GlobalQuickSearch({
                         border: '1px solid rgba(0,0,0,0.06)',
                       }}
                     >
-                      {item.kind === 'business' ? (
+                      {item.kind === 'business' || isStampedSample(item.image) ? (
                         item.image ? (
                           <img
                             src={item.image}

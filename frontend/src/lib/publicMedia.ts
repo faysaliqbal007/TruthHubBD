@@ -22,9 +22,19 @@ export function visiblePublicMedia(media:PublicGalleryItem[]):PublicGalleryItem[
   if(!item||typeof item.url!=='string'||typeof item.alt!=='string'||!item.alt.trim()||item.alt.length>300)return false;
   const path=publicPath(item.url);
   if(!path)return false;
-  if(item.kind==='illustration')return demoImages.has(path)||/^\/demo-media\/ex-[a-z]+\.svg$/.test(path);
+  if(item.kind==='illustration')return demoImages.has(path)||/^\/demo-media\/(?:ex|sample)-[a-z]+\.svg$/.test(path);
   return (item.kind==='photo'||!item.kind)&&/^\/(?:public-media|storage\/scam-media)\/[a-z0-9][a-z0-9_.-]*\.(?:jpg|jpeg|png|webp)$/i.test(path);
  });
+}
+
+/** Pictures stamped "SAMPLE, NOT REAL" with a cross, drawn into the file itself. */
+export function isStampedSample(url?:string|null):boolean {
+ return typeof url==='string'&&/^\/demo-media\/sample-[a-z]+\.svg$/.test(publicPath(url)??'');
+}
+
+/** Sample content without a stamped picture must still say "Example" in text. */
+export function needsSampleLabel(item:{is_demo?:boolean;image?:string|null;public_media?:{url:string}[]|null}):boolean {
+ return item.is_demo===true&&!isStampedSample(item.image)&&!(item.public_media??[]).some(media=>isStampedSample(media.url));
 }
 
 export function isAiDemoIllustration(item:PublicGalleryItem):boolean {

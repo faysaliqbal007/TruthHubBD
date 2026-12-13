@@ -11,6 +11,7 @@ import { GoogleMap } from './GoogleMap';
 import { ReviewEditor } from './ReviewEditor';
 import { ThreadedComments } from './ui/ThreadedComments';
 import { PublicMediaGallery } from './ui/PublicMediaGallery';
+import { needsSampleLabel } from '../lib/publicMedia';
 import { ReportContentLink } from './ui/ReportContentLink';
 import './content-report.css';
 import {useI18n} from '../i18n/LanguageContext';
@@ -231,7 +232,7 @@ export function ReviewDetailPage() {
         <article className="editorial-dossier-card content-review-dossier">
           <header className="content-review-detail-header">
             <div className="content-review-heading-copy">
-              <div className="content-review-records"><span>{t("Review","রিভিউ")} #{formatNumber(review.id,lang,{useGrouping:false})}</span><span>{t("Rating:","রেটিং:")} {formatNumber(Number(review.rating),lang,{minimumFractionDigits:1,maximumFractionDigits:1})} / {formatNumber(5,lang)}</span>{review.is_demo && <span>{t("Example review","উদাহরণ রিভিউ")}</span>}</div>
+              <div className="content-review-records"><span>{t("Review","রিভিউ")} #{formatNumber(review.id,lang,{useGrouping:false})}</span><span>{t("Rating:","রেটিং:")} {formatNumber(Number(review.rating),lang,{minimumFractionDigits:1,maximumFractionDigits:1})} / {formatNumber(5,lang)}</span>{needsSampleLabel(review) && <span>{t("Example review","উদাহরণ রিভিউ")}</span>}</div>
               {originalTextLabel(review,lang,['title','body'])&&<small className="content-review-date">{originalTextLabel(review,lang,['title','body'])}</small>}
               <h1>{publicText(review,'title',lang)}</h1>
               <p style={{ display: 'inline-flex', alignItems: 'center', gap: 6, flexWrap: 'wrap', margin: '4px 0 0' }}>
@@ -300,7 +301,7 @@ export function ReviewDetailPage() {
                 review.author.slice(0, 2).toUpperCase()
               )}
             </span>
-            <div className="content-review-author-text"><strong>{review.author}</strong><span className="content-review-date">{review.is_demo ? t("Fictional example","কাল্পনিক উদাহরণ") : t("Community reviewer","কমিউনিটির রিভিউদাতা")}</span></div>
+            <div className="content-review-author-text"><strong>{review.author}</strong><span className="content-review-date">{needsSampleLabel(review) ? t("Fictional example","কাল্পনিক উদাহরণ") : t("Community reviewer","কমিউনিটির রিভিউদাতা")}</span></div>
           </div>
           {(review.public_media?.length ?? 0) > 0 && <PublicMediaGallery media={review.public_media!} lang={lang} label={t("Public review photos","রিভিউয়ের প্রকাশ্য ছবি")} />}
           {review.images && review.images.length > 0 ? (

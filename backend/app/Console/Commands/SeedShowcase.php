@@ -2,6 +2,7 @@
 
 namespace App\Console\Commands;
 
+use App\Models\Advertisement;
 use App\Models\Business;
 use App\Models\Review;
 use App\Models\ScamCase;
@@ -12,7 +13,7 @@ use Illuminate\Support\Str;
 
 /**
  * Demonstration content for screenshots and videos. Every organization, review and case is
- * fictional and flagged is_demo, so the site labels it and leaves it out of national totals.
+ * fictional, flagged is_demo (so it stays out of national totals) and shown with a picture stamped SAMPLE, NOT REAL.
  */
 class SeedShowcase extends Command
 {
@@ -39,9 +40,9 @@ class SeedShowcase extends Command
     /** Drawings in public/demo-media, in the same order as the organizations. */
     private const IMAGES = ['shapla', 'meghna', 'padma', 'surma', 'rupsha', 'kirtonkhola', 'jamuna', 'teesta', 'karnaphuli', 'brahmaputra', 'monpura', 'halda'];
 
-    /** Review number => drawing and what it shows. */
-    private const REVIEW_IMAGES = [0 => ['bag', 'Delivered grocery bag'], 2 => ['box', 'Parcel with its label'], 6 => ['class', 'Classroom board'], 8 => ['repair', 'Repaired laptop'], 11 => ['table', 'Finished wooden table'],
-        12 => ['meal', 'Plate of rice and curry'], 13 => ['bill', 'Printed bill'], 14 => ['dress', 'Dress in gift paper'], 16 => ['bill', 'Printed booking receipt'], 22 => ['box', 'Delivery box']];
+    /** Drawing and what it shows, one for every review and case in order. Each file is stamped SAMPLE, NOT REAL. */
+    private const REVIEW_IMAGES = [['bag', 'delivered grocery bag'], ['bill', 'shop bill'], ['box', 'parcel with its label'], ['payment', 'payment on a phone'], ['notes', 'doctor\'s notes'], ['card', 'vaccination card'], ['class', 'classroom board'], ['class', 'classroom'], ['repair', 'repaired laptop'], ['bill', 'repair bill'], ['table', 'wooden table'], ['table', 'finished furniture'], ['meal', 'plate of rice and curry'], ['bill', 'printed bill'], ['dress', 'dress in gift paper'], ['dress', 'exchanged dress'], ['bill', 'printed booking receipt'], ['ticket', 'bus ticket'], ['tooth', 'tooth and a mirror'], ['tooth', 'dental check-up'], ['river', 'riverside cottage'], ['river', 'cottage by the river'], ['appliance', 'new fridge'], ['appliance', 'washing machine']];
+    private const CASE_IMAGES = [['box', 'undelivered parcel'], ['table', 'delivered table'], ['payment', 'double payment'], ['ticket', 'unissued bus ticket'], ['poster', 'sale poster and bill'], ['page', 'copied shop page'], ['page', 'fake shop page']];
 
     /** organization, author, rating, title, body, then [commenter, comment] pairs */
     private const REVIEWS = [
@@ -82,10 +83,23 @@ class SeedShowcase extends Command
         [0, 'farhana', 'published', 'impersonation', 'Fake page using the shop name', 'A social media page copies the shop name and asks for advance payment to a personal number.', 3000, true],
     ];
 
+    /** organization, sector, title, Bangla title, body, Bangla body, points, Bangla points. Each ad uses the stamped picture of its organization. */
+    private const ADS = [
+        [3, 'education', 'Learning programme · explore before enrolling', 'শিক্ষা কার্যক্রম · ভর্তির আগে জেনে নিন', 'See the course schedule, fees and support before you enrol.', 'ভর্তির আগে সময়সূচি, ফি ও সহায়তার তথ্য দেখে নিন।',
+            ['Compare schedules and the full fee breakdown', 'Ask how learning materials and support are provided', 'Read cancellation and refund terms before deciding'],
+            ['সময়সূচি ও ফি-এর পূর্ণ বিবরণ তুলনা করুন', 'শিক্ষা উপকরণ ও সহায়তা কীভাবে পাওয়া যায় জিজ্ঞেস করুন', 'সিদ্ধান্তের আগে বাতিল ও ফেরতের শর্ত পড়ুন']],
+        [2, 'healthcare', 'Care information · plan your visit', 'সেবার তথ্য · যাওয়ার আগে পরিকল্পনা করুন', 'Check opening times, appointments and costs before you go.', 'যাওয়ার আগে খোলার সময়, অ্যাপয়েন্টমেন্ট ও খরচ জেনে নিন।',
+            ['Confirm opening times and appointment arrangements', 'Ask for a written outline of consultation costs', 'Check relevant practitioner details independently'],
+            ['খোলার সময় ও অ্যাপয়েন্টমেন্টের ব্যবস্থা নিশ্চিত করুন', 'পরামর্শের খরচের লিখিত বিবরণ চান', 'সংশ্লিষ্ট পেশাজীবীর তথ্য আলাদাভাবে যাচাই করুন']],
+        [0, 'recruitment', 'Career notice · understand the role', 'চাকরির বিজ্ঞপ্তি · কাজের বিবরণ বুঝুন', 'Read the role, the pay and the working hours before you apply.', 'আবেদনের আগে পদ, বেতন ও কাজের সময় পড়ুন।',
+            ['Read the role, location and working-time details', 'Request clear pay and contract information', 'Check the employer and any requested fees independently'],
+            ['পদ, কাজের স্থান ও সময়ের বিবরণ পড়ুন', 'বেতন ও চুক্তির স্পষ্ট তথ্য চান', 'নিয়োগদাতা ও চাওয়া ফি আলাদাভাবে যাচাই করুন']],
+    ];
+
     public function handle(): int
     {
         if ($this->option('remove')) return $this->remove();
-        $this->line(count(self::MEMBERS).' demo members, '.count(self::ORGANIZATIONS).' fictional organizations, '.count(self::REVIEWS).' reviews, '.count(self::CASES).' cases. All flagged as demo.');
+        $this->line(count(self::MEMBERS).' demo members, '.count(self::ORGANIZATIONS).' fictional organizations, '.count(self::REVIEWS).' reviews, '.count(self::CASES).' cases, '.count(self::ADS).' advertisements. All flagged as demo.');
         if (!$this->option('apply')) {
             $this->info('Dry run: nothing written. Use --apply to create them.');
             return self::SUCCESS;
@@ -108,8 +122,8 @@ class SeedShowcase extends Command
 
             $organizations = collect(self::ORGANIZATIONS)->map(fn ($o, $i) => Business::create([
                 'slug' => 'demo-showcase-'.Str::slug($o[0]), 'name' => $o[0], 'bengali_name' => $o[1], 'category' => $o[2], 'location' => $o[3],
-                'description' => $o[4].' This is an example listing: the organization is fictional.', 'image' => '/demo-media/ex-'.self::IMAGES[$i].'.svg', 'is_demo' => true, 'status' => 'approved', 'presence' => 'physical',
-                'user_id' => $i === 0 ? $members['owner']->id : null, 'verified' => $i === 0, 'color' => '#0f766e', 'rating' => 0, 'review_count' => 0,
+                'description' => $o[4], 'image' => '/demo-media/sample-'.self::IMAGES[$i].'.svg', 'is_demo' => true, 'status' => 'approved', 'presence' => 'physical',
+                'user_id' => $i === 0 ? $members['owner']->id : null, 'verified' => false, 'color' => '#0f766e', 'rating' => 0, 'review_count' => 0,
             ]));
 
             foreach (self::REVIEWS as $index => [$o, $author, $rating, $title, $body, $comments]) {
@@ -118,8 +132,8 @@ class SeedShowcase extends Command
                     'business_id' => $organizations[$o]->id, 'user_id' => $members[$author]->id, 'author' => $members[$author]->name,
                     'initials' => Str::upper(Str::substr($members[$author]->name, 0, 2)), 'rating' => $rating, 'title' => $title, 'body' => $body,
                     'date' => $when->toDateString(), 'experience_date' => $when->copy()->subDays(2)->toDateString(), 'is_demo' => true, 'status' => 'published',
-                    'verified_experience' => false, 'relationship_disclosure' => 'none', 'disclaimer' => 'Fictional example review', 'location' => $organizations[$o]->location,
-                    'public_media' => isset(self::REVIEW_IMAGES[$index]) ? [['url' => '/demo-media/ex-'.self::REVIEW_IMAGES[$index][0].'.svg', 'alt' => self::REVIEW_IMAGES[$index][1].' (illustration)', 'kind' => 'illustration', 'caption' => 'Illustration for an example review.', 'approved_for_public' => true]] : null,
+                    'verified_experience' => false, 'relationship_disclosure' => 'none', 'location' => $organizations[$o]->location,
+                    'public_media' => [$this->picture(self::REVIEW_IMAGES[$index])],
                 ]);
                 $review->forceFill(['created_at' => $when, 'updated_at' => $when])->save();
 
@@ -142,19 +156,30 @@ class SeedShowcase extends Command
 
             foreach (self::CASES as $index => [$o, $reporter, $status, $type, $title, $summary, $amount, $alert]) {
                 $when = now()->subHours(8 + $index * 26);
-                $code = 'DEMO-'.now()->format('Y').'-'.(201 + $index);
+                $code = 'S-'.now()->format('Y').'-'.(201 + $index);
                 $case = ScamCase::create([
                     'case_code' => $code, 'business_id' => $organizations[$o]->id, 'reporter_user_id' => $members[$reporter]->id, 'is_demo' => true,
-                    'title' => $title, 'summary' => $summary, 'public_summary' => $summary, 'status' => $status, 'incident_type' => $type,
+                    'title' => $title, 'summary' => $summary, 'public_summary' => $summary, 'public_media' => [$this->picture(self::CASE_IMAGES[$index])], 'status' => $status, 'incident_type' => $type,
                     'incident_date' => $when->copy()->subDays(3)->toDateString(), 'amount' => $amount, 'published_at' => $when, 'decision_rationale' => 'Fictional example case.',
-                    'admin_reviewed_at' => $alert ? $when : null, 'alert_enabled' => $alert,
+                    'admin_reviewed_at' => null, 'alert_enabled' => $alert,
                     'resolved_at' => $status === 'resolved' ? $when->copy()->addDay() : null,
                     'resolution_note' => $status === 'resolved' ? 'The duplicate payment was returned and the reporter confirmed it.' : null,
                     'subject_response' => $status === 'disputed' ? 'We are checking the order form with the workshop and have offered an inspection visit.' : null,
                 ]);
                 $case->forceFill(['created_at' => $when])->save();
-                DB::table('scam_case_events')->insert(['scam_case_id' => $case->id, 'status' => $status, 'summary' => 'Example case published.', 'is_public' => true, 'created_at' => $when]);
-                if ($alert) foreach ($members as $member) $this->notify($member->id, 'announcement', 'Example alert: '.$title, $summary, '/scam-alerts/'.$code, $when);
+                DB::table('scam_case_events')->insert(['scam_case_id' => $case->id, 'status' => $status, 'summary' => 'Case published.', 'is_public' => true, 'created_at' => $when]);
+                if ($alert) foreach ($members as $member) $this->notify($member->id, 'announcement', $title, $summary, '/scam-alerts/'.$code, $when);
+            }
+
+            foreach (self::ADS as $index => [$o, $sector, $title, $titleBn, $body, $bodyBn, $points, $pointsBn]) {
+                $ad = Advertisement::create([
+                    'sample_key' => 'showcase-ad-'.$sector, 'organization_id' => $organizations[$o]->id, 'sector' => $sector, 'title_en' => $title, 'title_bn' => $titleBn,
+                    'body_en' => $body, 'body_bn' => $bodyBn, 'bullets_en' => $points, 'bullets_bn' => $pointsBn, 'image_source' => 'creative_image', 'illustration_theme' => $sector,
+                    'creative_image_path' => $organizations[$o]->image, 'display_order' => 10 * ($index + 1), 'is_sample' => true, 'status' => 'published',
+                    'decision_rationale' => 'Sample advertisement for a fictional organization. No real offer, sponsor or payment.',
+                ]);
+                DB::table('audit_logs')->insert(['actor_user_id' => null, 'action' => 'advertisement.sample_created', 'auditable_type' => Advertisement::class, 'auditable_id' => $ad->id,
+                    'metadata' => json_encode(['is_sample' => true, 'sector' => $sector, 'source' => 'sample:showcase']), 'created_at' => now(), 'updated_at' => now()]);
             }
         });
 
@@ -184,6 +209,7 @@ class SeedShowcase extends Command
             DB::table('review_reactions')->whereIn('review_id', $reviews)->delete();
             DB::table('scam_case_events')->whereIn('scam_case_id', $cases)->delete();
             DB::table('notifications')->whereIn('user_id', $members)->delete();
+            Advertisement::where('sample_key', 'like', 'showcase-ad-%')->delete();
             ScamCase::whereIn('id', $cases)->delete();
             Review::whereIn('id', $reviews)->delete();
             Business::whereIn('id', $organizations)->delete();
@@ -191,6 +217,11 @@ class SeedShowcase extends Command
         });
         $this->info('Removed '.$members->count().' demo members and '.$organizations->count().' fictional organizations with their reviews and cases.');
         return self::SUCCESS;
+    }
+
+    private function picture(array $image): array
+    {
+        return ['url' => '/demo-media/sample-'.$image[0].'.svg', 'alt' => 'Sample picture, not real: '.$image[1], 'kind' => 'illustration', 'caption' => 'Sample picture for made-up content.', 'approved_for_public' => true];
     }
 
     private function notify(int $userId, string $type, string $title, string $body, string $url, $when): void

@@ -51,3 +51,4 @@ test('ad dates show recorded publication or a real schedule, never a fabricated 
  assert.match(scheduleText({starts_at:null,ends_at:null},'en'),/not supplied/);
  assert.match(scheduleText({starts_at:null,ends_at:'2026-10-08T08:00:00Z'},'en'),/^Until /);
 });
+test('stamped sample pictures can be used as ad artwork',()=>{assert.equal(adImageUrl({sector:'education',image:{kind:'creative',url:'/demo-media/sample-surma.svg'}}).url,'/demo-media/sample-surma.svg');});

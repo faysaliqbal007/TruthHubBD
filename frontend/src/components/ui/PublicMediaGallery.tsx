@@ -3,7 +3,7 @@ import {useEffect, useId, useRef, useState} from 'react';
 import {ChevronLeft, ChevronRight, Expand, ImageOff, Images, X} from 'lucide-react';
 import '../civic-community.css';
 import {formatNumber} from '../../i18n/dictionary';
-import {isAiDemoIllustration,visiblePublicMedia} from '../../lib/publicMedia';
+import {isAiDemoIllustration,isStampedSample,visiblePublicMedia} from '../../lib/publicMedia';
 
 export type PublicMediaItem = {url: string; alt: string; kind?: string; caption?: string};
 export type PublicMediaGalleryProps = {media?: PublicMediaItem[]; lang?: 'en' | 'bn'; label?: string; className?: string};
@@ -64,7 +64,7 @@ export function PublicMediaGallery({media = [], lang = 'en', label, className = 
       </span>
       <span className="public-media-open"><Images size={14} aria-hidden="true"/><span>{items.length === 1 ? (bn ? 'ছবি দেখুন' : 'View image') : `${formatNumber(items.length, lang)} ${bn ? 'টি ছবি' : 'images'}`}</span><Expand size={14} aria-hidden="true"/></span>
     </button>
-    {items.some(isIllustration) && <small className="public-media-caption">{items.some(isAiDemoIllustration)?aiIllustrationLabel:illustrationLabel}</small>}
+    {items.some(item => isIllustration(item) && !isStampedSample(item.url)) && <small className="public-media-caption">{items.some(isAiDemoIllustration)?aiIllustrationLabel:illustrationLabel}</small>}
     <dialog ref={dialog} className="public-media-dialog" aria-labelledby={titleId} aria-describedby={countId} onCancel={event => {event.preventDefault(); close();}} onClose={() => setIndex(-1)} onClick={event => {if (event.target === event.currentTarget) close();}} onKeyDown={event => {
       if (items.length > 1 && event.key === 'ArrowRight') { event.preventDefault(); move(1); }
       if (items.length > 1 && event.key === 'ArrowLeft') { event.preventDefault(); move(-1); }

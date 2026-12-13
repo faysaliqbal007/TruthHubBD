@@ -23,6 +23,25 @@ class ShowcaseAndDirectoryFileTest extends TestCase
         $this->getJson('/api/scam-cases')->assertOk()->assertJsonPath('data.data.0.is_demo', true);
     }
 
+    public function test_every_sample_is_shown_with_a_stamped_picture(): void
+    {
+        $this->artisan('sample:showcase --apply')->assertSuccessful();
+        $pictures = Business::pluck('image')->concat(Review::all()->concat(ScamCase::all())->map(fn ($item) => $item->public_media[0]['url'] ?? null));
+        $this->assertCount(43, $pictures);
+        foreach ($pictures as $picture) {
+            $this->assertMatchesRegularExpression('~\A/demo-media/sample-[a-z]+\.svg\z~', (string) $picture);
+            $this->assertStringContainsString('NOT REAL', (string) file_get_contents(base_path('../frontend/public'.$picture)));
+        }
+        $this->assertSame(0, Business::where('verified', true)->count());
+        $ads = $this->getJson('/api/advertisements')->assertOk()->assertJsonCount(3, 'data')->json('data');
+        foreach ($ads as $ad) {
+            $this->assertStringStartsWith('/demo-media/sample-', $ad['image']['url']);
+            $this->assertStringStartsWith('/business/demo-showcase-', $ad['organization']['url']);
+        }
+        $this->artisan('sample:showcase --remove')->assertSuccessful();
+        $this->assertSame(0, Business::count() + Review::count() + ScamCase::count() + \App\Models\Advertisement::count());
+    }
+
     public function test_showcase_needs_an_explicit_setting_in_production(): void
     {
         $this->app['env'] = 'production';

@@ -90,6 +90,7 @@ import { EntitySuggestions } from '../src/components/EntitySuggestions';
 import {CivicHome} from '../src/components/CivicHome';
 import {GoogleIcon} from '../src/components/ui/GoogleIcon';
 import {PublicMediaGallery} from '../src/components/ui/PublicMediaGallery';
+import {needsSampleLabel} from '../src/lib/publicMedia';
 import {ReportContentLink} from '../src/components/ui/ReportContentLink';
 import {ReviewReactions} from '../src/components/ui/ReviewReactions';
 import {ShareCard} from '../src/components/ShareCard';
@@ -1139,7 +1140,7 @@ function BusinessDetailPage({
             <div className="biz-hero-title-row">
               <h1 className="biz-hero-name font-display">{lang === 'bn' && business.bengaliName ? business.bengaliName : business.name}</h1>
               {business.bengaliName && <span className="font-display font-bold text-lg" style={{ color: "#475569" }}>({lang === 'bn' ? business.name : business.bengaliName})</span>}
-              {business.is_demo ? <span className="community-demo-label">{lang==='bn'?'উদাহরণ':'Example'}</span> : business.verified ? (
+              {needsSampleLabel(business) ? <span className="community-demo-label">{lang==='bn'?'উদাহরণ':'Example'}</span> : business.verified ? (
                 <>
                   <span className="stamp stamp-verified" style={{ display: 'inline-flex', alignItems: 'center', gap: 4, background: '#ecfdf5', color: '#047857', border: '1px solid #10b981', borderRadius: 999, padding: '2px 8px', fontSize: 11.5, fontWeight: 700 }}>
                     <ShieldCheck size={13} color="#059669" />
@@ -1633,7 +1634,7 @@ function CaseDossierModal({
           <div>
             <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap", marginBottom: 6 }}>
               <span style={{ fontSize: 11, fontWeight: 800, background: "#F5EEDB", border: "1px solid #D8CDB7", padding: "2px 8px", borderRadius: "9999px", color: "var(--ink)" }}>
-                {item.case_code} {item.is_demo && <span className="community-demo-label">{lang==='bn'?'উদাহরণ':'Example'}</span>}
+                {item.case_code} {needsSampleLabel(item) && <span className="community-demo-label">{lang==='bn'?'উদাহরণ':'Example'}</span>}
               </span>
               <ScamStatus status={item.status} />
               {item.incident_type && (
@@ -1925,7 +1926,7 @@ function CaseTrackingCard({
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 10, borderBottom: "1px solid var(--rule, #E2D7C2)", paddingBottom: 12 }}>
         <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
           <span style={{ fontSize: 11, fontWeight: 800, background: "#F5EEDB", border: "1px solid #D8CDB7", padding: "3px 9px", borderRadius: "9999px", color: "var(--ink)" }}>
-            {item.case_code} {item.is_demo && <span className="community-demo-label">{lang==='bn'?'উদাহরণ':'Example'}</span>}
+            {item.case_code} {needsSampleLabel(item) && <span className="community-demo-label">{lang==='bn'?'উদাহরণ':'Example'}</span>}
           </span>
           <ScamStatus status={item.status} />
           {item.incident_type && (
@@ -2383,7 +2384,7 @@ function ScamAlertsIndexPage({
                 <header className="compact-case-meta">
                   <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
                     <span className="compact-case-code">{item.caseCode}</span>
-                    {item.is_demo&&<span className="community-demo-label">{lang==='bn'?'উদাহরণ':'Example'}</span>}
+                    {needsSampleLabel(item)&&<span className="community-demo-label">{lang==='bn'?'উদাহরণ':'Example'}</span>}
                     <ScamStatus status={item.status}/>
                   </div>
                   <time className="public-alert-date" dateTime={item.date}>{formatDate(item.date,lang)}</time>
@@ -2708,7 +2709,7 @@ function ScamDetailPage({ openSoon }: { openSoon: (s: string) => void }) {
                   {alert.alertEnabled ? (lang === 'bn' ? 'জরুরি পাবলিক সতর্কতা নোটিশ' : 'PUBLIC ALERT NOTICE') : (lang === 'bn' ? 'পাবলিক সতর্কতা' : 'PUBLIC ALERT NOTICE')}
                 </span>
                 <span style={{ background: '#F5EEDB', border: '1px solid #D8CDB7', borderRadius: '9999px', fontSize: 10, fontWeight: 700, padding: '2px 8px', color: 'var(--ink)' }}>{alert.caseCode}</span>
-                {alert.is_demo&&<span className="community-demo-label">{lang==='bn'?'উদাহরণ':'Example'}</span>}
+                {needsSampleLabel(alert)&&<span className="community-demo-label">{lang==='bn'?'উদাহরণ':'Example'}</span>}
                 <ScamStatus status={alert.status} />
                 {isAdminVerified && (
                   <span style={{ background: '#ECFDF5', color: '#065F46', border: '1px solid #A7F3D0', fontSize: 10, fontWeight: 700, borderRadius: '9999px', padding: '2px 8px', display: 'inline-flex', alignItems: 'center', gap: 4 }}>

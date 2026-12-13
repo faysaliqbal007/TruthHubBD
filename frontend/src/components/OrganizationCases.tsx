@@ -1,4 +1,6 @@
 "use client";
+import { PublicMediaGallery } from './ui/PublicMediaGallery';
+import { needsSampleLabel } from '../lib/publicMedia';
 import { Link } from 'react-router-dom';
 import { AlertTriangle, ArrowRight, Plus } from 'lucide-react';
 import { useBusinessCases } from '../services/cases';
@@ -57,7 +59,7 @@ export function OrganizationCases({ slug, businessId }: { slug: string; business
             <article className="organization-case-item" key={item.id}>
               <div>
                 <span>
-                  {item.is_demo
+                  {needsSampleLabel(item)
                     ? t('Example', 'উদাহরণ')
                     : t('Public report', 'প্রকাশ্য রিপোর্ট')}
                 </span>
@@ -68,6 +70,7 @@ export function OrganizationCases({ slug, businessId }: { slug: string; business
                 <ArrowRight size={17} aria-hidden="true" />
               </Link>
               <p>{publicText(item, 'summary', lang)}</p>
+              {item.public_media?.length ? <PublicMediaGallery media={item.public_media} lang={lang} label={publicText(item, 'title', lang)} /> : null}
               <small>
                 {item.caseCode} · {formatDate(item.date, lang)}
               </small>

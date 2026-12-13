@@ -130,6 +130,7 @@ class OmniSearchController extends Controller
                     'review_comments.review_id',
                     'users.name as author_name',
                     'businesses.name as business_name',
+                    'businesses.image as business_image',
                     'businesses.user_id as business_user_id',
                     'review_comments.user_id'
                 )
@@ -146,6 +147,7 @@ class OmniSearchController extends Controller
                     'title' => "Comment by {$displayName} on {$cm->business_name}",
                     'subtitle' => $preview,
                     'url' => '/reviews/' . $cm->review_id . '#discussion',
+                    'image' => $cm->business_image,
                 ];
             }
         }
