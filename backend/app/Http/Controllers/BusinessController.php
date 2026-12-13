@@ -277,22 +277,7 @@ class BusinessController extends Controller
 
             $file = $request->file('profile_image') ?? $request->file('file') ?? $request->file('image');
             if ($file) {
-                $dir = public_path('uploads' . DIRECTORY_SEPARATOR . 'businesses');
-                if (!is_dir($dir)) {
-                    @mkdir($dir, 0777, true);
-                }
-                @chmod($dir, 0777);
-
-                $ext = strtolower($file->getClientOriginalExtension() ?: 'jpg');
-                $fileName = time() . '_' . Str::random(12) . '.' . $ext;
-                $targetPath = $dir . DIRECTORY_SEPARATOR . $fileName;
-
-                if (@copy($file->getRealPath(), $targetPath) || @file_put_contents($targetPath, file_get_contents($file->getRealPath()))) {
-                    @chmod($targetPath, 0666);
-                    $business->image = '/uploads/businesses/' . $fileName;
-                } else {
-                    $business->image = '/api/businesses/' . $business->id . '/profile-image';
-                }
+                $business->image = \App\Support\PublicUpload::image($file, 'businesses', 'profile_image');
             }
             $business->save();
         }
@@ -379,21 +364,8 @@ class BusinessController extends Controller
             \DB::transaction(function () use ($request, $business, &$validated, &$storedImagePath, &$profileImage) {
                 if ($request->hasFile('file') || $request->hasFile('profile_image') || $request->hasFile('image')) {
                     $file = $request->file('file') ?? $request->file('profile_image') ?? $request->file('image');
-                    $dir = public_path('uploads' . DIRECTORY_SEPARATOR . 'businesses');
-                    if (!is_dir($dir)) {
-                        @mkdir($dir, 0777, true);
-                    }
-                    @chmod($dir, 0777);
-
-                    $ext = strtolower($file->getClientOriginalExtension() ?: 'jpg');
-                    $fileName = time() . '_' . Str::random(12) . '.' . $ext;
-                    $targetPath = $dir . DIRECTORY_SEPARATOR . $fileName;
-
-                    if (@copy($file->getRealPath(), $targetPath) || @file_put_contents($targetPath, file_get_contents($file->getRealPath()))) {
-                        @chmod($targetPath, 0666);
-                        $validated['image'] = '/uploads/businesses/' . $fileName;
-                        $business->image = '/uploads/businesses/' . $fileName;
-                    }
+                    $validated['image'] = \App\Support\PublicUpload::image($file, 'businesses', 'profile_image');
+                    $business->image = $validated['image'];
                 }
 
                 $profileImage = \App\Support\OrganizationProfileImage::quarantine($request, $business, $storedImagePath);

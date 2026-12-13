@@ -119,8 +119,9 @@ export function MapLocationPicker({
         if (res.division_id) {
           onChange({
             divisionId: res.division_id,
-            districtId: res.district_id || valid.districtId,
-            upazilaId: res.upazila_id || valid.upazilaId,
+            // Keep an earlier choice only while it still belongs to the detected area.
+            districtId: res.district_id || (res.division_id === valid.divisionId ? valid.districtId : ''),
+            upazilaId: res.upazila_id || (res.district_id === valid.districtId ? valid.upazilaId : ''),
           });
         }
         onCoordinatesChange?.({
@@ -137,7 +138,7 @@ export function MapLocationPicker({
     } finally {
       setResolving(false);
     }
-  }, [onChange, onCoordinatesChange, onAddressSelect, valid.districtId, valid.upazilaId]);
+  }, [onChange, onCoordinatesChange, onAddressSelect, valid.divisionId, valid.districtId, valid.upazilaId]);
 
   // Initialize MapLibre
   useEffect(() => {

@@ -3,7 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Models\Business;
+use App\Support\PublicUpload;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 
 /**
  * AdminController
@@ -639,123 +641,38 @@ class AdminController extends Controller
             'reason'           => 'nullable|string|max:2000',
         ]);
 
-        if ($request->hasFile('file') || $request->hasFile('image')) {
-            $file = $request->file('file') ?? $request->file('image');
-            $dir = public_path('uploads' . DIRECTORY_SEPARATOR . 'businesses');
-            if (!is_dir($dir)) {
-                @mkdir($dir, 0777, true);
-            }
-            @chmod($dir, 0777);
-
-            $ext = strtolower($file->getClientOriginalExtension() ?: 'jpg');
-            $fileName = time() . '_' . \Illuminate\Support\Str::random(12) . '.' . $ext;
-            $targetPath = $dir . DIRECTORY_SEPARATOR . $fileName;
-
-            $saved = false;
+        $uploaded = $request->file('file') ?? $request->file('image');
+        $content = null;
+        if ($uploaded) {
+            $content = file_get_contents($uploaded->getRealPath());
+        } elseif (str_starts_with($data['image'] ?? '', 'data:')) {
+            // A pasted data URL skips the upload middleware, so scan it here like any other file.
+            $content = base64_decode(Str::after($data['image'], 'base64,'), true) ?: '';
+            PublicUpload::extension($content);
+            $temporary = tempnam(sys_get_temp_dir(), 'thb');
             try {
-                $file->move($dir, $fileName);
-                $saved = true;
-            } catch (\Throwable $e) {
-                $saved = false;
+                file_put_contents($temporary, $content);
+                app(\App\Services\MalwareScanner::class)->scan($temporary);
+            } finally {
+                @unlink($temporary);
             }
-
-            if (!$saved) {
-                $realPath = $file->getRealPath();
-                if ($realPath && file_exists($realPath)) {
-                    if (!@copy($realPath, $targetPath)) {
-                        @file_put_contents($targetPath, file_get_contents($realPath));
-                    }
-                }
-            }
-
-            if (file_exists($targetPath)) {
-                @chmod($targetPath, 0666);
-                $data['image'] = '/uploads/businesses/' . $fileName;
-
-                // Also maintain business_profile_images record for backwards compatibility and tests
-                try {
-                    $content = file_get_contents($targetPath);
-                    $storageFilename = \Illuminate\Support\Str::uuid() . '.' . $ext;
-                    \Illuminate\Support\Facades\Storage::disk('public')->put('organization-profile-images/' . $storageFilename, $content);
-                    $storedPath = 'organization-profile-images/' . $storageFilename;
-                    \Illuminate\Support\Facades\Storage::disk('private')->put($storedPath, $content);
-
-                    $mimeType = match($ext) {
-                        'jpg', 'jpeg' => 'image/jpeg',
-                        'png' => 'image/png',
-                        'webp' => 'image/webp',
-                        'gif' => 'image/gif',
-                        'svg' => 'image/svg+xml',
-                        'avif' => 'image/avif',
-                        default => 'image/jpeg',
-                    };
-                    \App\Models\BusinessProfileImage::where('business_id', $id)->where('status', 'approved')->update(['status' => 'superseded']);
-                    \App\Models\BusinessProfileImage::create([
-                        'business_id' => $id,
-                        'uploaded_by_user_id' => $request->user()->id,
-                        'storage_path' => $storedPath,
-                        'mime_type' => $mimeType,
-                        'bytes' => strlen($content),
-                        'sha256' => hash('sha256', $content),
-                        'publication_consent' => true,
-                        'status' => 'approved',
-                    ]);
-                } catch (\Throwable $ignored) {}
-            }
-        } elseif (!empty($data['image']) && preg_match('/^data:image\/([a-zA-Z0-9+.-]+);base64,(.+)$/', $data['image'], $matches)) {
-            $rawMime = strtolower($matches[1]);
-            $ext = match($rawMime) {
-                'jpeg', 'jpg' => 'jpg',
-                'png' => 'png',
-                'webp' => 'webp',
-                'gif' => 'gif',
-                'svg+xml', 'svg' => 'svg',
-                'avif' => 'avif',
-                default => 'jpg',
-            };
-            $mimeType = match($ext) {
-                'jpg' => 'image/jpeg',
-                'png' => 'image/png',
-                'webp' => 'image/webp',
-                'gif' => 'image/gif',
-                'svg' => 'image/svg+xml',
-                'avif' => 'image/avif',
-                default => 'image/jpeg',
-            };
-            $decoded = base64_decode($matches[2]);
-            if ($decoded !== false) {
-                $dir = public_path('uploads' . DIRECTORY_SEPARATOR . 'businesses');
-                if (!is_dir($dir)) {
-                    @mkdir($dir, 0777, true);
-                }
-                @chmod($dir, 0777);
-
-                $fileName = time() . '_' . \Illuminate\Support\Str::random(12) . '.' . $ext;
-                $targetPath = $dir . DIRECTORY_SEPARATOR . $fileName;
-                @file_put_contents($targetPath, $decoded);
-                @chmod($targetPath, 0666);
-                $data['image'] = '/uploads/businesses/' . $fileName;
-
-                // Also maintain business_profile_images record for backwards compatibility and tests
-                try {
-                    $storageFilename = \Illuminate\Support\Str::uuid() . '.' . $ext;
-                    \Illuminate\Support\Facades\Storage::disk('public')->put('organization-profile-images/' . $storageFilename, $decoded);
-                    $storedPath = 'organization-profile-images/' . $storageFilename;
-                    \Illuminate\Support\Facades\Storage::disk('private')->put($storedPath, $decoded);
-
-                    \App\Models\BusinessProfileImage::where('business_id', $id)->where('status', 'approved')->update(['status' => 'superseded']);
-                    \App\Models\BusinessProfileImage::create([
-                        'business_id' => $id,
-                        'uploaded_by_user_id' => $request->user()->id,
-                        'storage_path' => $storedPath,
-                        'mime_type' => $mimeType,
-                        'bytes' => strlen($decoded),
-                        'sha256' => hash('sha256', $decoded),
-                        'publication_consent' => true,
-                        'status' => 'approved',
-                    ]);
-                } catch (\Throwable $ignored) {}
-            }
+        }
+        if ($content !== null) {
+            $extension = PublicUpload::extension($content);
+            $data['image'] = PublicUpload::contents($content, 'businesses');
+            $storedPath = 'organization-profile-images/' . Str::uuid() . '.' . $extension;
+            \Illuminate\Support\Facades\Storage::disk('private')->put($storedPath, $content);
+            \App\Models\BusinessProfileImage::where('business_id', $id)->where('status', 'approved')->update(['status' => 'superseded']);
+            \App\Models\BusinessProfileImage::create([
+                'business_id' => $id,
+                'uploaded_by_user_id' => $request->user()->id,
+                'storage_path' => $storedPath,
+                'mime_type' => getimagesizefromstring($content)['mime'],
+                'bytes' => strlen($content),
+                'sha256' => hash('sha256', $content),
+                'publication_consent' => true,
+                'status' => 'approved',
+            ]);
         }
 
         \DB::transaction(function () use ($request, $id, $data) {

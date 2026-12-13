@@ -393,8 +393,8 @@ export function TrustSafetyPage() {
 
           <div className="info-card">
             <div className="info-card-icon"><Shield size={20} /></div>
-            <h3>{bn ? 'নিরাপদ প্রাইভেট স্টোরেজ' : 'Encrypted Server Storage'}</h3>
-            <p>{bn ? 'আপনার আপলোডকৃত নথিপত্র আমাদের সুরক্ষিত প্রাইভেট স্টোরেজে সংরক্ষিত থাকে এবং ক্ষতিকর সফটওয়্যার স্ক্যান করা হয়।' : 'Evidence files are quarantined in private disk storage and scanned by malware protection before handling.'}</p>
+            <h3>{bn ? 'আপলোডের আগে স্ক্যান' : 'Scanned before it is accepted'}</h3>
+            <p>{bn ? 'প্রতিটি ফাইল গ্রহণের আগে ক্ষতিকর সফটওয়্যারের জন্য স্ক্যান করা হয়। রিভিউ ও রিপোর্টে যোগ করা ছবি সবাই দেখতে পারে।' : 'Every file is scanned for malware before it is accepted. Photos added to reviews and reports are shown publicly.'}</p>
           </div>
         </div>
       </section>

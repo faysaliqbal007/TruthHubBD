@@ -44,6 +44,10 @@ class GoogleAuthController extends Controller
                 return redirect($frontend . '/login?oauth=account_conflict');
             }
 
+            if ($user?->is_restricted) {
+                return redirect($frontend . '/login?oauth=restricted');
+            }
+
             if (! $user) {
                 $user = User::create([
                     'name' => $google->getName() ?: 'TruthHubBD Member',
@@ -54,6 +58,11 @@ class GoogleAuthController extends Controller
                     'google_id' => $google->getId(),
                 ]);
             } else {
+                // Someone else may have registered this address without ever proving they own it.
+                // Google just proved ownership, so a password set before that must stop working.
+                if (! $user->email_verified_at) {
+                    $user->forceFill(['password' => null, 'verification_code' => null]);
+                }
                 $user->forceFill([
                     'google_id' => $google->getId(),
                     'avatar_url' => $user->avatar_url ?: $google->getAvatar(),

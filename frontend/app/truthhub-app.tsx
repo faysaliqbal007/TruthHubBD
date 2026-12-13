@@ -1630,7 +1630,7 @@ function CaseDossierModal({
           <div>
             <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap", marginBottom: 6 }}>
               <span style={{ fontSize: 11, fontWeight: 800, background: "#F5EEDB", border: "1px solid #D8CDB7", padding: "2px 8px", borderRadius: "9999px", color: "var(--ink)" }}>
-                {item.case_code}
+                {item.case_code} {item.is_demo && <span className="community-demo-label">{lang==='bn'?'ডেমো':'Demo'}</span>}
               </span>
               <ScamStatus status={item.status} />
               {item.incident_type && (
@@ -1922,7 +1922,7 @@ function CaseTrackingCard({
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 10, borderBottom: "1px solid var(--rule, #E2D7C2)", paddingBottom: 12 }}>
         <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
           <span style={{ fontSize: 11, fontWeight: 800, background: "#F5EEDB", border: "1px solid #D8CDB7", padding: "3px 9px", borderRadius: "9999px", color: "var(--ink)" }}>
-            {item.case_code}
+            {item.case_code} {item.is_demo && <span className="community-demo-label">{lang==='bn'?'ডেমো':'Demo'}</span>}
           </span>
           <ScamStatus status={item.status} />
           {item.incident_type && (
@@ -3095,6 +3095,13 @@ function AuthPage({ mode }: { mode: "login" | "register" }) {
   const [showPassword,setShowPassword]=useState(false);
 
   const verifiedParam = searchParams.get("verified");
+  // The Google callback returns here with a reason when sign-in could not finish.
+  const oauthMessage = ({
+    failed: bn ? 'গুগল সাইন-ইন সম্পন্ন হয়নি। আবার চেষ্টা করুন অথবা ইমেইল ব্যবহার করুন।' : 'Google sign-in did not finish. Try again or use your email.',
+    missing_email: bn ? 'গুগল আপনার ইমেইল ঠিকানা জানায়নি।' : 'Google did not share an email address for this account.',
+    account_conflict: bn ? 'এই ইমেইল অন্য একটি গুগল অ্যাকাউন্টের সাথে যুক্ত।' : 'This email is already linked to a different Google account.',
+    restricted: bn ? 'এই অ্যাকাউন্টটি সীমাবদ্ধ করা হয়েছে।' : 'This account has been restricted by an administrator.',
+  } as Record<string, string>)[searchParams.get('oauth') ?? ''];
   const expiredEmail = searchParams.get("email") || form.email;
   const requestedNext = searchParams.get('next');
   const nextPath = loginDestination(requestedNext,user?.role);
@@ -3301,7 +3308,7 @@ function AuthPage({ mode }: { mode: "login" | "register" }) {
             {isLogin ? (
               <>
                 <span><CheckCircle2 size={18} aria-hidden="true" /> {bn?'অংশ নিতে ইমেইল নিশ্চিত করুন':'Confirm your email to participate'}</span>
-                <span><Lock size={18} aria-hidden="true" /> {bn?'মূল প্রমাণ ব্যক্তিগত থাকে':'Original evidence stays private'}</span>
+                <span><Lock size={18} aria-hidden="true" /> {bn?'ছবি দেওয়ার আগে ব্যক্তিগত তথ্য ঢেকে দিন':'Hide personal details before adding photos'}</span>
                 <span><Bell size={18} aria-hidden="true" /> {bn?'অ্যাডমিনের প্রকাশ্য সতর্কতার বিজ্ঞপ্তি':'Receive admin-issued public alerts'}</span>
               </>
             ) : (
@@ -3318,8 +3325,9 @@ function AuthPage({ mode }: { mode: "login" | "register" }) {
         <div className="auth-form-panel">
           <p className="logo-subtitle">{isLogin ? (bn?'আপনার অ্যাকাউন্ট':'WELCOME BACK') : (bn?'নতুন অ্যাকাউন্ট':'CREATE YOUR ACCOUNT')}</p>
           <h3>{isLogin ? (bn?'লগ ইন করুন':'Make yourself at home.') : (bn?'অ্যাকাউন্ট তৈরি করুন':'Be part of the community.')}</h3>
-          <p>{isLogin ? (bn?'অংশ নিতে ইমেইল নিশ্চিত করা অ্যাকাউন্ট ব্যবহার করুন।':'Use your email-confirmed account to participate.') : (bn?'ইমেইলের লিংক দিয়ে ৫ মিনিটের মধ্যে নিশ্চিত করুন।':'Confirm your email using the link within 5 minutes.')}</p>
+          <p>{isLogin ? (bn?'অংশ নিতে ইমেইল নিশ্চিত করা অ্যাকাউন্ট ব্যবহার করুন।':'Use your email-confirmed account to participate.') : (bn?'ইমেইলে পাঠানো ৬ সংখ্যার কোড দিয়ে ১৫ মিনিটের মধ্যে নিশ্চিত করুন।':'Confirm your email with the 6-digit code we send. It works for 15 minutes.')}</p>
 
+          {oauthMessage && <div className="form-error" role="alert"><AlertCircle size={16} /> {oauthMessage}</div>}
           {verifiedParam === "1" && <div className="success-message"><CheckCircle2 size={15} /> Email verified! You can now log in.</div>}
           {verifiedParam === "already" && <div className="success-message"><CheckCircle2 size={15} /> Email already verified. Log in below.</div>}
 

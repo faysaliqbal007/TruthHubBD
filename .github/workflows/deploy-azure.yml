@@ -1,0 +1,69 @@
+name: Deploy to Azure
+
+# Runs by hand from the Actions tab. After the first success, set the repository variable
+# AZURE_AUTO_DEPLOY to true and every push to main deploys as well.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: truthhub-azure
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.event_name == 'workflow_dispatch' || vars.AZURE_AUTO_DEPLOY == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: mbstring, pdo_mysql, pdo_sqlite, bcmath, intl, gd, zip
+          coverage: none
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Build and test frontend
+        working-directory: frontend
+        run: |
+          npm ci
+          cp -R public/. ../backend/public/
+          npm test
+          test -f ../backend/public/app/index.html
+      - name: Test backend
+        working-directory: backend
+        run: |
+          composer install --prefer-dist --no-interaction
+          vendor/bin/phpunit
+      - name: Install production PHP packages
+        working-directory: backend
+        run: composer install --no-dev --prefer-dist --optimize-autoloader --no-interaction
+      - name: Pack release
+        run: |
+          printf '{"version":"1.0.0","commit":"%s","deployed_at":"%s"}\n' "${{ github.sha }}" "$(date -u +'%Y-%m-%dT%H:%M:%SZ')" > backend/version.json
+          tar -czf release.tar.gz --exclude='.git' --exclude='node_modules' --exclude='.env' --exclude='.env.*' --exclude='./storage' --exclude='./tests' --exclude='./public/uploads' --exclude='./public/storage' --exclude='bootstrap/cache/*.php' -C backend .
+      - name: Send and install release
+        env:
+          HOST: ${{ secrets.AZURE_HOST }}
+          SSH_KEY: ${{ secrets.AZURE_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.AZURE_KNOWN_HOSTS }}
+        run: |
+          test -n "$HOST" && test -n "$SSH_KEY" && test -n "$KNOWN_HOSTS"
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/azure && chmod 600 ~/.ssh/azure
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          scp -i ~/.ssh/azure -o BatchMode=yes release.tar.gz "azureuser@$HOST:release.tar.gz"
+          ssh -i ~/.ssh/azure -o BatchMode=yes "azureuser@$HOST" 'bash -s' < deploy/azure/release.sh
+      - name: Check health
+        env:
+          HOST: ${{ secrets.AZURE_HOST }}
+        # Follows the redirect to HTTPS once the certificate exists.
+        run: curl --fail --location --retry 5 --retry-delay 5 --retry-all-errors "http://$HOST/api/health"

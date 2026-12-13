@@ -495,6 +495,16 @@ The release is extracted into the existing application directory. Uninterrupted 
 
 Do not commit `.env`, private keys, production passwords, installed `vendor/`, `node_modules/`, or generated `backend/public/app/` assets. The runner includes required dependencies and built assets in the deployment archive. User uploads, logs, and private evidence are runtime data, not source files.
 
+### Azure VM deployment
+
+`deploy/azure/setup-server.sh` prepares a fresh Ubuntu 24.04 VM with 1 GB of RAM: swap, Nginx, PHP 8.4, a small MySQL configuration, ClamAV, the queue worker, the scheduler, and nightly backups. `.github/workflows/deploy-azure.yml` tests, builds, and sends the release. It runs by hand until the repository variable `AZURE_AUTO_DEPLOY` is `true`, and needs the secrets `AZURE_HOST`, `AZURE_SSH_KEY`, and `AZURE_KNOWN_HOSTS`.
+
+| Command | Purpose |
+| --- | --- |
+| `php artisan admin:create` | Create or promote an administrator without a default password. |
+| `php artisan directory:import-file <file> --apply` | Restore sourced directory listings from a saved export. |
+| `php artisan sample:showcase --apply` | Add labelled fictional members, reviews, and cases. Servers also need `ALLOW_DEMO_CONTENT=true`. |
+
 <a id="scanner-maintenance"></a>
 ## 🦠 Scanner maintenance
 

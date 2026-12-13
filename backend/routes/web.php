@@ -23,17 +23,17 @@ Route::get('/email/verify/{id}/{hash}', [VerificationController::class, 'verify'
 
 // Email verification using 6-digit numeric code
 Route::post('/email/verify-code', [VerificationController::class, 'verifyCode'])
-    ->middleware('throttle:10,1');
+    ->middleware('throttle:10,1,verify-code');
 
 // Resend verification email notification
 Route::post('/email/verification-notification', [VerificationController::class, 'resend'])
-    ->middleware('throttle:6,1')
+    ->middleware('throttle:6,1,verify-resend')
     ->name('verification.send');
 
 // Guest-only authentication routes
 Route::middleware('guest')->group(function () {
-    Route::post('/register', [RegisteredUserController::class, 'store'])->middleware('throttle:6,1');
-    Route::post('/login', [AuthenticatedSessionController::class, 'store'])->middleware('throttle:10,1');
+    Route::post('/register', [RegisteredUserController::class, 'store'])->middleware('throttle:6,1,register');
+    Route::post('/login', [AuthenticatedSessionController::class, 'store'])->middleware('throttle:10,1,login');
 
     // Google OAuth
     Route::get('/auth/google/redirect', [GoogleAuthController::class, 'redirect'])->name('google.redirect');
@@ -41,8 +41,8 @@ Route::middleware('guest')->group(function () {
 });
 
 // Password reset
-Route::post('/forgot-password', [PasswordResetLinkController::class, 'store'])->middleware('throttle:6,1');
-Route::post('/reset-password', [NewPasswordController::class, 'store'])->middleware('throttle:6,1');
+Route::post('/forgot-password', [PasswordResetLinkController::class, 'store'])->middleware('throttle:6,1,forgot-password');
+Route::post('/reset-password', [NewPasswordController::class, 'store'])->middleware('throttle:6,1,reset-password');
 
 // Authenticated session routes
 Route::middleware('auth')->group(function () {

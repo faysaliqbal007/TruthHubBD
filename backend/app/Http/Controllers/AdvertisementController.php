@@ -99,39 +99,9 @@ class AdvertisementController extends Controller
     {
         $this->admin($request);
         $request->validate([
-            'image' => 'required|file|mimes:jpg,jpeg,png,webp,svg,gif|max:10240',
+            'image' => 'required|file|mimes:jpg,jpeg,png,webp,gif|max:10240',
         ]);
-        $file = $request->file('image');
-        $dir = public_path('uploads' . DIRECTORY_SEPARATOR . 'advertisements');
-        if (!file_exists($dir)) {
-            @mkdir($dir, 0777, true);
-        }
-        @chmod($dir, 0777);
-        $ext = strtolower($file->getClientOriginalExtension() ?: 'jpg');
-        $name = time() . '_' . Str::random(12) . '.' . $ext;
-        $targetPath = $dir . DIRECTORY_SEPARATOR . $name;
-
-        $saved = false;
-        try {
-            $file->move($dir, $name);
-            $saved = true;
-        } catch (\Throwable $e) {
-            $saved = false;
-        }
-
-        if (!$saved) {
-            $realPath = $file->getRealPath();
-            if ($realPath && file_exists($realPath)) {
-                if (!@copy($realPath, $targetPath)) {
-                    @file_put_contents($targetPath, file_get_contents($realPath));
-                }
-            }
-        }
-
-        if (file_exists($targetPath)) {
-            @chmod($targetPath, 0666);
-        }
-        return response()->json(['success' => true, 'url' => '/uploads/advertisements/' . $name]);
+        return response()->json(['success' => true, 'url' => \App\Support\PublicUpload::image($request->file('image'), 'advertisements')]);
     }
 
     private function validated(Request $request, bool $creating): array

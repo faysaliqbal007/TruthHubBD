@@ -21,7 +21,6 @@ class OrganizationProfileImage
         'image/x-png'   => 'png',
         'image/webp'    => 'webp',
         'image/gif'     => 'gif',
-        'image/svg+xml' => 'svg',
         'image/avif'    => 'avif',
         'image/bmp'     => 'bmp',
         'image/x-ms-bmp'=> 'bmp',
@@ -48,7 +47,7 @@ class OrganizationProfileImage
         $field = $request->hasFile('profile_image') ? 'profile_image' : 'file';
 
         $mime = self::inspect($file->getRealPath(), $field);
-        $ext = self::MIME_EXTENSIONS[$mime] ?? ($file->getClientOriginalExtension() ?: 'jpg');
+        $ext = self::MIME_EXTENSIONS[$mime];
         $filename = Str::uuid().'.'.$ext;
         $storedPath = $file->storeAs('organization-profile-images', $filename, 'private');
         if (!$storedPath) throw new \RuntimeException('The profile image could not be stored.');
@@ -77,20 +76,7 @@ class OrganizationProfileImage
         $detectedMime = $details['mime'] ?? $finfoMime;
 
         if (!$detectedMime || !isset(self::MIME_EXTENSIONS[$detectedMime])) {
-            // Also check for SVG
-            $content = @file_get_contents($path, false, null, 0, 512);
-            if (is_string($content) && (str_contains($content, '<svg') || str_contains($content, '<?xml'))) {
-                $detectedMime = 'image/svg+xml';
-            } else {
-                throw ValidationException::withMessages([$field => 'Please upload a valid image file (JPG, PNG, WebP, GIF, SVG, AVIF, BMP).']);
-            }
-        }
-
-        if ($detectedMime === 'image/svg+xml') {
-            $fullContent = @file_get_contents($path);
-            if (is_string($fullContent) && preg_match('/<script|javascript:|on\w+\s*=/i', $fullContent)) {
-                throw ValidationException::withMessages([$field => 'SVG images containing active scripts or event handlers are not permitted.']);
-            }
+            throw ValidationException::withMessages([$field => 'Please upload a valid image file (JPG, PNG, WebP, GIF, AVIF, BMP).']);
         }
 
         $contents = @file_get_contents($path);
