@@ -10,8 +10,11 @@ if grep -E '(^|/)(\.env([^/]*|$)|\.git|node_modules)(/|$)|(^/|(^|/)\.\.(/|$))' ~
 fi
 # Folder modes and times belong to the server: some folders are owned by the web user.
 tar -xzf ~/release.tar.gz -C "$APP" --no-same-permissions --no-overwrite-dir --touch
-php artisan optimize:clear
+# The cache lives in the database, so on a new server it can only be cleared after migrating.
+php artisan clear-compiled
+php artisan config:clear
 php artisan migrate --force
+php artisan optimize:clear
 [ -L public/storage ] || php artisan storage:link
 php artisan optimize
 php artisan queue:restart
