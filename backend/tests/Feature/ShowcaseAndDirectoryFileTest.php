@@ -46,6 +46,23 @@ class ShowcaseAndDirectoryFileTest extends TestCase
         $this->assertDatabaseHas('businesses', ['slug' => 'a-osm', 'verified' => false, 'user_id' => null, 'rating' => 0]);
     }
 
+    public function test_photos_are_added_only_to_unclaimed_listings_without_one(): void
+    {
+        $make = fn ($slug, $more = []) => \App\Models\Business::create($more + ['slug' => $slug, 'name' => $slug, 'category' => 'Products', 'description' => 'Listed.', 'location' => 'Bangladesh', 'status' => 'approved']);
+        $make('plain');
+        $make('has-photo', ['image' => '/directory-media/old.jpg']);
+        $make('claimed', ['user_id' => \App\Models\User::factory()->create()->id]);
+        $path = tempnam(sys_get_temp_dir(), 'dir');
+        file_put_contents($path, json_encode(array_map(fn ($slug) => ['slug' => $slug, 'name' => $slug, 'image' => '/directory-media/new.jpg', 'photo_credit' => 'Photo: by A.', 'location' => 'Shahbag, Dhaka'], ['plain', 'has-photo', 'claimed'])));
+        $this->artisan('directory:import-file', ['path' => $path, '--apply' => true])->assertSuccessful();
+        $this->assertDatabaseHas('businesses', ['slug' => 'plain', 'image' => null]);
+        $this->artisan('directory:import-file', ['path' => $path, '--apply' => true, '--photos' => true])->assertSuccessful();
+        unlink($path);
+        $this->assertDatabaseHas('businesses', ['slug' => 'plain', 'image' => '/directory-media/new.jpg', 'description' => 'Listed. Photo: by A.', 'location' => 'Shahbag, Dhaka']);
+        $this->assertDatabaseHas('businesses', ['slug' => 'has-photo', 'image' => '/directory-media/old.jpg']);
+        $this->assertDatabaseHas('businesses', ['slug' => 'claimed', 'image' => null]);
+    }
+
     public function test_removing_the_showcase_deletes_it_all_and_keeps_real_records(): void
     {
         $member = \App\Models\User::factory()->create();

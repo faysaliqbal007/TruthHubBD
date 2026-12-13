@@ -21,3 +21,8 @@
 .example-places li { flex: 0 0 min(260px, 72vw); scroll-snap-align: start; }
 .example-places li span svg { color: #d99a1c; }
 .community-demo-label { text-transform: none !important; letter-spacing: 0 !important; background: #f4dca7 !important; color: #5a3d0c !important; border: 0 !important; border-radius: 6px !important; padding: 3px 8px !important; font: 600 12px/1.4 var(--sans) !important; }
+.known-places-types { display: flex; gap: 8px; margin: 0 0 20px; overflow-x: auto; scrollbar-width: none; }
+.known-places-types button { flex: 0 0 auto; min-height: 44px; padding: 0 16px; border: 1px solid #d8cdb7; border-radius: 8px; background: #fffdf7; color: #18243e; font: 600 14px/1 inherit; font-family: inherit; cursor: pointer; }
+.known-places-types button:hover { border-color: #18243e; }
+.known-places-types button[aria-pressed="true"] { background: #18243e; border-color: #18243e; color: #fff; }
+.known-places-types button:focus-visible { outline: 3px solid #b93628; outline-offset: 2px; }

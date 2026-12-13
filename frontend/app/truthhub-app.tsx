@@ -1284,7 +1284,7 @@ function BusinessDetailPage({
                 {lang === 'bn' ? 'উন্মুক্ত ডেটাবেসের তালিকা। এখানে তালিকাভুক্ত হওয়া মানের নিশ্চয়তা নয়।' : 'Open database directory record. Platform listing is not an endorsement.'}
               </p>
               <a href={business.sourceUrl} target="_blank" rel="noreferrer" style={{ fontSize: 12, fontWeight: 700, color: "#121210", textDecoration: "underline" }}>
-                {lang === 'bn' ? 'OpenStreetMap-এ উৎস দেখুন' : 'View OpenStreetMap source'} →
+                {business.sourceUrl?.includes('openstreetmap.org') ? (lang === 'bn' ? 'OpenStreetMap-এ উৎস দেখুন' : 'View OpenStreetMap source') : (lang === 'bn' ? 'উৎস দেখুন' : 'View source')} →
               </a>
             </section>
           )}
